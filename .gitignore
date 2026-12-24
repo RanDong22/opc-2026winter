@@ -1,0 +1,34 @@
+# 操作系统与编辑器
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.vscode/
+.idea/
+
+# Office 临时文件
+~$*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 密钥与凭据（绝不入库）
+.env
+.env.*
+*.key
+*.pem
+secrets*
+credentials*
+
+# 日志与临时文件
+*.log
+*.tmp
+*.bak
+_scratch/
+
+# 如原始超大素材不想入库，可按需取消注释并调整路径
+# projects/**/raw/
+# projects/**/*.mp4
