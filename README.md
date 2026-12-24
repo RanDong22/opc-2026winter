@@ -44,25 +44,38 @@ opc-2026winter/
 ├── submissions/
 │   ├── _提交台账.md               # 记录每件作品的提交状态、版本、结果
 │   ├── _作品包模板/
-│   │   ├── OPC/                  # 复制后改名为 opc-01-<作品名>
-│   │   └── FDE/                  # 复制后改名为 fde-<命题号>-<短名>
-├── projects/                     # 过程区：选题、草稿、代码、实验数据
+│   │   ├── OPC/                  # 复制后改名为 OPC技能挑战赛-<作品名称>-<负责人姓名>
+│   │   └── FDE/                  # 复制后改名为 FDE企业揭榜赛-<作品名称>-<负责人姓名>
+├── projects/                     # 过程区：个人项目、选题、草稿、代码、实验数据
+│   ├── README.md
+│   ├── OPC技能挑战赛-待定作品-Harlan/
+│   └── FDE企业揭榜赛-待定作品-Harlan/
 ├── assets/                       # 公共素材（图片、字体、logo，需有授权）
 └── scripts/
     └── check_submission.py       # 提交包自检：文件完整性、命名、体积、占位符
 ```
 
+## 当前个人项目
+
+| 赛道 | 过程区目录 | 台账编号 | 当前状态 |
+| --- | --- | --- | --- |
+| OPC 技能挑战赛 | `projects/OPC技能挑战赛-待定作品-Harlan/` | `opc-01` | 选题立项，未提交 |
+| FDE 企业揭榜赛 | `projects/FDE企业揭榜赛-待定作品-Harlan/` | `fde-01` | 命题调研，未报名 |
+
+- 目录按官方归档格式 `[赛道名称]-[作品名称]-[负责人姓名]` 命名；`待定作品` 为占位，选定名称后重命名并同步 README 与台账。
+- 每个项目内的 `README.md` 写明目录说明、官方材料对照、进度清单与命名约定。
+
 ## 推荐工作流
 
-1. **选题立项**：在 `projects/` 下新建 `opc-01-<短名>/` 或 `fde-07-<短名>/`，放选题说明、过程截图、提示词记录。
+1. **选题立项**：在已建好的个人项目目录中工作（OPC / FDE 各一套）；选定正式作品名后把 `待定作品` 改成作品名称，并同步重命名目录。
 2. **写材料**：从 `templates/` 复制对应模板到项目目录填写（或直接在 `projects/` 里维护，定稿后复制）。
-3. **打提交包**：复制 `submissions/_作品包模板/OPC`（或 `FDE`）到 `submissions/opc-01-<作品名>`，按包内 README 放入材料。
+3. **打提交包**：复制 `submissions/_作品包模板/OPC`（或 `FDE`）到 `submissions/OPC技能挑战赛-<作品名称>-<负责人姓名>`（或 `FDE企业揭榜赛-...`），按包内 README 放入材料。
 4. **自检**：
    ```bash
-   python scripts/check_submission.py submissions/opc-01-<作品名> --stage 初赛
+   python scripts/check_submission.py "submissions/OPC技能挑战赛-<作品名称>-<负责人姓名>" --stage 初赛
    ```
 5. **正式提交**：按 `docs/02-提交指南.md` 操作，提交后在 `submissions/_提交台账.md` 登记。
-6. **留档**：`git add -A && git commit`，并对提交版本打 tag，例如 `git tag submit/opc-01-20270110`。
+6. **留档**：`git add -A && git commit`，并对提交版本打 tag，例如 `git tag submit/opc-01-20270110`（`opc-01` 为台账编号）。
 
 ## 官方入口
 
