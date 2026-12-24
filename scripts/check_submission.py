@@ -3,8 +3,8 @@
 """提交包自检脚本（长三角 OPC 人工智能应用创新技能大赛）。
 
 用法：
-    python scripts/check_submission.py submissions/opc-01-门店巡检助手 --stage 初赛
-    python scripts/check_submission.py submissions/fde-07-展位互动地图 --stage 复赛
+    python scripts/check_submission.py "submissions/OPC技能挑战赛-门店巡检助手-张三" --stage 初赛
+    python scripts/check_submission.py "submissions/FDE企业揭榜赛-展位互动地图-张三" --stage 复赛
 
 检查内容：必交文件与目录、占位符是否清理、Demo/链接、PDF、视频时长（MP4/MOV）、
 总大小（默认 256 MB）、命名中的禁用词、疑似敏感文件。
@@ -167,7 +167,7 @@ def scan_placeholders(path: Path) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="提交包自检脚本")
-    parser.add_argument("pack", help="提交包目录，例如 submissions/opc-01-门店巡检助手")
+    parser.add_argument("pack", help="提交包目录，例如 submissions/OPC技能挑战赛-门店巡检助手-张三")
     parser.add_argument("--stage", choices=["初赛", "复赛", "决赛"], default="初赛")
     parser.add_argument("--max-mb", type=float, default=256.0, help="单件作品总大小上限（MB），默认 256")
     args = parser.parse_args()
@@ -190,14 +190,14 @@ def main() -> int:
 
     track = detect_track(root)
     if track is None:
-        report.fail("无法识别赛道：请把目录命名为 opc-01-xxx 或 fde-07-xxx（或在 README 中写明赛道）")
+        report.fail("无法识别赛道：请把目录命名为 OPC技能挑战赛-<作品名称>-<负责人姓名> 或 FDE企业揭榜赛-<作品名称>-<负责人姓名>（或在 README 中写明赛道）")
         return 1
     track_label = "OPC 技能挑战赛" if track == "opc" else "FDE 企业揭榜赛"
     report.info(f"识别为：{track_label}")
-    if track == "opc" and not re.match(r"^opc-\d{2}", root.name, re.I):
-        report.warn("OPC 包目录建议命名为 opc-01-<短名>（序号 01–05）")
-    if track == "fde" and not re.match(r"^fde-\d{2}", root.name, re.I):
-        report.warn("FDE 包目录建议命名为 fde-<命题号>-<短名>（如 fde-07-展位地图）")
+    if track == "opc" and not re.match(r"^OPC技能挑战赛-.+-.+$", root.name, re.I):
+        report.warn("OPC 包目录建议按官方格式命名为 OPC技能挑战赛-<作品名称>-<负责人姓名>")
+    if track == "fde" and not re.match(r"^FDE企业揭榜赛-.+-.+$", root.name, re.I):
+        report.warn("FDE 包目录建议按官方格式命名为 FDE企业揭榜赛-<作品名称>-<负责人姓名>")
 
     all_files = files_in(root)
     if not all_files:

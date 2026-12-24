@@ -1,6 +1,6 @@
 # OPC 技能挑战赛 · 作品提交包
 
-> 复制本目录后改名为 `opc-01-<作品短名>`，并在下方填写。**本 README 不提交给评委**，只用于自己留档。
+> 复制本目录后改名为 `OPC技能挑战赛-<作品名称>-<负责人姓名>`，并在下方填写。**本 README 不提交给评委**，只用于自己留档。
 
 | 项目 | 内容 |
 | --- | --- |
@@ -36,7 +36,7 @@
 2. 把 `01-Demo与截图/` 中的截图按 `01-说明.png` 命名，确保是真实小浣熊界面。
 3. 运行自检：
    ```bash
-   python scripts/check_submission.py submissions/opc-01-<作品短名> --stage 初赛
+   python scripts/check_submission.py "submissions/OPC技能挑战赛-<作品名称>-<负责人姓名>" --stage 初赛
    ```
 4. 按 `docs/02-提交指南.md` 在桌面端或官网提交。
 5. 在本文件「提交记录」登记，并更新 `submissions/_提交台账.md`、打 Git tag。

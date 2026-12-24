@@ -1,6 +1,6 @@
 # FDE 企业揭榜赛 · 命题提交包
 
-> 复制本目录后改名为 `fde-<命题号>-<短名>`，并在下方填写。**本 README 不提交给评委**，只用于自己留档。
+> 复制本目录后改名为 `FDE企业揭榜赛-<作品名称>-<负责人姓名>`，并在下方填写。**本 README 不提交给评委**，只用于自己留档。
 
 | 项目 | 内容 |
 | --- | --- |
@@ -38,7 +38,7 @@
 2. 从桌面端导出聊天记录到 `01-聊天记录与导出/`，确认可正常打开。
 3. 运行自检：
    ```bash
-   python scripts/check_submission.py submissions/fde-<命题号>-<短名> --stage 初赛
+   python scripts/check_submission.py "submissions/FDE企业揭榜赛-<作品名称>-<负责人姓名>" --stage 初赛
    ```
 4. 按 `docs/02-提交指南.md` 在官网命题卡片提交。
 5. 在本文件「提交记录」登记，并更新 `submissions/_提交台账.md`、打 Git tag。
