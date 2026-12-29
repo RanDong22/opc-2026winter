@@ -5,6 +5,9 @@ Desktop.ini
 $RECYCLE.BIN/
 .vscode/
 .idea/
+*.swp
+*.swo
+*~
 
 # Office 临时文件
 ~$*
@@ -14,20 +17,52 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / 前端构建产物
+node_modules/
+dist/
+build/
+.next/
+.nuxt/
+.vite/
+*.tsbuildinfo
+
+# 本地运行产物与临时工作区
+.box-agent/
+.worktrees/
+_scratch/
 
 # 密钥与凭据（绝不入库）
 .env
 .env.*
 *.key
 *.pem
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+.netrc
+.npmrc
 secrets*
 credentials*
+*.token
+*.secret
+
+# 本地私有资料（未脱敏数据、客户资料等只放本地）
+private/
+local/
+*.private.*
 
 # 日志与临时文件
 *.log
 *.tmp
 *.bak
-_scratch/
 
 # 如原始超大素材不想入库，可按需取消注释并调整路径
 # projects/**/raw/
