@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""命题 07 演示数据全量校验（验收项 AC-17）。
+
+用法：python validate_data.py [--data <booth-map/data 目录>]
+校验：展位号唯一、几何在馆内且不重叠、外键齐全、状态取值合法、汇总一致。
+任一失败返回非 0 退出码。
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ALLOWED_COUNTRIES = {"中国", "日本", "美国", "德国", "韩国", "法国", "英国", "新加坡", "意大利", "荷兰"}
+ALLOWED_INDUSTRIES = {"智能制造", "数字科技", "绿色能源", "新材料", "医疗健康", "汽车零部件", "消费电子"}
+ALLOWED_ZONE_CATS = {"国际展区", "品牌展区", "产业展区", "创新展区"}
+ALLOWED_REPORT = {"已报图", "待补正", "未报图"}
+ALLOWED_BUILD = {"已完成", "搭建中", "未进场", "异常"}
+ALLOWED_VISIT = {"已接待", "计划拜访", "待确认", "已改约"}
+SLOT_RE = re.compile(r"^2027-01-(15|16|17) \d{2}:\d{2}$")
+HALL_W, HALL_H = 1908, 600
+
+errors: list[str] = []
+passed = 0
+
+
+def check(cond: bool, msg: str) -> None:
+    global passed
+    if cond:
+        passed += 1
+    else:
+        errors.append(msg)
+
+
+def load(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--data", default=str(Path(__file__).resolve().parent.parent / "booth-map" / "data"))
+    args = ap.parse_args()
+    data_dir = Path(args.data)
+
+    halls = load(data_dir / "halls.json")
+    booths = load(data_dir / "booths.json")
+    exhibitors = load(data_dir / "exhibitors.json")
+    visits = load(data_dir / "visits.json")
+    progress = load(data_dir / "build_progress.json")
+    meta = load(data_dir / "meta.json")
+
+    # ---- 1. 场馆 / 展区 ----
+    check(len(halls) == 4, f"场馆数应为 4，实际 {len(halls)}")
+    hall_by_id = {h["id"]: h for h in halls}
+    check(set(hall_by_id) == {"1H", "2H", "3H", "4H"}, "场馆 id 应为 1H–4H")
+    zone_cat = {}
+    for h in halls:
+        check(len(h["zones"]) == 4, f"{h['id']} 展区数应为 4，实际 {len(h['zones'])}")
+        cats = [z["category"] for z in h["zones"]]
+        check(set(cats) == ALLOWED_ZONE_CATS, f"{h['id']} 展区类别应为 4 类，实际 {cats}")
+        for z in h["zones"]:
+            zone_cat[(h["id"], z["id"])] = z["category"]
+            inside = z["x"] >= 0 and z["y"] >= 0 and z["x"] + z["w"] <= HALL_W and z["y"] + z["h"] <= HALL_H
+            check(inside, f"{h['id']}-{z['id']} 展区越界: {z}")
+
+    # ---- 2. 展位 ----
+    check(len(booths) >= 2000, f"展位数应 ≥ 2000，实际 {len(booths)}")
+    nos = [b["no"] for b in booths]
+    check(len(set(nos)) == len(nos), "展位号存在重复")
+
+    bad_hall = bad_zone = bad_cat = bad_geo = bad_shape = 0
+    for b in booths:
+        if b["hall"] not in hall_by_id:
+            bad_hall += 1
+            continue
+        key = (b["hall"], b["zone"])
+        if key not in zone_cat:
+            bad_zone += 1
+            continue
+        if b["zone_category"] != zone_cat[key]:
+            bad_cat += 1
+        z = next(z for z in hall_by_id[b["hall"]]["zones"] if z["id"] == b["zone"])
+        ok_geo = (b["x"] >= z["x"] and b["y"] >= z["y"]
+                  and b["x"] + b["w"] <= z["x"] + z["w"]
+                  and b["y"] + b["h"] <= z["y"] + z["h"])
+        if not ok_geo:
+            bad_geo += 1
+        shape_ok = b["h"] == 30 and b["w"] in (40, 84) and (
+            (b["w"] == 40 and b["area_sqm"] == 9 and b["booth_type"] == "标准展位")
+            or (b["w"] == 84 and b["area_sqm"] == 18 and b["booth_type"] == "特装展位")
+        )
+        if not shape_ok:
+            bad_shape += 1
+    check(bad_hall == 0, f"存在未知场馆的展位 {bad_hall} 个")
+    check(bad_zone == 0, f"存在未知展区的展位 {bad_zone} 个")
+    check(bad_cat == 0, f"展区类别与展区不一致的展位 {bad_cat} 个")
+    check(bad_geo == 0, f"越出所属展区的展位 {bad_geo} 个")
+    check(bad_shape == 0, f"尺寸/面积/类型不一致的展位 {bad_shape} 个")
+
+    # 同展区内矩形不重叠
+    buckets = defaultdict(list)
+    for b in booths:
+        buckets[(b["hall"], b["zone"])].append(b)
+    overlaps = 0
+    for arr in buckets.values():
+        arr = sorted(arr, key=lambda x: (x["x"], x["y"]))
+        for i, a in enumerate(arr):
+            for c in arr[i + 1:]:
+                if c["x"] >= a["x"] + a["w"]:
+                    break
+                if c["y"] < a["y"] + a["h"] and a["y"] < c["y"] + c["h"]:
+                    overlaps += 1
+    check(overlaps == 0, f"展位矩形重叠 {overlaps} 处")
+
+    # 每馆展位数与 halls.json 一致
+    hall_counts = Counter(b["hall"] for b in booths)
+    for h in halls:
+        if h["booth_count"] != hall_counts[h["id"]]:
+            check(False, f"{h['id']} booth_count={h['booth_count']} 与实际 {hall_counts[h['id']]} 不一致")
+            break
+    else:
+        check(True, "halls.booth_count 与展位实际数量一致")
+
+    # ---- 3. 展商 ----
+    check(len(exhibitors) == len(booths), f"展商数 {len(exhibitors)} 应等于展位数 {len(booths)}（一展位一展商）")
+    ex_ids = [e["id"] for e in exhibitors]
+    ex_names = [e["name"] for e in exhibitors]
+    check(len(set(ex_ids)) == len(ex_ids), "展商 id 重复")
+    check(len(set(ex_names)) == len(ex_names), "展商名称重复")
+    ex_by_id = {e["id"]: e for e in exhibitors}
+    check(all(e["country"] in ALLOWED_COUNTRIES for e in exhibitors), "展商国别取值非法")
+    check(all(e["industry"] in ALLOWED_INDUSTRIES for e in exhibitors), "展商行业取值非法")
+    ref_ex = {b["exhibitor_id"] for b in booths}
+    check(ref_ex == set(ex_ids), "展位 exhibitor_id 与展商表不一致（外键缺失或未引用）")
+
+    # ---- 4. 团组接待台账 ----
+    visit_ids = [v["visit_id"] for v in visits]
+    check(len(set(visit_ids)) == len(visit_ids), "拜访记录 visit_id 重复")
+    bad_visit = [v["visit_id"] for v in visits
+                 if v["booth_no"] not in set(nos) or v["status"] not in ALLOWED_VISIT
+                 or not SLOT_RE.match(v.get("slot", ""))]
+    check(not bad_visit, f"拜访记录非法（外键/状态/时间）: {bad_visit[:5]}")
+    group_ids = {v["group_id"] for v in visits}
+    check(all(v.get("group_name") for v in visits), "拜访记录缺少团组名称")
+    check(all(v.get("owner", "").startswith("接待组") for v in visits), "接待组取值异常")
+
+    # ---- 5. 搭建进度表 ----
+    check(len(progress) == len(booths), f"搭建进度条数 {len(progress)} 应等于展位数 {len(booths)}")
+    prog_map = {p["booth_no"]: p for p in progress}
+    check(set(prog_map) == set(nos), "搭建进度 booth_no 与展位表不一致")
+    bad_p = [p["booth_no"] for p in progress
+             if p["report_status"] not in ALLOWED_REPORT or p["build_status"] not in ALLOWED_BUILD]
+    check(not bad_p, f"搭建进度状态非法: {bad_p[:5]}")
+    need_issue = [p["booth_no"] for p in progress
+                  if (p["report_status"] == "待补正" or p["build_status"] == "异常") and not p["issue"]]
+    check(not need_issue, f"待补正/异常展位缺少问题说明: {need_issue[:5]}")
+
+    # ---- 6. 汇总一致 ----
+    report_c = Counter(p["report_status"] for p in progress)
+    build_c = Counter(p["build_status"] for p in progress)
+    visit_c = Counter(v["status"] for v in visits)
+    total = len(booths)
+    report_rate = round(report_c["已报图"] / total * 100, 1)
+    build_rate = round(build_c["已完成"] / total * 100, 1)
+
+    check(sum(report_c.values()) == total, "报图状态合计不等于展位总数")
+    check(sum(build_c.values()) == total, "搭建状态合计不等于展位总数")
+    check(sum(visit_c.values()) == len(visits), "拜访状态合计不等于拜访总数")
+    check(meta["counts"]["booths"] == total, "meta.counts.booths 与展位数不一致")
+    check(meta["counts"]["visits"] == len(visits), "meta.counts.visits 与拜访数不一致")
+    check(meta["counts"]["groups"] == len(group_ids), "meta.counts.groups 与团组数不一致")
+
+    # ---- 输出 ----
+    print("命题 07 演示数据全量校验（AC-17）")
+    print("-" * 56)
+    print(f"场馆 {len(halls)} | 展区 {sum(len(h['zones']) for h in halls)} | 展位 {total} | 展商 {len(exhibitors)}")
+    print(f"团组 {len(group_ids)} | 拜访记录 {len(visits)} | 搭建进度 {len(progress)}")
+    print(f"按场馆: " + " · ".join(f"{h['id']}={hall_counts[h['id']]}" for h in halls))
+    print(f"报图: {dict(report_c)} | 报图完成率 {report_rate}%")
+    print(f"搭建: {dict(build_c)} | 搭建完成率 {build_rate}%")
+    print(f"拜访: {dict(visit_c)}")
+    print("-" * 56)
+    if errors:
+        print(f"失败 {len(errors)} 项（通过 {passed} 项）：")
+        for e in errors:
+            print("  [失败]", e)
+        return 1
+    print(f"全部通过：{passed} 项检查")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
