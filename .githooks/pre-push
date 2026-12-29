@@ -1,0 +1,29 @@
+#!/bin/sh
+# 阻止直接 push 到 main，必须走功能分支 + Pull Request 合入。
+# 启用方式（每个克隆只需执行一次）：git config core.hooksPath .githooks
+# 局限：这是客户端钩子，--no-verify 或 GitHub 网页编辑可以绕过。
+# 服务端强制保护需要 GitHub Pro（私有仓库）或 Public 仓库。
+
+remote_name="$1"
+remote_url="$2"
+blocked=0
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+    case "$remote_ref" in
+        refs/heads/main)
+            echo "" >&2
+            echo "[pre-push] 已阻止直接推送到 main 分支。" >&2
+            echo "[pre-push] 本次尝试：${local_ref:-?} -> ${remote_ref}" >&2
+            echo "[pre-push] 请改为推送功能分支，再在 GitHub 上通过 Pull Request 合入 main：" >&2
+            echo "           git switch -c feat/<简短任务名>" >&2
+            echo "           git push -u origin feat/<简短任务名>" >&2
+            echo "[pre-push] 确需绕过（不推荐）：git push --no-verify ..." >&2
+            blocked=1
+            ;;
+    esac
+done
+
+if [ "$blocked" -ne 0 ]; then
+    exit 1
+fi
+exit 0

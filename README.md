@@ -77,6 +77,8 @@ opc-2026winter/
 5. **正式提交**：按 `docs/02-提交指南.md` 操作，提交后在 `submissions/_提交台账.md` 登记。
 6. **留档**：`git add -A && git commit`，并对提交版本打 tag，例如 `git tag submit/opc-01-20270110`（`opc-01` 为台账编号）。
 
+> 协同约定：`main` 分支已配置本地 `pre-push` 钩子，不能直接 push；改动请走功能分支 + Pull Request。队友首次克隆后执行一次 `git config core.hooksPath .githooks` 启用钩子。
+
 ## 官方入口
 
 - 赛事详情页：<https://community.xiaohuanxiong.com/2026-winter/competition>
