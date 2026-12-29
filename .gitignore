@@ -36,6 +36,7 @@ build/
 # 本地运行产物与临时工作区
 .box-agent/
 .worktrees/
+.worktree/
 _scratch/
 
 # 密钥与凭据（绝不入库）
