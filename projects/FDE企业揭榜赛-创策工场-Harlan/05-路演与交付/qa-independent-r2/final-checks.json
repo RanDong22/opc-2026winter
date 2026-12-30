@@ -1,0 +1,206 @@
+{
+  "comm_ids_in_html": [
+    "input-reject-comment"
+  ],
+  "details_tags_html": 0,
+  "tab_like_attrs_html": {
+    "data-phase": 0,
+    "data-comm": 0,
+    "data-stage": 4,
+    "role=\"tab\"": 12
+  },
+  "app_comm_refs": [
+    "spaces: '配套空间', areaSqm: '面积（㎡）', locationNote: '位置说明', recommendation: '推荐结论', weightedScore: '加权得分'",
+    "var budgetCommitTimer = null;",
+    "brief: { status: 'approved', comment: '' },",
+    "copy: { status: 'pending_review', comment: '' },",
+    "visual: { status: 'draft', comment: '' },",
+    "ppt: { status: 'draft', comment: '' },",
+    "delivery: { status: 'draft', comment: '' }",
+    "comment: typeof g.comment === 'string' ? g.comment : ''",
+    "var g = gates[step] || { status: 'draft', comment: '' };",
+    "var g = gates[step] || { status: 'draft', comment: '' };",
+    "if (g.comment) txt += ' · 批注：' + g.comment;",
+    "var commentEl = document.getElementById('input-reject-comment');",
+    "var comment = commentEl ? String(commentEl.value || '').trim() : '';",
+    "state.gates[step].comment = comment;",
+    "addRevision('gate', '退回修改【' + GATE_LABELS[step] + '】：' + (comment || '（未填写批注）'), GATE_STATUS_LABELS[before] || before, '已退回');",
+    "toast('【' + GATE_LABELS[step] + '】已退回修改' + (comment ? '：' + comment : ''), 'warning');",
+    "comment: typeof g.comment === 'string' ? g.comment : ''",
+    "function commitBudgetChange(desc, before, after) {",
+    "if (budgetCommitTimer) clearTimeout(budgetCommitTimer);",
+    "budgetCommitTimer = setTimeout(function () {",
+    "budgetCommitTimer = null;",
+    "commitBudgetChange('调整预算分项「' + (findBudgetCategory(p.id) || p.id) + '」金额：' + fmtWan(p.before) + ' 万元 → ' + fmtWan(p.after) + ' 万元，其余分项按原权重自动配平',",
+    "function flushBudgetCommit() {",
+    "if (budgetCommitTimer) { clearTimeout(budgetCommitTimer); budgetCommitTimer = null; }",
+    "commitBudgetChange('调整预算分项「' + (findBudgetCategory(p.id) || p.id) + '」金额：' + fmtWan(p.before) + ' 万元 → ' + fmtWan(p.after) + ' 万元，其余分项按原权重自动配平',",
+    "var metrics = (state && state.proposal && state.proposal.communication && Array.isArray(state.proposal.communication.metrics)) ? state.proposal.communication.me",
+    "flushBudgetCommit();",
+    "if (budgetCommitTimer) { clearTimeout(budgetCommitTimer); budgetCommitTimer = null; }"
+  ],
+  "matrix_after_add": {
+    "slidesLen": 37,
+    "m1Refs": [
+      4,
+      5,
+      6
+    ],
+    "d7Refs": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "m1InBounds": true,
+    "maxRef": 36,
+    "domRowM1": "m1module活动定位与创意主题：主题、核心口号、创意概念、视觉方向；平台/博主/粉丝/商业关系；主视觉、舞台风格、空间调性、物料体系与传播主线；年轻感、内容感、创作者价值与行业影响力文案创作中心 › 模块 m1（含 3 段正文 + 概念",
+    "lastSlideTitles": [
+      "分项预算与三档配置比选",
+      "风险预案、审批清单与交付承诺"
+    ]
+  },
+  "matrix_dom_after_add": [
+    {
+      "code": "m1",
+      "refs": "文案创作中心 › 模块 m1（含 3 段正文 + 概念/受众关系表）"
+    },
+    {
+      "code": "m2",
+      "refs": "文案创作中心 › 模块 m2 ＋ 招聘五组 details 8 条×5 组"
+    },
+    {
+      "code": "m3",
+      "refs": "文案创作中心 › 模块 m3（三阶段节奏 + 渠道矩阵 + 指标假设）"
+    },
+    {
+      "code": "d7",
+      "refs": "视觉创意中心 › 10 张效果图 ＋ 空间落位页"
+    },
+    {
+      "code": "e3",
+      "refs": "交付中心 › 提效计时报告 ＋ 自动流水线"
+    }
+  ],
+  "after_remove": {
+    "slidesLen": 36,
+    "firstTitles": [
+      "星河共鸣计划 · 博主粉丝年度大会盛典",
+      "全案目录：九大模块与执行全景",
+      "执行摘要：核心规模与投入产出概览"
+    ]
+  },
+  "copy_interactive": {
+    "count": 16,
+    "sample": [
+      {
+        "tag": "BUTTON",
+        "id": "btn-save-module",
+        "cls": "btn btn-primary",
+        "text": "保存模块修改"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "module-tab is-active",
+        "text": "1 活动定位与创意主题"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "module-tab",
+        "text": "2 前期招募方案"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "module-tab",
+        "text": "3 传播推广方案"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "module-tab",
+        "text": "4 招商赞助方案"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "module-tab",
+        "text": "5 活动形式与内容"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "module-tab",
+        "text": "6 演讲嘉宾建议"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "module-tab",
+        "text": "7 表演形式建议"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "module-tab",
+        "text": "8 城市及场馆推荐"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "module-tab",
+        "text": "9 交通住宿与接待"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "module-tab module-tab-extra",
+        "text": "组织架构"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "module-tab module-tab-extra",
+        "text": "预算方案"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "module-tab module-tab-extra",
+        "text": "风险预案"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "btn btn-secondary tier-btn",
+        "text": "精简配置"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "btn btn-secondary tier-btn is-active",
+        "text": "标准配置"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "btn btn-secondary tier-btn",
+        "text": "旗舰配置"
+      }
+    ]
+  },
+  "m3_interactive": {
+    "count": 0,
+    "hasWarmup": true,
+    "hasMetrics": true,
+    "tables": 2
+  },
+  "pageerrors": []
+}

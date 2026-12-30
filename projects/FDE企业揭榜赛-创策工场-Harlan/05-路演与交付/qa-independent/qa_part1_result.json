@@ -1,0 +1,1357 @@
+{
+  "generatedAt": "2026-12-30",
+  "total": 44,
+  "passed": 42,
+  "results": [
+    {
+      "id": "AC-02.1",
+      "desc": "parseBrief(official) peopleTotal=2000 & budgetTotalWan=2000",
+      "pass": true,
+      "detail": {
+        "peopleTotal": 2000,
+        "budgetTotalWan": 2000,
+        "title": "平台博主粉丝年度大会盛典",
+        "dateText": "2027 年 4 月中旬",
+        "eventDate": "2027-04-17",
+        "industry": "互联网平台/内容生态"
+      }
+    },
+    {
+      "id": "AC-02.2",
+      "desc": "audienceGroups 4 组 1000/500/200/300 且合计=2000",
+      "pass": true,
+      "detail": {
+        "names": [
+          "平台优选博主",
+          "粉丝团代表",
+          "媒体嘉宾",
+          "客户及合作伙伴"
+        ],
+        "counts": [
+          1000,
+          500,
+          200,
+          300
+        ]
+      }
+    },
+    {
+      "id": "AC-02.3",
+      "desc": "dateText 含 2027 与 4",
+      "pass": true,
+      "detail": "2027 年 4 月中旬"
+    },
+    {
+      "id": "AC-02.4",
+      "desc": "formTags/goals 覆盖 市集/盛典/互动/直播 语义",
+      "pass": true,
+      "detail": {
+        "formTags": [
+          "外围市集",
+          "年度主盛典",
+          "分区互动体验",
+          "传播直播",
+          "年度荣誉表彰"
+        ],
+        "goals": [
+          "强化平台博主生态凝聚力",
+          "增强粉丝参与感与平台认同感",
+          "提升平台品牌影响力",
+          "促进商业合作转化",
+          "形成可长期沉淀和复用的活动 IP（视觉体系、内容机制、招商体系、粉丝运营机制与传播资产）"
+        ],
+        "missing": []
+      }
+    },
+    {
+      "id": "AC-02.5",
+      "desc": "requiredModules.length === 9",
+      "pass": true,
+      "detail": [
+        "活动定位与创意主题",
+        "前期招募方案",
+        "传播推广方案",
+        "招商赞助与商业合作方案",
+        "活动形式及内容建议",
+        "演讲嘉宾建议",
+        "表演形式建议",
+        "城市及场馆推荐",
+        "交通、住宿及接待方案"
+      ]
+    },
+    {
+      "id": "AC-02.6",
+      "desc": "extractDocxText(官方原件 docx)→parseBrief: 2000 人/2000 万/4 组合计 2000",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "textLen": 3823,
+        "head": "互联网平台博主粉丝年度大会盛典策划案需求\n一、项目背景与目标\n某互联网平台拟于 2027 年 4 月中旬举办大型博主粉丝年度大会盛典，预计活动规模约 2000 人，整体预算约 2000 万元。\n活动需打造集 “年度荣誉盛典、博主内容展示、粉丝互动体验、品牌商业合作、平台生态传播” 于一体的年度标杆型线下活动，实现以下目标：\n强化平台博主生态凝聚力：通过年度荣誉、内容展演和粉丝互动，提升博主归属感、荣誉感及长期创作意愿。\n增强粉丝参与感与平台认同感：为核心粉丝提供近距离接触博主、参与互动和内容共创的机会。\n提升平台品",
+        "tail": "体策划方案及创意主题；\n活动流程、节目内容和互动机制；\n城市、场馆、酒店及交通接待建议；\n博主、粉丝、媒体及客户招募方案；\n传播推广及媒体传播方案；\n招商赞助体系及权益手册；\n舞美空间、市集动线及主要区域效果图；\n团队组织架构、人员配置及项目排期；\n分项预算表及不同版本配置；\n风险预案、审批清单、供应商清单及复盘方案。",
+        "peopleTotal": 2000,
+        "budgetTotalWan": 2000,
+        "groups": 4,
+        "counts": [
+          1000,
+          500,
+          200,
+          300
+        ],
+        "sum": 2000,
+        "dateText": "2027 年 4 月中旬",
+        "modules": 9,
+        "title": "平台博主粉丝年度大会盛典，最终名称可由策划团队提出建议"
+      }
+    },
+    {
+      "id": "AC-03.1",
+      "desc": "parseBrief(second) 800 人 / 800 万",
+      "pass": true,
+      "detail": {
+        "peopleTotal": 800,
+        "budgetTotalWan": 800,
+        "title": "新车上市发布暨车主嘉年华",
+        "dateText": "2027 年 5 月中旬",
+        "groups": [
+          "车主代表:360",
+          "意向客户与粉丝:220",
+          "媒体嘉宾:120",
+          "经销商及合作伙伴:100"
+        ]
+      }
+    },
+    {
+      "id": "AC-03.2",
+      "desc": "第二 Brief 提案在主题名/活动结构/预算权重/嘉宾/城市内容/rundown 均有实质差异（城市候选名单相同但内容全部差异化改写）",
+      "pass": true,
+      "detail": {
+        "directionNameDiff": true,
+        "sloganDiff": true,
+        "structureDiff": true,
+        "budgetWeightsDiff": true,
+        "guestsDiff": true,
+        "cityVenueNamesSame": true,
+        "cityContentDiff": true,
+        "rundownDiff": true,
+        "cityNames": [
+          "上海/上海世博展览馆",
+          "杭州/杭州大会展中心",
+          "成都/中国西部国际博览城"
+        ],
+        "p2LeakCounts": {
+          "博主": 18,
+          "粉丝": 52,
+          "应援": 15,
+          "打榜": 0,
+          "星河": 10,
+          "盛典": 32
+        },
+        "p2LeakCtx": [
+          "片段。\"]},{\"group\":\"意向客户与粉丝招募（潜客专项转化组）\",\"targetCoun",
+          "027-05-15 16:40–23:30 盛典谢幕散场、媒体群访与获奖博主专访收尾，启动夜间公",
+          "0–23:30 盛典谢幕散场、媒体群访与获奖博主专访收尾，启动夜间公共交通接驳疏导；23:30 ",
+          "trigger\":\"热门体验区（座舱、试驾、粉丝应援）瞬时排队超过 45 分钟或入场区人员密度超",
+          "igger\":\"热门体验区（座舱、试驾、粉丝应援）瞬时排队超过 45 分钟或入场区人员密度超过 ",
+          "后勤餐饮主管/医疗官\"},{\"risk\":\"粉丝群体间冲突、应援失控或舆情互撕\",\"level\"",
+          "疗官\"},{\"risk\":\"粉丝群体间冲突、应援失控或舆情互撕\",\"level\":\"低\",\"tr",
+          "vel\":\"低\",\"trigger\":\"两大粉丝团为抢占应援位置、大声喧哗互呛或博主之间粉丝矛盾"
+        ],
+        "p2rec": [
+          "车主代表招募（社群车主专项管理组） | target 360",
+          "意向客户与粉丝招募（潜客专项转化组） | target 220",
+          "媒体嘉宾招募（汽车与科技专项组） | target 120",
+          "经销商及合作伙伴招募（渠道生态专项组） | target 100",
+          "志愿者及工作人员招募（现场执行专项组） | target 70"
+        ],
+        "p2awardsSample": [
+          "年度最佳共创车主",
+          "年度极致口碑推荐官",
+          "年度智驾安全先锋车主",
+          "年度最暖车友会组织奖",
+          "年度匠心改装美学奖"
+        ]
+      }
+    },
+    {
+      "id": "AC-03.3",
+      "desc": "第二 Brief 文案贴合汽车语境（新能源/新车/车主/试驾），无「博主粉丝年度盛典/平台博主荣誉/星河」照抄",
+      "pass": true,
+      "detail": {
+        "badHits": [],
+        "termCounts": [
+          [
+            "博主",
+            18
+          ],
+          [
+            "粉丝团",
+            6
+          ],
+          [
+            "新能源",
+            44
+          ],
+          [
+            "新车",
+            173
+          ],
+          [
+            "车主",
+            353
+          ],
+          [
+            "试驾",
+            356
+          ]
+        ],
+        "blogContexts": [
+          "夜行灵感企划」：预热期联合 10 位都市生活/摄影博主发起城市最美夜行路线征集 → 爆发期主打城市夜",
+          "堂温馨瞬间短片与安全座椅安装教学图文，联合母婴领域博主共创儿童安全科普内容，家长可获取课堂照片与安全",
+          "\",\"backup\":\"备选 3 位同量级客观测评博主按 T-30/T-15 顺位递补，极端情况改为",
+          "全程参与全流程彩排），跨界嘉宾临时缺席时由 2 位博主/KOL 双人替代对谈\"},{\"categor",
+          "短视频内容共创权益（脚本围绕产品真实体验自然植入，博主人选由双方共同确认）\",\"品牌定制伴手礼进入全",
+          "6:40–23:30 盛典谢幕散场、媒体群访与获奖博主专访收尾，启动夜间公共交通接驳疏导；23:30"
+        ]
+      }
+    },
+    {
+      "id": "AC-06.1",
+      "desc": "generateDirections(official) 返回 3 个方向，name/slogan/concept/palette.primary/activityStructure 互不相同且 ≥5 维显著差异",
+      "pass": true,
+      "detail": {
+        "count": 3,
+        "pairs": [
+          {
+            "pair": "0-1",
+            "diffCount": 8,
+            "dims": {
+              "name": true,
+              "slogan": true,
+              "concept": true,
+              "primary": true,
+              "structure": true,
+              "visualStyle": true,
+              "spaceTone": true,
+              "story": true
+            }
+          },
+          {
+            "pair": "0-2",
+            "diffCount": 8,
+            "dims": {
+              "name": true,
+              "slogan": true,
+              "concept": true,
+              "primary": true,
+              "structure": true,
+              "visualStyle": true,
+              "spaceTone": true,
+              "story": true
+            }
+          },
+          {
+            "pair": "1-2",
+            "diffCount": 8,
+            "dims": {
+              "name": true,
+              "slogan": true,
+              "concept": true,
+              "primary": true,
+              "structure": true,
+              "visualStyle": true,
+              "spaceTone": true,
+              "story": true
+            }
+          }
+        ],
+        "dirs": [
+          {
+            "id": "galaxy",
+            "name": "星河共鸣计划",
+            "slogan": "每一束微光，都值得被星河看见",
+            "primary": "#4F46E5"
+          },
+          {
+            "id": "heat-wave",
+            "name": "热浪共创季",
+            "slogan": "趁热上场，和热爱一起沸腾",
+            "primary": "#FF6B4A"
+          },
+          {
+            "id": "dimension-league",
+            "name": "次元破壁者联盟",
+            "slogan": "打破第四面墙，让热爱跨越次元",
+            "primary": "#0891B2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "AC-06.2",
+      "desc": "官方首选方向 id=galaxy / 星河共鸣计划 / #4F46E5 #7C3AED #06B6D4",
+      "pass": true,
+      "detail": {
+        "id": "galaxy",
+        "name": "星河共鸣计划",
+        "palette": {
+          "primary": "#4F46E5",
+          "secondary": "#7C3AED",
+          "accent": "#06B6D4",
+          "bg": "#0B1026",
+          "text": "#1E293B",
+          "surfaceBg": "#F7F8FC",
+          "gold": "#D4AF37"
+        }
+      }
+    },
+    {
+      "id": "AC-06.3",
+      "desc": "第二 Brief 3 个方向名称与官方 3 方向完全不同、相互至少 5 维差异（不照搬星河共鸣计划）",
+      "pass": true,
+      "detail": {
+        "d1": [
+          "星河共鸣计划",
+          "热浪共创季",
+          "次元破壁者联盟"
+        ],
+        "d2": [
+          "驭光而行·智启新程",
+          "旷野玩家·即刻出发",
+          "智电星河·城市漫游"
+        ],
+        "allDiff": true,
+        "minDiff": 8
+      }
+    },
+    {
+      "id": "AC-06.4",
+      "desc": "structureOptions 为 3 套且每套含 pros/cons/budgetFit",
+      "pass": true,
+      "detail": {
+        "n": 3,
+        "items": [
+          {
+            "name": "星环交响·四幕史诗结构",
+            "pros": 4,
+            "cons": 3,
+            "budgetFit": "最适配 2000 万元标准档预算：舞美硬体与环幕内容制作占比"
+          },
+          {
+            "name": "落日派对·音乐季狂欢结构",
+            "pros": 4,
+            "cons": 3,
+            "budgetFit": "适配 2000 万预算中的「传播导向型」结构：舞美重硬体投入"
+          },
+          {
+            "name": "虫洞跃迁·跨次元双线结构",
+            "pros": 4,
+            "cons": 3,
+            "budgetFit": "适配 2000 万预算中的「技术先锋型」高配置：需要倾斜多媒"
+          }
+        ],
+        "secondN": 3
+      }
+    },
+    {
+      "id": "AC-07.1",
+      "desc": "官方提案 JSON 序列化中 【待填写/TODO/待补充/Lorem/TBD 出现次数均为 0",
+      "pass": true,
+      "detail": {
+        "【待填写": 0,
+        "TODO": 0,
+        "待补充": 0,
+        "Lorem": 0,
+        "TBD": 0
+      }
+    },
+    {
+      "id": "AC-07.2",
+      "desc": "提案中文字符总数 ≥ 15,000",
+      "pass": true,
+      "detail": {
+        "zhCount": 103298,
+        "jsonLen": 164074
+      }
+    },
+    {
+      "id": "AC-07.3",
+      "desc": "buildMarkdown(proposal) 长度 ≥ 22,000 字符",
+      "pass": true,
+      "detail": {
+        "mdLen": 143730,
+        "mdHead": "# 星河共鸣计划 · 博主粉丝年度大会盛典\n\n> **核心口号**：每一束微光，都值得被星河看见  \n> **生成引擎**：创策工场本地行业生成引擎 v1.0 · 版本 1.0.0  \n> **生成时间**：2026-12-30T13:14"
+      }
+    },
+    {
+      "id": "AC-07.4",
+      "desc": "proposal.modules 严格 9 项且标题对应原文 9 大模块",
+      "pass": true,
+      "detail": {
+        "titles": [
+          "活动定位与创意主题",
+          "前期招募方案",
+          "传播推广方案",
+          "招商赞助与商业合作方案",
+          "活动形式及内容建议",
+          "演讲嘉宾建议",
+          "表演形式建议",
+          "城市及场馆推荐",
+          "交通、住宿及接待方案"
+        ],
+        "miss": []
+      }
+    },
+    {
+      "id": "AC-07.5",
+      "desc": "extraSections 覆盖 团队组织架构 / 预算方案 / 风险清单",
+      "pass": true,
+      "detail": [
+        {
+          "id": "org",
+          "title": "团队组织架构及执行机制"
+        },
+        {
+          "id": "budget",
+          "title": "预算方案建议"
+        },
+        {
+          "id": "risks",
+          "title": "风险清单与应急预案"
+        }
+      ]
+    },
+    {
+      "id": "AC-07.6",
+      "desc": "zones 严格 8 项、7 要素字段均非空且长度 ≥8 字、无重复同一句话",
+      "pass": true,
+      "detail": {
+        "n": 8,
+        "names": [
+          "博主内容体验区",
+          "粉丝应援与打卡区",
+          "品牌产品体验及带货区",
+          "互动游戏和内容挑战区",
+          "博主见面会或小型沙龙区",
+          "媒体采访及直播工作区",
+          "商务洽谈、VIP 接待及合作伙伴交流区",
+          "年度内容数据或平台生态成果展陈区"
+        ],
+        "bad": [],
+        "dup": []
+      }
+    },
+    {
+      "id": "AC-07.7",
+      "desc": "recruitment 5 组（博主/粉丝/媒体/客户伙伴/志愿者）+ 违约管理/防黄牛/新闻通稿/素材包",
+      "pass": true,
+      "detail": {
+        "n": 5,
+        "groups": [
+          "博主招募（平台优选创作者专项组）",
+          "粉丝招募（粉丝团代表专项管理组）",
+          "媒体招募（主流媒体与达人专项组）",
+          "客户及合作伙伴招募（品牌商务专项组）",
+          "志愿者及工作人员招募（执行保障专项组）"
+        ],
+        "miss": []
+      }
+    },
+    {
+      "id": "AC-08.1",
+      "desc": "communication warmup/burst/longtail 均含 period/theme 非空、actions≥3、channels≥2、kpis≥2",
+      "pass": true,
+      "detail": [
+        {
+          "k": "warmup",
+          "period": true,
+          "theme": true,
+          "actions": 6,
+          "channels": 7,
+          "kpis": 5
+        },
+        {
+          "k": "burst",
+          "period": true,
+          "theme": true,
+          "actions": 6,
+          "channels": 7,
+          "kpis": 5
+        },
+        {
+          "k": "longtail",
+          "period": true,
+          "theme": true,
+          "actions": 6,
+          "channels": 6,
+          "kpis": 5
+        }
+      ]
+    },
+    {
+      "id": "AC-08.2",
+      "desc": "communication.metrics ≥5 且每项有 assumption",
+      "pass": true,
+      "detail": {
+        "n": 7,
+        "metrics": [
+          {
+            "metric": "全网总曝光量",
+            "target": "≥11 亿次（预热+爆发+长尾 30 天累计）",
+            "hasAssumption": true
+          },
+          {
+            "metric": "盛典直播观看人次",
+            "target": "≥4500 万人次",
+            "hasAssumption": true
+          },
+          {
+            "metric": "热搜与热榜上榜次数",
+            "target": "全网主流平台热榜上榜 ≥15 次（其中微博主榜 ≥5 次）",
+            "hasAssumption": true
+          },
+          {
+            "metric": "用户自发 UGC 产出量",
+            "target": "全平台带官方话题 UGC 投稿 ≥4 万条",
+            "hasAssumption": true
+          },
+          {
+            "metric": "品牌客户有效商机线索",
+            "target": "新增有效商务合作线索 ≥120 条",
+            "hasAssumption": true
+          },
+          {
+            "metric": "核心媒体原创报道量",
+            "target": "主流媒体与垂直媒体原创稿件 ≥800 篇次",
+            "hasAssumption": true
+          },
+          {
+            "metric": "活动后 30 天长尾播放完成率",
+            "target": "长尾期切片与栏目播放量完成既定目标比例 ≥85%",
+            "hasAssumption": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "AC-08.3",
+      "desc": "sponsorship.tiers ≥4 档、价格单调、每档 rights≥4，覆盖主舞台冠名与曝光资源",
+      "pass": true,
+      "detail": {
+        "n": 4,
+        "levels": [
+          "首席冠名合作伙伴（年度星环总冠名）:600",
+          "钻石战略合作伙伴:300",
+          "金牌行业合作伙伴:120",
+          "官方优选品牌合作伙伴:30"
+        ],
+        "rightsCounts": [
+          12,
+          12,
+          11,
+          10
+        ],
+        "monoDesc": true,
+        "monoAsc": false,
+        "namingOk": true,
+        "exposureOk": true
+      }
+    },
+    {
+      "id": "AC-08.4",
+      "desc": "risks ≥10 且每项含 trigger/prevention/emergency/owner",
+      "pass": true,
+      "detail": {
+        "n": 12,
+        "bad": 0,
+        "sample": [
+          "大型群众性活动安全许可或消防审批未及时获批[高]政府报批总监/项目总控",
+          "重要嘉宾、明星主持或头部博主临时缺席[中]嘉宾邀约总负责人/导演组",
+          "活动现场踩踏拥挤与人群失控风险[高]安保总指挥/现场总导演"
+        ]
+      }
+    },
+    {
+      "id": "AC-08.5",
+      "desc": "approvals ≥6 / suppliers ≥6 / reviewPlan 非空",
+      "pass": true,
+      "detail": {
+        "approvals": 10,
+        "suppliers": 11,
+        "reviewPlanKeys": [
+          "kpis",
+          "ipAssets",
+          "timeline",
+          "retention"
+        ]
+      }
+    },
+    {
+      "id": "AC-08.6",
+      "desc": "guests.disclaimer 含「拟邀」与「非已确认」",
+      "pass": true,
+      "detail": "拟邀方向示意，非已确认出席"
+    },
+    {
+      "id": "AC-08.7",
+      "desc": "awards ≥10 项（含 name/rule/ceremony/trophyDesign）",
+      "pass": true,
+      "detail": {
+        "n": 12,
+        "sample": [
+          "年度现象级创作者大奖",
+          "年度突破成长博主",
+          "年度内容匠心奖"
+        ]
+      }
+    },
+    {
+      "id": "AC-08.8",
+      "desc": "performances ≥6 项且 7 要素字段非空",
+      "pass": true,
+      "detail": {
+        "n": 6,
+        "bad": 0,
+        "firstKeys": [
+          "name",
+          "form",
+          "performers",
+          "duration",
+          "stageTech",
+          "rehearsal",
+          "copyrightFeeWan",
+          "safety",
+          "backup"
+        ],
+        "sample": [
+          "星环共鸣·光影开场鼓乐融合秀",
+          "音浪共振·人气乐队现场",
+          "热力交锋·舞团齐舞与街舞 Battle"
+        ]
+      }
+    },
+    {
+      "id": "AC-09.1",
+      "desc": "cities.candidates === 3，真实城市+大型场馆，8 字段齐全",
+      "pass": true,
+      "detail": {
+        "n": 3,
+        "cities": [
+          "上海/上海世博展览馆",
+          "杭州/杭州大会展中心",
+          "成都/中国西部国际博览城"
+        ],
+        "bad": [
+          {
+            "city": "上海",
+            "venue": "上海世博展览馆",
+            "missing": []
+          },
+          {
+            "city": "杭州",
+            "venue": "杭州大会展中心",
+            "missing": []
+          },
+          {
+            "city": "成都",
+            "venue": "中国西部国际博览城",
+            "missing": []
+          }
+        ],
+        "capacity": [
+          "主展厅无柱空间面积超 2 万平方米，按舞台、市集与 8 大分区复合布局后，活动当天 2000 名观众规模与 8 大互动分区面积配比宽裕，消防核定容量远高于本场活动人数需求（以馆方消防批文为准）",
+          "新一代大型会展综合体拥有多个超万平方米现代化展厅（单馆展览面积典型区间 1.6 万–2.5 万平方米），层高柱网优越，2000 人主盛典与八大分区复合布局绰绰有余（具体以馆方消防核载为准）",
+          "国家级新区大型会展地标，拥有多个超 1.5 万平方米现代化无柱/大跨度展厅及超大型室外展场，承载 2000 名观众及 8 大分区复合体验空间充裕，消防容量上限远高于活动规模（具体以馆方消防核载为准）"
+        ],
+        "rentalWan": [
+          110,
+          78,
+          62
+        ],
+        "aprilWeather": [
+          "2027 年 4 月中旬上海气候温和，日均气温约 13–21°C，适宜户外活动与轻装出行；春季偶有阵雨及江淮气旋带来的短暂大风（历史同期降水概率约 25%–30%），建议室外排队区与红毯通道配备防风防雨连廊帐篷，关注临近 7 天滚动气象预报",
+          "2027 年 4 月中旬杭州春意盎然，日均气温约 13–22°C，西湖龙井采茶季尾声城市吸引力极高，适合粉丝顺便旅游打卡；春季多阵雨且烟雨朦胧，须为户外排队与接驳区配置连廊雨棚和防滑地垫，关注临近天气预报",
+          "2027 年 4 月中旬成都气温宜人（日均约 14–24°C），春暖花开美食丰富，对全国博主和粉丝极具跨城旅行吸引力；盆地春季多夜雨小雨且偶有阴天，室外市集建议搭建透明顶防雨篷房并配置除湿机保护电子设备，整体天气风险可控"
+        ]
+      }
+    },
+    {
+      "id": "AC-09.2",
+      "desc": "每候选 6 维 scores + weightedScore 与按 weights 加权结果误差 ≤0.05",
+      "pass": true,
+      "detail": {
+        "weights": {
+          "brand": 0.18,
+          "transport": 0.2,
+          "venue": 0.2,
+          "hotel": 0.12,
+          "cost": 0.18,
+          "appeal": 0.12
+        },
+        "wsum": 1,
+        "checks": [
+          {
+            "venue": "上海世博展览馆",
+            "weightedScore": 90.54,
+            "manualRaw": 90.53999999999999,
+            "diffRaw": 1.4210854715202004e-14,
+            "scores": {
+              "brand": 95,
+              "transport": 92,
+              "venue": 94,
+              "hotel": 94,
+              "cost": 76,
+              "appeal": 94
+            }
+          },
+          {
+            "venue": "杭州大会展中心",
+            "weightedScore": 90.1,
+            "manualRaw": 90.1,
+            "diffRaw": 0,
+            "scores": {
+              "brand": 89,
+              "transport": 90,
+              "venue": 95,
+              "hotel": 88,
+              "cost": 86,
+              "appeal": 92
+            }
+          },
+          {
+            "venue": "中国西部国际博览城",
+            "weightedScore": 90.06,
+            "manualRaw": 90.06,
+            "diffRaw": 0,
+            "scores": {
+              "brand": 86,
+              "transport": 84,
+              "venue": 93,
+              "hotel": 90,
+              "cost": 95,
+              "appeal": 94
+            }
+          }
+        ],
+        "checks10": [
+          {
+            "venue": "上海世博展览馆",
+            "weightedScore": 90.54,
+            "manual10": 905.3999999999999,
+            "diff10": 814.8599999999999
+          },
+          {
+            "venue": "杭州大会展中心",
+            "weightedScore": 90.1,
+            "manual10": 901,
+            "diff10": 810.9
+          },
+          {
+            "venue": "中国西部国际博览城",
+            "weightedScore": 90.06,
+            "manual10": 900.6,
+            "diff10": 810.54
+          }
+        ]
+      }
+    },
+    {
+      "id": "AC-09.3",
+      "desc": "8 类配套空间齐全 + 档期需以馆方确认为准说明",
+      "pass": true,
+      "detail": {
+        "spBad": [
+          {
+            "venue": "上海世博展览馆",
+            "n": 8,
+            "miss": []
+          },
+          {
+            "venue": "杭州大会展中心",
+            "n": 8,
+            "miss": []
+          },
+          {
+            "venue": "中国西部国际博览城",
+            "n": 8,
+            "miss": []
+          }
+        ],
+        "confirmNote": true,
+        "scoringNote": "6 维加权模型（品牌与城市影响力 brand 18%、交通接驳便利度 transport 20%、场馆硬体容量层高承重 venue 20%、周边酒店承载 hotel 12%、租赁与综合成本 cost 18%、城市吸引力与粉丝号召力 appeal 12%，权重之和 = 1.00），所有评分均在 60–100 分区间由策划组按公开参数与典型行业基准相对打分；weightedScore 按 Σ(scores[k]×weights[k]) 实算保留 2 位小数；档期与报价需馆方书面确认为准。 活动场馆评估同时结合 2027 年 4 月中旬场馆展会排期冲突概率、周边住宿旺季溢价与大型群众性活动报批便利度综合考量。"
+      }
+    },
+    {
+      "id": "AC-10.1",
+      "desc": "buildBudget(official,standard): items 10–14 个，ΣamountWan===2000 精确，Σpct===100.0，pct 与 amountWan/total*100 一致",
+      "pass": true,
+      "detail": {
+        "n": 12,
+        "sum": 2000,
+        "pctSum": 100.00000000000001,
+        "pctMismatch": [],
+        "categories": [
+          "舞美搭建与主舞台硬体",
+          "灯光音响与视频控台",
+          "创意视觉与多媒体内容制作",
+          "博主与嘉宾邀请及接待",
+          "表演演艺与版权",
+          "外围市集与展位搭建",
+          "招募与传播投放",
+          "直播技术与多机位摄制",
+          "酒店住宿与交通接驳",
+          "餐饮茶歇与物料证件",
+          "安保消防医疗与保险报批",
+          "项目执行与应急预备金"
+        ]
+      }
+    },
+    {
+      "id": "AC-10.2",
+      "desc": "rebalanceBudget 改 300.7 / 总额 1888：0.1 万刻度下分项和严格=目标、无负数、pct 和=100.0、改行值保持（另记录 float 与 0.1pp 舍入说明）",
+      "pass": true,
+      "detail": {
+        "rb300": {
+          "total": 2000,
+          "changed": 300.7,
+          "n": 12,
+          "ticks": 20000,
+          "targetTicks": 20000,
+          "pctTicks": 1000,
+          "floatSum": 1999.9999999999998,
+          "changedKeep": 300.7,
+          "neg": 0,
+          "pctMismatch": [
+            {
+              "idx": 11,
+              "cat": "项目执行与应急预备金",
+              "amt": 117.1,
+              "pct": 5.8,
+              "expected": 5.9
+            }
+          ],
+          "validateOk": true,
+          "sumErrWan": 0
+        },
+        "rb1888": {
+          "total": 1888,
+          "changed": 300.7,
+          "n": 12,
+          "ticks": 18880,
+          "targetTicks": 18880,
+          "pctTicks": 1000,
+          "floatSum": 1888.0000000000002,
+          "changedKeep": 300.7,
+          "neg": 0,
+          "pctMismatch": [],
+          "validateOk": true,
+          "sumErrWan": 0
+        },
+        "random30": {
+          "tickFails": 0,
+          "pctFails": 0
+        },
+        "note": "floatSum 因 IEEE754 为 1999.9999999999998 / 1888.0000000000002，以 0.1 万 tick 计完全精确；rb300 有 1 行 pct 5.8 vs 期望 5.9（最大余数法保证合计=100.0 的取舍）"
+      }
+    },
+    {
+      "id": "AC-10.3",
+      "desc": "lean/standard/flagship 三档：0.1 万刻度下各自配平 2000 与 100.0%、权重互异；第二 Brief 三档配平 800",
+      "pass": true,
+      "detail": {
+        "lean": {
+          "ticks": 20000,
+          "pctTicks": 1000,
+          "n": 12,
+          "floatSum": 2000
+        },
+        "standard": {
+          "ticks": 20000,
+          "pctTicks": 1000,
+          "n": 12,
+          "floatSum": 2000
+        },
+        "flagship": {
+          "ticks": 20000,
+          "pctTicks": 1000,
+          "n": 12,
+          "floatSum": 2000.0000000000002
+        },
+        "secondBrief": {
+          "lean": {
+            "ticks": 8000,
+            "targetTicks": 8000,
+            "pctTicks": 1000
+          },
+          "standard": {
+            "ticks": 8000,
+            "targetTicks": 8000,
+            "pctTicks": 1000
+          },
+          "flagship": {
+            "ticks": 8000,
+            "targetTicks": 8000,
+            "pctTicks": 1000
+          }
+        }
+      }
+    },
+    {
+      "id": "AC-10.4",
+      "desc": "validateBudget：正常→ok=true；篡改→ok=false 并报错",
+      "pass": true,
+      "detail": {
+        "good": {
+          "ok": true,
+          "sumWan": 2000,
+          "pctSum": 100,
+          "errors": []
+        },
+        "bad": {
+          "ok": false,
+          "sumWan": 2050,
+          "errors": [
+            "分项「舞美搭建与主舞台硬体」占比 14.9% 与金额占比偏差过大",
+            "预算分项合计 2050 万元与目标总预算 2000 万元不一致"
+          ]
+        }
+      }
+    },
+    {
+      "id": "AC-10.5",
+      "desc": "tiersComparison 3 档含 highlights/fit 说明",
+      "pass": true,
+      "detail": [
+        {
+          "tier": "lean",
+          "label": "精简配置",
+          "totalWan": 2000,
+          "hl": 5,
+          "fit": "适用条件：适用于赞助回款不及预期（招商保守情景未"
+        },
+        {
+          "tier": "standard",
+          "label": "标准配置（推荐基准）",
+          "totalWan": 2000,
+          "hl": 5,
+          "fit": "适用条件：推荐作为本次提案中标与落地执行的标准基"
+        },
+        {
+          "tier": "flagship",
+          "label": "旗舰配置",
+          "totalWan": 2000,
+          "hl": 5,
+          "fit": "适用条件：适用于客户追求「行业年度第一盛典 / "
+        }
+      ]
+    },
+    {
+      "id": "AC-11.1",
+      "desc": "官方 3 方向 + 第二 Brief + 两个 proposal.rundown：相邻 end===start、minutes>0、Σminutes===totalMinutes、5 字段非空、validateRundown ok",
+      "pass": true,
+      "detail": [
+        {
+          "label": "official/galaxy",
+          "ok": true,
+          "n": 16,
+          "start": "19:00",
+          "end": "22:00",
+          "totalMinutes": 180,
+          "sum": 180,
+          "errs": []
+        },
+        {
+          "label": "official/heat-wave",
+          "ok": true,
+          "n": 16,
+          "start": "17:30",
+          "end": "20:30",
+          "totalMinutes": 180,
+          "sum": 180,
+          "errs": []
+        },
+        {
+          "label": "official/dimension-league",
+          "ok": true,
+          "n": 16,
+          "start": "19:00",
+          "end": "22:00",
+          "totalMinutes": 180,
+          "sum": 180,
+          "errs": []
+        },
+        {
+          "label": "second/aurora-drive(驭光而行·智启新程)",
+          "ok": true,
+          "n": 16,
+          "start": "14:00",
+          "end": "16:40",
+          "totalMinutes": 160,
+          "sum": 160,
+          "errs": []
+        },
+        {
+          "label": "proposal1.rundown",
+          "ok": true,
+          "n": 16,
+          "start": "19:00",
+          "end": "22:00",
+          "totalMinutes": 180,
+          "sum": 180,
+          "errs": []
+        },
+        {
+          "label": "proposal2.rundown",
+          "ok": true,
+          "n": 16,
+          "start": "14:00",
+          "end": "16:40",
+          "totalMinutes": 160,
+          "sum": 160,
+          "errs": []
+        }
+      ]
+    },
+    {
+      "id": "AC-12.1",
+      "desc": "validateConsistency(good proposal): 覆盖 10 个必需 check id，全部 pass=true 且 ok=true",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "nChecks": 10,
+        "ids": [
+          "audience_sum",
+          "budget_sum",
+          "budget_pct",
+          "rundown_continuous",
+          "rundown_duration",
+          "zones_7_elements",
+          "modules_coverage",
+          "guest_compliance",
+          "risk_count",
+          "sponsor_logic"
+        ],
+        "missChecks": [],
+        "failing": [],
+        "warnings": []
+      }
+    },
+    {
+      "id": "AC-12.2",
+      "desc": "validateConsistency 篡改反例：预算/缺模块/空分区 能检出失败（非恒 true）",
+      "pass": true,
+      "detail": {
+        "budgetTamper": {
+          "ok": false,
+          "failed": [
+            "budget_sum"
+          ],
+          "errs": [
+            "[budget_sum] 预算分项 12 项合计 2077 万元，目标总预算 2000 万元"
+          ]
+        },
+        "moduleRemove": {
+          "ok": false,
+          "failed": [
+            "modules_coverage"
+          ],
+          "errs": [
+            "[modules_coverage] 当前模块数 8（要求 m1–m9 共 9 项）"
+          ]
+        },
+        "zoneEmpty": {
+          "ok": false,
+          "failed": [
+            "zones_7_elements"
+          ],
+          "errs": [
+            "[zones_7_elements] 共 8 个分区，每区核验 7 要素非空（≥8 字）；异常分区：博主内容体验区"
+          ]
+        },
+        "audienceTamper": {
+          "ok": false,
+          "failed": [
+            "audience_sum"
+          ],
+          "errs": [
+            "[audience_sum] 当前 4 组人群合计 2234 人，Brief 目标总人数 2000 人，差额 -234 人"
+          ]
+        }
+      }
+    },
+    {
+      "id": "AC-13.1",
+      "desc": "assets/visuals 下 10 个契约 PNG 全部存在且均为 1600×900（精确 16:9）",
+      "pass": true,
+      "detail": {
+        "images": [
+          {
+            "file": "kv-main.png",
+            "exists": true,
+            "w": 1600,
+            "h": 900,
+            "ratio16x9": true,
+            "size_kb": 1926.9,
+            "bottom_dark_ratio": 0.5559
+          },
+          {
+            "file": "stage-overview.png",
+            "exists": true,
+            "w": 1600,
+            "h": 900,
+            "ratio16x9": true,
+            "size_kb": 1944.0,
+            "bottom_dark_ratio": 0.5545
+          },
+          {
+            "file": "stage-award.png",
+            "exists": true,
+            "w": 1600,
+            "h": 900,
+            "ratio16x9": true,
+            "size_kb": 2249.2,
+            "bottom_dark_ratio": 0.5539
+          },
+          {
+            "file": "market-overview.png",
+            "exists": true,
+            "w": 1600,
+            "h": 900,
+            "ratio16x9": true,
+            "size_kb": 1964.5,
+            "bottom_dark_ratio": 0.5415
+          },
+          {
+            "file": "brand-booth.png",
+            "exists": true,
+            "w": 1600,
+            "h": 900,
+            "ratio16x9": true,
+            "size_kb": 1688.4,
+            "bottom_dark_ratio": 0.5166
+          },
+          {
+            "file": "fan-checkin.png",
+            "exists": true,
+            "w": 1600,
+            "h": 900,
+            "ratio16x9": true,
+            "size_kb": 2013.5,
+            "bottom_dark_ratio": 0.5124
+          },
+          {
+            "file": "creator-experience.png",
+            "exists": true,
+            "w": 1600,
+            "h": 900,
+            "ratio16x9": true,
+            "size_kb": 1930.2,
+            "bottom_dark_ratio": 0.5373
+          },
+          {
+            "file": "salon-meetup.png",
+            "exists": true,
+            "w": 1600,
+            "h": 900,
+            "ratio16x9": true,
+            "size_kb": 1708.9,
+            "bottom_dark_ratio": 0.5565
+          },
+          {
+            "file": "vip-lounge.png",
+            "exists": true,
+            "w": 1600,
+            "h": 900,
+            "ratio16x9": true,
+            "size_kb": 1777.1,
+            "bottom_dark_ratio": 0.5369
+          },
+          {
+            "file": "collateral-kit.png",
+            "exists": true,
+            "w": 1600,
+            "h": 900,
+            "ratio16x9": true,
+            "size_kb": 1802.4,
+            "bottom_dark_ratio": 0.5505
+          }
+        ],
+        "extra_png": []
+      }
+    },
+    {
+      "id": "AC-13.2",
+      "desc": "PF_DATA.visuals 恰 10 项，file/scene 合法，prompt 非空，file 均指向真实存在图片",
+      "pass": true,
+      "detail": {
+        "n": 10,
+        "bad": [],
+        "missingFile": [],
+        "scenes": [
+          "kv",
+          "stage",
+          "stage",
+          "market",
+          "market",
+          "zone",
+          "zone",
+          "zone",
+          "vip",
+          "material"
+        ],
+        "promptLen": [
+          838,
+          936,
+          882,
+          895,
+          877,
+          869,
+          893,
+          854,
+          851,
+          924
+        ]
+      }
+    },
+    {
+      "id": "AC-12.3",
+      "desc": "rubricCheck：默认 ≥85 分、≥10 项且全部 pass；篡改数据后 score 下降/出现失败项（非恒真）；proposal.rubric 存在",
+      "pass": true,
+      "detail": {
+        "goodScore": 100,
+        "goodN": 12,
+        "goodFails": [],
+        "propScore": 100,
+        "badScore": 70,
+        "badFails": [
+          "budget_reconcile",
+          "modules_complete",
+          "zones_complete"
+        ],
+        "itemIds": [
+          "content_volume",
+          "no_placeholder",
+          "brief_fidelity",
+          "budget_reconcile",
+          "rundown_reconcile",
+          "modules_complete",
+          "zones_complete",
+          "direction_diff",
+          "comm_format",
+          "sponsor_tiers",
+          "guest_risk_compliance",
+          "theme_depth"
+        ]
+      }
+    },
+    {
+      "id": "AC-03.3b",
+      "desc": "第二 Brief 文案无官方场景模板残留词（要求不出现「博主粉丝年度盛典/平台博主荣誉」照抄错误）",
+      "pass": false,
+      "detail": {
+        "p2LeakCounts": {
+          "博主": 18,
+          "粉丝": 52,
+          "应援": 15,
+          "打榜": 0,
+          "星河": 10,
+          "盛典": 32
+        },
+        "suspectContexts": [
+          "片段。\"]},{\"group\":\"意向客户与粉丝招募（潜客专项转化组）\",\"targetCoun",
+          "027-05-15 16:40–23:30 盛典谢幕散场、媒体群访与获奖博主专访收尾，启动夜间公",
+          "0–23:30 盛典谢幕散场、媒体群访与获奖博主专访收尾，启动夜间公共交通接驳疏导；23:30 ",
+          "trigger\":\"热门体验区（座舱、试驾、粉丝应援）瞬时排队超过 45 分钟或入场区人员密度超",
+          "igger\":\"热门体验区（座舱、试驾、粉丝应援）瞬时排队超过 45 分钟或入场区人员密度超过 ",
+          "后勤餐饮主管/医疗官\"},{\"risk\":\"粉丝群体间冲突、应援失控或舆情互撕\",\"level\"",
+          "疗官\"},{\"risk\":\"粉丝群体间冲突、应援失控或舆情互撕\",\"level\":\"低\",\"tr",
+          "vel\":\"低\",\"trigger\":\"两大粉丝团为抢占应援位置、大声喧哗互呛或博主之间粉丝矛盾",
+          "低\",\"trigger\":\"两大粉丝团为抢占应援位置、大声喧哗互呛或博主之间粉丝矛盾在现场或网络",
+          ":\"两大粉丝团为抢占应援位置、大声喧哗互呛或博主之间粉丝矛盾在现场或网络被激化时\",\"preve"
+        ]
+      }
+    },
+    {
+      "id": "AC-09.4",
+      "desc": "城市候选 weightedScore 与「综合推荐排名第 N」文本一致（按加权分降序）；且第二 Brief 亦满足加权计算一致",
+      "pass": false,
+      "detail": {
+        "official": [
+          {
+            "city": "上海",
+            "weightedScore": 90.54,
+            "scoreRank": 1,
+            "textRank": "1"
+          },
+          {
+            "city": "杭州",
+            "weightedScore": 90.1,
+            "scoreRank": 2,
+            "textRank": "2"
+          },
+          {
+            "city": "成都",
+            "weightedScore": 90.06,
+            "scoreRank": 3,
+            "textRank": "3"
+          }
+        ],
+        "second": [
+          {
+            "city": "上海",
+            "weightedScore": 90.4,
+            "scoreRank": 2,
+            "textRank": "1"
+          },
+          {
+            "city": "杭州",
+            "weightedScore": 90.6,
+            "scoreRank": 1,
+            "textRank": "2"
+          },
+          {
+            "city": "成都",
+            "weightedScore": 90.12,
+            "scoreRank": 3,
+            "textRank": "3"
+          }
+        ],
+        "rankMismatchOfficial": [],
+        "rankMismatchSecond": [
+          {
+            "city": "上海",
+            "weightedScore": 90.4,
+            "scoreRank": 2,
+            "textRank": "1"
+          },
+          {
+            "city": "杭州",
+            "weightedScore": 90.6,
+            "scoreRank": 1,
+            "textRank": "2"
+          }
+        ],
+        "wsMaxDiffOfficial": 1.4210854715202004e-14,
+        "wsMaxDiffSecond": 1.4210854715202004e-14
+      }
+    }
+  ],
+  "docxRes": {
+    "ok": true,
+    "textLen": 3823,
+    "head": "互联网平台博主粉丝年度大会盛典策划案需求\n一、项目背景与目标\n某互联网平台拟于 2027 年 4 月中旬举办大型博主粉丝年度大会盛典，预计活动规模约 2000 人，整体预算约 2000 万元。\n活动需打造集 “年度荣誉盛典、博主内容展示、粉丝互动体验、品牌商业合作、平台生态传播” 于一体的年度标杆型线下活动，实现以下目标：\n强化平台博主生态凝聚力：通过年度荣誉、内容展演和粉丝互动，提升博主归属感、荣誉感及长期创作意愿。\n增强粉丝参与感与平台认同感：为核心粉丝提供近距离接触博主、参与互动和内容共创的机会。\n提升平台品",
+    "tail": "体策划方案及创意主题；\n活动流程、节目内容和互动机制；\n城市、场馆、酒店及交通接待建议；\n博主、粉丝、媒体及客户招募方案；\n传播推广及媒体传播方案；\n招商赞助体系及权益手册；\n舞美空间、市集动线及主要区域效果图；\n团队组织架构、人员配置及项目排期；\n分项预算表及不同版本配置；\n风险预案、审批清单、供应商清单及复盘方案。",
+    "peopleTotal": 2000,
+    "budgetTotalWan": 2000,
+    "groups": 4,
+    "counts": [
+      1000,
+      500,
+      200,
+      300
+    ],
+    "sum": 2000,
+    "dateText": "2027 年 4 月中旬",
+    "modules": 9,
+    "title": "平台博主粉丝年度大会盛典，最终名称可由策划团队提出建议"
+  }
+}

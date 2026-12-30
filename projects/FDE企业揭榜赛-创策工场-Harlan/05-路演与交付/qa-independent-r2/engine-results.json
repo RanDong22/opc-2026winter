@@ -1,0 +1,2293 @@
+{
+  "meta": {
+    "startedAt": "2026-12-30T14:36:25.133Z",
+    "pitch": "D:\\xiaohuanxiong\\opc-2026winter\\.worktree\\fde-01-mvp\\projects\\FDE企业揭榜赛-创策工场-Harlan\\04-数据与原型\\pitch-forge",
+    "coreVersion": "1.0.0",
+    "coreKeys": [
+      "VERSION",
+      "BUDGET_TIERS",
+      "BUDGET_TIER_LABELS",
+      "REQUIRED_MODULES",
+      "parseBrief",
+      "extractDocxText",
+      "buildBudget",
+      "rebalanceBudget",
+      "validateBudget",
+      "timeToMin",
+      "minToTime",
+      "validateRundown",
+      "buildRundown",
+      "generateDirections",
+      "validateConsistency"
+    ],
+    "pipelineKeys": [
+      "VERSION",
+      "generateProposal",
+      "generateSlides",
+      "rubricCheck",
+      "buildMarkdown",
+      "buildAcceptanceMatrix"
+    ],
+    "docxFiles": [
+      "测试场景-互联网平台博主粉丝年度大会盛典策划案需求.docx"
+    ],
+    "genMs": {
+      "officialMs": 35,
+      "secondMs": 36
+    }
+  },
+  "checks": {
+    "AC02_official_parseBrief": {
+      "pass": true,
+      "peopleTotal": 2000,
+      "budgetTotalWan": 2000,
+      "audienceCounts": [
+        1000,
+        500,
+        200,
+        300
+      ],
+      "ogSum": 2000,
+      "dateText": "2027 年 4 月中旬",
+      "eventDate": "2027-04-17",
+      "formTags": [
+        "外围市集",
+        "年度主盛典",
+        "分区互动体验",
+        "传播直播",
+        "年度荣誉表彰"
+      ],
+      "formTagsCoverAll4": true,
+      "goalsSample": [
+        "强化平台博主生态凝聚力",
+        "增强粉丝参与感与平台认同感",
+        "提升平台品牌影响力",
+        "促进商业合作转化"
+      ],
+      "requiredModulesLen": 9,
+      "requiredModules": [
+        "活动定位与创意主题",
+        "前期招募方案",
+        "传播推广方案",
+        "招商赞助与商业合作方案",
+        "活动形式及内容建议",
+        "演讲嘉宾建议",
+        "表演形式建议",
+        "城市及场馆推荐",
+        "交通、住宿及接待方案"
+      ],
+      "title": "平台博主粉丝年度大会盛典",
+      "industry": "互联网平台/内容生态"
+    },
+    "AC02_official_docx": {
+      "pass": true,
+      "err": null,
+      "textLen": 3823,
+      "textHead": "互联网平台博主粉丝年度大会盛典策划案需求\n一、项目背景与目标\n某互联网平台拟于 2027 年 4 月中旬举办大型博主粉丝年度大会盛典，预计活动规模约 2000 人，整体预算约 2000 万元。\n活动需打造集 “年度荣誉盛典、博主内容展示、粉丝互动体验、品牌商业合作、平台生态传播” 于一体的年度标杆型线下活动，实现以下目标：\n强化平台博主生态凝聚力：通过年度荣誉、内容展演和粉丝互动，提升博主归属感、",
+      "peopleTotal": 2000,
+      "budgetTotalWan": 2000,
+      "audienceCounts": [
+        1000,
+        500,
+        200,
+        300
+      ],
+      "dateText": "2027 年 4 月中旬"
+    },
+    "AC03_second_parseBrief": {
+      "pass": true,
+      "peopleTotal": 800,
+      "budgetTotalWan": 800,
+      "audienceCounts": [
+        360,
+        220,
+        120,
+        100
+      ],
+      "dateText": "2027 年 5 月中旬",
+      "industry": "新能源汽车",
+      "formTags": [
+        "城市外展市集",
+        "新车上市发布会",
+        "深度试乘试驾",
+        "全程传播直播",
+        "车主社群嘉年华"
+      ]
+    },
+    "AC03_proposal_diff": {
+      "pass": true,
+      "diffDims": {
+        "themeName": true,
+        "activityStructure": true,
+        "budgetWeights": true,
+        "guestTypes": true,
+        "citiesVenues": true,
+        "rundownContent": true
+      },
+      "mSameSummaries": [],
+      "officialName": "星河共鸣计划",
+      "secondName": "驭光而行·智启新程",
+      "officialProject": "星河共鸣计划 · 博主粉丝年度大会盛典",
+      "secondProject": "驭光而行·智启新程 · 新车上市发布暨车主嘉年华",
+      "officialSlogan": "每一束微光，都值得被星河看见",
+      "secondSlogan": "一束智电之光，照亮下一程出行想象",
+      "officialStruct": "星环交响·四幕史诗结构",
+      "secondStruct": "科技圣殿·硬核发布闭环",
+      "officialGuests": [
+        "平台核心管理层与战略发布代表",
+        "头部标杆博主与年度获奖者代表",
+        "成长型与垂直领域宝藏博主代表",
+        "行业研究专家与权威媒体主编",
+        "品牌客户代表与商业化嘉宾",
+        "人气主持人与跨界艺能嘉宾"
+      ],
+      "secondGuests": [
+        "汽车品牌高层与战略发布嘉宾",
+        "三电与智能驾驶总工程师嘉宾",
+        "头部汽车垂直媒体与车评人",
+        "明星车主与社群领袖代表",
+        "专业主持与跨界汽车文化嘉宾",
+        "行业政策学者与产业研究专家"
+      ],
+      "officialCities": [
+        "上海/上海世博展览馆",
+        "杭州/杭州大会展中心",
+        "成都/中国西部国际博览城"
+      ],
+      "secondCities": [
+        "上海/上海新国际博览中心",
+        "广州/广交会展馆（琶洲展馆）",
+        "成都/成都世纪城新国际会展中心"
+      ]
+    },
+    "AC03_crossIndustry_official": {
+      "pass": false,
+      "proposal": {
+        "试驾": 0,
+        "车主": 0,
+        "经销商": 0
+      },
+      "slides": {
+        "试驾": 0,
+        "车主": 1,
+        "经销商": 0
+      },
+      "modules": {
+        "试驾": 0,
+        "车主": 0,
+        "经销商": 0
+      }
+    },
+    "AC03_crossIndustry_second": {
+      "pass": true,
+      "proposal": {
+        "获奖博主专访": 0,
+        "粉丝团": 0,
+        "应援失控": 0,
+        "博主差旅": 0,
+        "分粉丝团批次入场": 0,
+        "圈层应援": 0
+      },
+      "slides": {
+        "获奖博主专访": 0,
+        "粉丝团": 0,
+        "应援失控": 0,
+        "博主差旅": 0,
+        "分粉丝团批次入场": 0,
+        "圈层应援": 0
+      },
+      "modules": {
+        "获奖博主专访": 0,
+        "粉丝团": 0,
+        "应援失控": 0,
+        "博主差旅": 0,
+        "分粉丝团批次入场": 0,
+        "圈层应援": 0
+      },
+      "platformBloggerHonor": 0
+    },
+    "AC09_official_cities_m8": {
+      "pass": false,
+      "alien": [
+        "西博城"
+      ],
+      "forbiddenHits": [
+        "杭州大会展中心",
+        "上海世博展览馆",
+        "中国西部国际博览城"
+      ],
+      "otherKnownVenuesInM8": [
+        "西博城"
+      ],
+      "slidesForbidden": [],
+      "cands": [
+        {
+          "venue": "上海世博展览馆",
+          "ws": 90.54,
+          "err": 1.4210854715202004e-14,
+          "inM8Venue": true,
+          "inM8Score": true,
+          "missingSpaces": []
+        },
+        {
+          "venue": "杭州大会展中心",
+          "ws": 90.1,
+          "err": 0,
+          "inM8Venue": true,
+          "inM8Score": true,
+          "missingSpaces": []
+        },
+        {
+          "venue": "中国西部国际博览城",
+          "ws": 90.06,
+          "err": 0,
+          "inM8Venue": true,
+          "inM8Score": true,
+          "missingSpaces": []
+        }
+      ]
+    },
+    "AC09_second_cities_m8_consistency": {
+      "pass": true,
+      "forbiddenHits": [],
+      "otherKnownVenuesInM8": [],
+      "slidesForbidden": [],
+      "cands": [
+        {
+          "city": "上海",
+          "venue": "上海新国际博览中心",
+          "ws": 91.28,
+          "err": 0,
+          "inM8Venue": true,
+          "inM8City": true,
+          "inM8Score": true,
+          "missingFields": [],
+          "missingSpaces": []
+        },
+        {
+          "city": "广州",
+          "venue": "广交会展馆（琶洲展馆）",
+          "ws": 91.24,
+          "err": 1.4210854715202004e-14,
+          "inM8Venue": true,
+          "inM8City": true,
+          "inM8Score": true,
+          "missingFields": [],
+          "missingSpaces": []
+        },
+        {
+          "city": "成都",
+          "venue": "成都世纪城新国际会展中心",
+          "ws": 90.84,
+          "err": 0,
+          "inM8Venue": true,
+          "inM8City": true,
+          "inM8Score": true,
+          "missingFields": [],
+          "missingSpaces": []
+        }
+      ]
+    },
+    "AC06_directions_structures_D": {
+      "pass": true,
+      "official": {
+        "count": 3,
+        "distinctDims": 5,
+        "aNames": [
+          "星河共鸣计划",
+          "热浪共创季",
+          "次元破壁者联盟"
+        ],
+        "aPrim": [
+          "#4F46E5",
+          "#FF6B4A",
+          "#0891B2"
+        ],
+        "aStruct": [
+          "星环交响·四幕史诗结构",
+          "落日派对·音乐季狂欢结构",
+          "虫洞跃迁·跨次元双线结构"
+        ],
+        "structOk": true,
+        "galaxyFirst": true
+      },
+      "second": {
+        "count": 3,
+        "distinctDims": 5,
+        "aNames": [
+          "驭光而行·智启新程",
+          "旷野玩家·即刻出发",
+          "智电星河·城市漫游"
+        ],
+        "aPrim": [
+          "#0E4FFF",
+          "#EA580C",
+          "#5B4BFF"
+        ],
+        "aStruct": [
+          "科技圣殿·硬核发布闭环",
+          "旷野营地·日落生活节",
+          "城市漫游·星夜发布剧场"
+        ],
+        "structOk": true
+      },
+      "crossDirDisjoint": true,
+      "structSampleKeys": [
+        "id",
+        "name",
+        "tagline",
+        "directionId",
+        "directionName",
+        "scheduleShape",
+        "marketFocus",
+        "ceremonyFocus",
+        "liveFocus",
+        "pros",
+        "cons",
+        "budgetFit",
+        "fit"
+      ],
+      "structProsConsSample": "{\"id\":\"st-galaxy-symphony\",\"name\":\"星环交响·四幕史诗结构\",\"tagline\":\"外围市集漫游 → 星环主剧场四幕荣誉交响 → 散场后粉丝星光夜市\",\"directionId\":\"galaxy\",\"directionName\":\"星河共鸣计划\",\"scheduleShape\":\"13:00 外围市集与 8 大分区开放 → 18:15 星光红毯与内场暖场 → 19:00–22:00 四幕式主盛典（180 分钟）→ 20:00 起外场星光夜市延时开放至 22:30 承接散场分流\",\"marketFocus\":\"以内容品类星系组织市集动线，把品牌能量补给站嵌入星系"
+    },
+    "AC07_depth_zeroPlaceholder": {
+      "pass": true,
+      "phCounts": {
+        "【待填写": 0,
+        "TODO": 0,
+        "待补充": 0,
+        "Lorem": 0,
+        "TBD": 0
+      },
+      "phExtra": {
+        "undefined": 0,
+        "NaN": 0
+      },
+      "cjkInJson": 103137,
+      "cjkInValues": 103137,
+      "mdLength": 142769,
+      "md2Length": 135203,
+      "modulesLen": 9,
+      "modIdsOk": true,
+      "modTitles": [
+        "活动定位与创意主题",
+        "前期招募方案",
+        "传播推广方案",
+        "招商赞助与商业合作方案",
+        "活动形式及内容建议",
+        "演讲嘉宾建议",
+        "表演形式建议",
+        "城市及场馆推荐",
+        "交通、住宿及接待方案"
+      ],
+      "modTitleKeywordsOk": true,
+      "obRequiredModules": [
+        "活动定位与创意主题",
+        "前期招募方案",
+        "传播推广方案",
+        "招商赞助与商业合作方案",
+        "活动形式及内容建议",
+        "演讲嘉宾建议",
+        "表演形式建议",
+        "城市及场馆推荐",
+        "交通、住宿及接待方案"
+      ],
+      "exIds": [
+        "org",
+        "budget",
+        "risks"
+      ],
+      "zonesLen": 8,
+      "zoneFieldStats": {
+        "goal": {
+          "shortCount": 0,
+          "uniqVals": 8,
+          "minLen": 81,
+          "totalSents": 8,
+          "dupSents": 0
+        },
+        "participation": {
+          "shortCount": 0,
+          "uniqVals": 8,
+          "minLen": 85,
+          "totalSents": 17,
+          "dupSents": 0
+        },
+        "queue": {
+          "shortCount": 0,
+          "uniqVals": 8,
+          "minLen": 91,
+          "totalSents": 19,
+          "dupSents": 0
+        },
+        "staffing": {
+          "shortCount": 0,
+          "uniqVals": 8,
+          "minLen": 89,
+          "totalSents": 12,
+          "dupSents": 0
+        },
+        "equipment": {
+          "shortCount": 0,
+          "uniqVals": 8,
+          "minLen": 101,
+          "totalSents": 8,
+          "dupSents": 0
+        },
+        "mediaOutput": {
+          "shortCount": 0,
+          "uniqVals": 8,
+          "minLen": 85,
+          "totalSents": 14,
+          "dupSents": 0
+        },
+        "brandIntegration": {
+          "shortCount": 0,
+          "uniqVals": 8,
+          "minLen": 78,
+          "totalSents": 12,
+          "dupSents": 0
+        }
+      },
+      "recGroups": [
+        "博主招募（平台优选创作者专项组）",
+        "粉丝招募（粉丝团代表专项管理组）",
+        "媒体招募（主流媒体与达人专项组）",
+        "客户及合作伙伴招募（品牌商务专项组）",
+        "志愿者及工作人员招募（执行保障专项组）"
+      ],
+      "recChecks": {
+        "blogWeiyue": true,
+        "fanHuangniu": true,
+        "mediaNews": true,
+        "mediaPack": true
+      },
+      "fanPoliceCounts": {
+        "属地公安": 1,
+        "公安报案": 0,
+        "向公安": 0,
+        "报案": 1,
+        "风控日志": 1,
+        "公安专线联动": 0,
+        "公安专线": 0
+      },
+      "fanPolicePhrases": [
+        "发滑块验证，必要时向属地公安机关报案并提供完整风控日志与票务"
+      ],
+      "secondRecChecks": {
+        "fanHuangniu": true,
+        "mediaNews": true,
+        "mediaPack": true
+      }
+    },
+    "Clean_police_wording": {
+      "pass": true,
+      "policeCounts": {
+        "属地公安": 1,
+        "公安报案": 0,
+        "向公安": 0,
+        "报案": 1,
+        "风控日志": 1,
+        "公安专线联动": 0,
+        "公安专线": 0
+      },
+      "policePhrases": [
+        "发滑块验证，必要时向属地公安机关报案并提供完整风控日志与票务"
+      ]
+    },
+    "Clean_copy_cleanliness": {
+      "pass": false,
+      "cleanMatrix": {
+        "officialProposalJson": {
+          "getUser": 0,
+          "峰值峰值": 0,
+          "像素像素": 0,
+          "采用「采用「": 0,
+          "dietary": 0,
+          "。。": 0,
+          "。；": 0,
+          "…": 0
+        },
+        "secondProposalJson": {
+          "getUser": 0,
+          "峰值峰值": 0,
+          "像素像素": 0,
+          "采用「采用「": 0,
+          "dietary": 0,
+          "。。": 0,
+          "。；": 0,
+          "…": 0
+        },
+        "officialSlides": {
+          "getUser": 0,
+          "峰值峰值": 0,
+          "像素像素": 0,
+          "采用「采用「": 0,
+          "dietary": 0,
+          "。。": 0,
+          "。；": 0,
+          "…": 0
+        },
+        "secondSlides": {
+          "getUser": 0,
+          "峰值峰值": 0,
+          "像素像素": 0,
+          "采用「采用「": 0,
+          "dietary": 0,
+          "。。": 0,
+          "。；": 0,
+          "…": 0
+        },
+        "officialMarkdown": {
+          "getUser": 0,
+          "峰值峰值": 0,
+          "像素像素": 0,
+          "采用「采用「": 0,
+          "dietary": 0,
+          "。。": 0,
+          "。；": 0,
+          "…": 0
+        },
+        "secondMarkdown": {
+          "getUser": 0,
+          "峰值峰值": 0,
+          "像素像素": 0,
+          "采用「采用「": 0,
+          "dietary": 0,
+          "。。": 0,
+          "。；": 0,
+          "…": 0
+        }
+      },
+      "nestedQuote": [
+        "「「",
+        "「「",
+        "「实行「",
+        "「寻找我的那一颗星——「",
+        "「《星河共创：2027 平台创作者生态战略与「",
+        "「安排在第一篇章颁奖之后，借获奖者热度承接干货分享，形成「",
+        "「安排在第二篇章「"
+      ],
+      "nestedQuote2": [
+        "「「",
+        "「实行「",
+        "「启用同平台资深技术专家替补登台，或切换为「"
+      ],
+      "tripleChar": [
+        "000",
+        "FFF",
+        "444",
+        "333",
+        "111"
+      ],
+      "dot3": {
+        "officialProposal": 0,
+        "secondProposal": 0,
+        "officialSlides": 0,
+        "secondSlides": 0
+      }
+    },
+    "AC08_official_blank_filled_D": {
+      "pass": true,
+      "commPhases": {
+        "warmup": {
+          "hasPeriod": true,
+          "hasTheme": true,
+          "actionsLen": 6,
+          "channelsLen": 7,
+          "kpisLen": 5,
+          "ok": true
+        },
+        "burst": {
+          "hasPeriod": true,
+          "hasTheme": true,
+          "actionsLen": 6,
+          "channelsLen": 7,
+          "kpisLen": 5,
+          "ok": true
+        },
+        "longtail": {
+          "hasPeriod": true,
+          "hasTheme": true,
+          "actionsLen": 6,
+          "channelsLen": 6,
+          "kpisLen": 5,
+          "ok": true
+        }
+      },
+      "metricsLen": 7,
+      "metricsNoAssump": 0,
+      "tierPrices": [
+        600,
+        300,
+        120,
+        30
+      ],
+      "tierMonotonicDesc": true,
+      "tierRightsLens": [
+        12,
+        12,
+        11,
+        10
+      ],
+      "sponsorCoverNaming": true,
+      "sponsorCoverExposure": true,
+      "secondSponsorPrices": [
+        240,
+        120,
+        50,
+        15
+      ],
+      "risksLen": 13,
+      "risksGte12": true,
+      "risksFieldsOk": true,
+      "approvalsLen": 10,
+      "suppliersLen": 11,
+      "hasReviewPlan": true,
+      "disclaimer": "拟邀方向示意，非已确认出席",
+      "awardsLen": 12,
+      "awardsGte12": true,
+      "perfsLen": 6,
+      "perfBad": []
+    },
+    "AC10_budget_rebalance_strictSum": {
+      "pass": true,
+      "defaultStrictSum": true,
+      "defaultPctSum": 100.00000000000001,
+      "defaultPctRoundMismatchCount": 0,
+      "passCount": 43,
+      "totalCases": 43,
+      "strictSumPassCount": 43,
+      "gridPassCount": 43,
+      "pctRoundExactPassCount": 20,
+      "failuresCount": 0,
+      "edgeNoNaNOk": true
+    },
+    "AC11_rundown_all_directions": {
+      "pass": true,
+      "rows": [
+        {
+          "label": "official",
+          "dir": "galaxy",
+          "mode": "buildRundown",
+          "n": 16,
+          "firstStart": "19:00",
+          "lastEnd": "22:00",
+          "totalMinutes": 180,
+          "sumMin": 180,
+          "continuous": true,
+          "minOk": true,
+          "fieldsOk": true,
+          "timeFmtOk": true,
+          "vrOk": true,
+          "vrErrors": [],
+          "ok": true
+        },
+        {
+          "label": "official",
+          "dir": "galaxy",
+          "mode": "proposal",
+          "n": 16,
+          "firstStart": "19:00",
+          "lastEnd": "22:00",
+          "totalMinutes": 180,
+          "sumMin": 180,
+          "continuous": true,
+          "minOk": true,
+          "fieldsOk": true,
+          "timeFmtOk": true,
+          "vrOk": true,
+          "vrErrors": [],
+          "ok": true
+        },
+        {
+          "label": "official",
+          "dir": "heat-wave",
+          "mode": "buildRundown",
+          "n": 16,
+          "firstStart": "17:30",
+          "lastEnd": "20:30",
+          "totalMinutes": 180,
+          "sumMin": 180,
+          "continuous": true,
+          "minOk": true,
+          "fieldsOk": true,
+          "timeFmtOk": true,
+          "vrOk": true,
+          "vrErrors": [],
+          "ok": true
+        },
+        {
+          "label": "official",
+          "dir": "heat-wave",
+          "mode": "proposal",
+          "n": 16,
+          "firstStart": "17:30",
+          "lastEnd": "20:30",
+          "totalMinutes": 180,
+          "sumMin": 180,
+          "continuous": true,
+          "minOk": true,
+          "fieldsOk": true,
+          "timeFmtOk": true,
+          "vrOk": true,
+          "vrErrors": [],
+          "ok": true
+        },
+        {
+          "label": "official",
+          "dir": "dimension-league",
+          "mode": "buildRundown",
+          "n": 16,
+          "firstStart": "19:00",
+          "lastEnd": "22:00",
+          "totalMinutes": 180,
+          "sumMin": 180,
+          "continuous": true,
+          "minOk": true,
+          "fieldsOk": true,
+          "timeFmtOk": true,
+          "vrOk": true,
+          "vrErrors": [],
+          "ok": true
+        },
+        {
+          "label": "official",
+          "dir": "dimension-league",
+          "mode": "proposal",
+          "n": 16,
+          "firstStart": "19:00",
+          "lastEnd": "22:00",
+          "totalMinutes": 180,
+          "sumMin": 180,
+          "continuous": true,
+          "minOk": true,
+          "fieldsOk": true,
+          "timeFmtOk": true,
+          "vrOk": true,
+          "vrErrors": [],
+          "ok": true
+        },
+        {
+          "label": "second",
+          "dir": "aurora-drive",
+          "mode": "buildRundown",
+          "n": 16,
+          "firstStart": "14:00",
+          "lastEnd": "16:40",
+          "totalMinutes": 160,
+          "sumMin": 160,
+          "continuous": true,
+          "minOk": true,
+          "fieldsOk": true,
+          "timeFmtOk": true,
+          "vrOk": true,
+          "vrErrors": [],
+          "ok": true
+        },
+        {
+          "label": "second",
+          "dir": "aurora-drive",
+          "mode": "proposal",
+          "n": 16,
+          "firstStart": "14:00",
+          "lastEnd": "16:40",
+          "totalMinutes": 160,
+          "sumMin": 160,
+          "continuous": true,
+          "minOk": true,
+          "fieldsOk": true,
+          "timeFmtOk": true,
+          "vrOk": true,
+          "vrErrors": [],
+          "ok": true
+        },
+        {
+          "label": "second",
+          "dir": "wild-players",
+          "mode": "buildRundown",
+          "n": 16,
+          "firstStart": "15:00",
+          "lastEnd": "18:00",
+          "totalMinutes": 180,
+          "sumMin": 180,
+          "continuous": true,
+          "minOk": true,
+          "fieldsOk": true,
+          "timeFmtOk": true,
+          "vrOk": true,
+          "vrErrors": [],
+          "ok": true
+        },
+        {
+          "label": "second",
+          "dir": "wild-players",
+          "mode": "proposal",
+          "n": 16,
+          "firstStart": "15:00",
+          "lastEnd": "18:00",
+          "totalMinutes": 180,
+          "sumMin": 180,
+          "continuous": true,
+          "minOk": true,
+          "fieldsOk": true,
+          "timeFmtOk": true,
+          "vrOk": true,
+          "vrErrors": [],
+          "ok": true
+        },
+        {
+          "label": "second",
+          "dir": "city-roam",
+          "mode": "buildRundown",
+          "n": 16,
+          "firstStart": "19:00",
+          "lastEnd": "21:40",
+          "totalMinutes": 160,
+          "sumMin": 160,
+          "continuous": true,
+          "minOk": true,
+          "fieldsOk": true,
+          "timeFmtOk": true,
+          "vrOk": true,
+          "vrErrors": [],
+          "ok": true
+        },
+        {
+          "label": "second",
+          "dir": "city-roam",
+          "mode": "proposal",
+          "n": 16,
+          "firstStart": "19:00",
+          "lastEnd": "21:40",
+          "totalMinutes": 160,
+          "sumMin": 160,
+          "continuous": true,
+          "minOk": true,
+          "fieldsOk": true,
+          "timeFmtOk": true,
+          "vrOk": true,
+          "vrErrors": [],
+          "ok": true
+        }
+      ]
+    },
+    "AC12_rubric_and_consistency_D": {
+      "pass": true,
+      "rubScore": 100,
+      "rubMax": 100,
+      "rubItemsLen": 12,
+      "rubItems": [
+        {
+          "id": "content_volume",
+          "label": "方案中文正文总量与篇幅扎实度",
+          "pass": true,
+          "weight": 10
+        },
+        {
+          "id": "no_placeholder",
+          "label": "零占位符与零非法数值输出",
+          "pass": true,
+          "weight": 8
+        },
+        {
+          "id": "brief_fidelity",
+          "label": "人群结构与 Brief 口径严格勾稽",
+          "pass": true,
+          "weight": 8
+        },
+        {
+          "id": "budget_reconcile",
+          "label": "预算分项合计与占比双勾稽（含篡改检测）",
+          "pass": true,
+          "weight": 10
+        },
+        {
+          "id": "rundown_reconcile",
+          "label": "分钟级 Rundown 连续无重叠且时长勾稽",
+          "pass": true,
+          "weight": 8
+        },
+        {
+          "id": "modules_complete",
+          "label": "9 大核心模块齐全且结构达标签",
+          "pass": true,
+          "weight": 10
+        },
+        {
+          "id": "zones_complete",
+          "label": "8 大互动分区齐全且 8 字段均≥25 字",
+          "pass": true,
+          "weight": 10
+        },
+        {
+          "id": "direction_diff",
+          "label": "三大创意方向差异化互不包含",
+          "pass": true,
+          "weight": 8
+        },
+        {
+          "id": "comm_format",
+          "label": "三阶段传播、渠道、指标假设与直播方案完整",
+          "pass": true,
+          "weight": 8
+        },
+        {
+          "id": "sponsor_tiers",
+          "label": "赞助档位价格有序、权益递增与回款实算",
+          "pass": true,
+          "weight": 8
+        },
+        {
+          "id": "guest_risk_compliance",
+          "label": "嘉宾拟邀合规声明、风险与审批清单充足",
+          "pass": true,
+          "weight": 8
+        },
+        {
+          "id": "theme_depth",
+          "label": "创意主题与品牌关系阐述深度及 Markdown 完整度",
+          "pass": true,
+          "weight": 4
+        }
+      ],
+      "tampers": [
+        {
+          "name": "budget_plus_500",
+          "score": 90,
+          "scoreDrop": 10,
+          "failedItems": [
+            "budget_reconcile:预算分项合计与占比双勾稽（含篡改检测）"
+          ],
+          "vcOk": false,
+          "vcErrors": [
+            "[budget_sum] 预算分项 12 项合计 2500 万元，目标总预算 2000 万元"
+          ],
+          "vcFailedChecks": [
+            "budget_sum"
+          ],
+          "ok": true
+        },
+        {
+          "name": "budget_plus_500_stateWrap",
+          "score": 90,
+          "scoreDrop": 10,
+          "failedItems": [
+            "budget_reconcile:预算分项合计与占比双勾稽（含篡改检测）"
+          ],
+          "vcOk": false,
+          "vcErrors": [
+            "[budget_sum] 预算分项 12 项合计 2500 万元，目标总预算 2000 万元",
+            "[rundown_continuous] 缺少 Rundown 环节数据",
+            "[rundown_duration] 缺少 Rundown 时长数据",
+            "[zones_7_elements] 共 0 个分区，每区核验 7 要素非空（≥8 字）",
+            "[guest_compliance] 嘉宾免责声明：「缺失」，嘉宾分类 0 类（要求 ≥5 类）",
+            "[risk_count] 当前风险 0 项（要求 ≥10 项且含触发条件/预防/应急/责任人）"
+          ],
+          "vcFailedChecks": [
+            "budget_sum",
+            "rundown_continuous",
+            "rundown_duration",
+            "zones_7_elements",
+            "guest_compliance",
+            "risk_count",
+            "sponsor_logic"
+          ],
+          "ok": true
+        },
+        {
+          "name": "delete_one_module",
+          "score": 90,
+          "scoreDrop": 10,
+          "failedItems": [
+            "modules_complete:9 大核心模块齐全且结构达标签"
+          ],
+          "vcOk": false,
+          "vcErrors": [
+            "[modules_coverage] 当前模块数 8（要求 m1–m9 共 9 项）"
+          ],
+          "vcFailedChecks": [
+            "modules_coverage"
+          ],
+          "ok": true
+        },
+        {
+          "name": "delete_one_module_stateWrap",
+          "score": 90,
+          "scoreDrop": 10,
+          "failedItems": [
+            "modules_complete:9 大核心模块齐全且结构达标签"
+          ],
+          "vcOk": false,
+          "vcErrors": [
+            "[rundown_continuous] 缺少 Rundown 环节数据",
+            "[rundown_duration] 缺少 Rundown 时长数据",
+            "[zones_7_elements] 共 0 个分区，每区核验 7 要素非空（≥8 字）",
+            "[modules_coverage] 当前模块数 8（要求 m1–m9 共 9 项）",
+            "[guest_compliance] 嘉宾免责声明：「缺失」，嘉宾分类 0 类（要求 ≥5 类）",
+            "[risk_count] 当前风险 0 项（要求 ≥10 项且含触发条件/预防/应急/责任人）"
+          ],
+          "vcFailedChecks": [
+            "rundown_continuous",
+            "rundown_duration",
+            "zones_7_elements",
+            "modules_coverage",
+            "guest_compliance",
+            "risk_count",
+            "sponsor_logic"
+          ],
+          "ok": true
+        },
+        {
+          "name": "clear_zones_empty_array",
+          "score": 90,
+          "scoreDrop": 10,
+          "failedItems": [
+            "zones_complete:8 大互动分区齐全且 8 字段均≥25 字"
+          ],
+          "vcOk": false,
+          "vcErrors": [
+            "[zones_7_elements] 共 0 个分区，每区核验 7 要素非空（≥8 字）"
+          ],
+          "vcFailedChecks": [
+            "zones_7_elements"
+          ],
+          "ok": true
+        },
+        {
+          "name": "clear_zones_fields_empty_str",
+          "score": 90,
+          "scoreDrop": 10,
+          "failedItems": [
+            "zones_complete:8 大互动分区齐全且 8 字段均≥25 字"
+          ],
+          "vcOk": false,
+          "vcErrors": [
+            "[zones_7_elements] 共 8 个分区，每区核验 7 要素非空（≥8 字）；异常分区：年度内容数据或平台生态成果展陈区"
+          ],
+          "vcFailedChecks": [
+            "zones_7_elements"
+          ],
+          "ok": true
+        },
+        {
+          "name": "clear_zones_fields_empty_str_stateWrap",
+          "score": 90,
+          "scoreDrop": 10,
+          "failedItems": [
+            "zones_complete:8 大互动分区齐全且 8 字段均≥25 字"
+          ],
+          "vcOk": false,
+          "vcErrors": [
+            "[rundown_continuous] 缺少 Rundown 环节数据",
+            "[rundown_duration] 缺少 Rundown 时长数据",
+            "[zones_7_elements] 共 0 个分区，每区核验 7 要素非空（≥8 字）",
+            "[guest_compliance] 嘉宾免责声明：「缺失」，嘉宾分类 0 类（要求 ≥5 类）",
+            "[risk_count] 当前风险 0 项（要求 ≥10 项且含触发条件/预防/应急/责任人）",
+            "[sponsor_logic] 共 0 档赞助："
+          ],
+          "vcFailedChecks": [
+            "rundown_continuous",
+            "rundown_duration",
+            "zones_7_elements",
+            "guest_compliance",
+            "risk_count",
+            "sponsor_logic"
+          ],
+          "ok": true
+        },
+        {
+          "name": "audience_sum_mismatch",
+          "score": 92,
+          "scoreDrop": 8,
+          "failedItems": [
+            "brief_fidelity:人群结构与 Brief 口径严格勾稽"
+          ],
+          "vcOk": false,
+          "vcErrors": [
+            "[audience_sum] 当前 4 组人群合计 2123 人，Brief 目标总人数 2000 人，差额 -123 人"
+          ],
+          "vcFailedChecks": [
+            "audience_sum"
+          ],
+          "ok": true
+        }
+      ]
+    },
+    "AC15_slides_matrix_D": {
+      "pass": true,
+      "officialSlides": 36,
+      "secondSlides": 36,
+      "matrixLen": 22,
+      "missingCodes": [],
+      "badRefs": [],
+      "slideLayouts": [
+        {
+          "page": 1,
+          "title": "星河共鸣计划 · 博主粉丝年度大会盛典",
+          "layout": "cover",
+          "hasTable": false,
+          "hasImage": true,
+          "bulletsLen": 3,
+          "maxBulletLen": 30,
+          "subtitleLen": 19
+        },
+        {
+          "page": 2,
+          "title": "全案目录：九大模块与执行全景",
+          "layout": "toc",
+          "hasTable": false,
+          "hasImage": false,
+          "bulletsLen": 6,
+          "maxBulletLen": 29,
+          "subtitleLen": 20
+        },
+        {
+          "page": 3,
+          "title": "执行摘要：核心规模与投入产出概览",
+          "layout": "kpi",
+          "hasTable": false,
+          "hasImage": false,
+          "bulletsLen": 3,
+          "maxBulletLen": 35,
+          "subtitleLen": 32
+        },
+        {
+          "page": 4,
+          "title": "活动定位与创意概念：星河共鸣计划",
+          "layout": "cards",
+          "hasTable": false,
+          "hasImage": false,
+          "bulletsLen": 6,
+          "maxBulletLen": 36,
+          "subtitleLen": 17
+        },
+        {
+          "page": 5,
+          "title": "主视觉 KV 与整体视觉调性",
+          "layout": "visual_split",
+          "hasTable": false,
+          "hasImage": true,
+          "bulletsLen": 6,
+          "maxBulletLen": 32,
+          "subtitleLen": 23
+        },
+        {
+          "page": 6,
+          "title": "三大创意方向比选与差异化定位",
+          "layout": "table",
+          "hasTable": true,
+          "hasImage": false,
+          "bulletsLen": 1,
+          "maxBulletLen": 20,
+          "subtitleLen": 22
+        },
+        {
+          "page": 7,
+          "title": "三套活动结构比选：节奏、市集与盛典侧重",
+          "layout": "table",
+          "hasTable": true,
+          "hasImage": false,
+          "bulletsLen": 1,
+          "maxBulletLen": 16,
+          "subtitleLen": 18
+        },
+        {
+          "page": 8,
+          "title": "人群结构与核心诉求：四组受众精准画像",
+          "layout": "table",
+          "hasTable": true,
+          "hasImage": false,
+          "bulletsLen": 0,
+          "maxBulletLen": 0,
+          "subtitleLen": 29
+        },
+        {
+          "page": 9,
+          "title": "人群画像深化与分级权益",
+          "layout": "cards",
+          "hasTable": false,
+          "hasImage": false,
+          "bulletsLen": 6,
+          "maxBulletLen": 42,
+          "subtitleLen": 26
+        },
+        {
+          "page": 10,
+          "title": "候选城市与场馆加权评分对比",
+          "layout": "table",
+          "hasTable": true,
+          "hasImage": false,
+          "bulletsLen": 2,
+          "maxBulletLen": 39,
+          "subtitleLen": 29
+        },
+        {
+          "page": 11,
+          "title": "推荐场馆空间与住宿接待配套",
+          "layout": "cards",
+          "hasTable": false,
+          "hasImage": false,
+          "bulletsLen": 6,
+          "maxBulletLen": 40,
+          "subtitleLen": 20
+        },
+        {
+          "page": 12,
+          "title": "整体动线：从外围体验到主盛典高光闭环",
+          "layout": "timeline",
+          "hasTable": false,
+          "hasImage": false,
+          "bulletsLen": 6,
+          "maxBulletLen": 33,
+          "subtitleLen": 18
+        },
+        {
+          "page": 13,
+          "title": "主舞台舞美全景：沉浸式剧场",
+          "layout": "visual_full",
+          "hasTable": false,
+          "hasImage": true,
+          "bulletsLen": 3,
+          "maxBulletLen": 32,
+          "subtitleLen": 24
+        },
+        {
+          "page": 14,
+          "title": "颁奖时刻舞台视觉：荣誉加冕高光",
+          "layout": "visual_full",
+          "hasTable": false,
+          "hasImage": true,
+          "bulletsLen": 4,
+          "maxBulletLen": 29,
+          "subtitleLen": 18
+        },
+        {
+          "page": 15,
+          "title": "外围市集规划与展位分级体系",
+          "layout": "visual_split",
+          "hasTable": false,
+          "hasImage": true,
+          "bulletsLen": 5,
+          "maxBulletLen": 30,
+          "subtitleLen": 23
+        },
+        {
+          "page": 16,
+          "title": "8 大互动分区配置矩阵（上：1–4 区）",
+          "layout": "table",
+          "hasTable": true,
+          "hasImage": false,
+          "bulletsLen": 1,
+          "maxBulletLen": 26,
+          "subtitleLen": 27
+        },
+        {
+          "page": 17,
+          "title": "8 大互动分区配置矩阵（下：5–8 区）",
+          "layout": "table",
+          "hasTable": true,
+          "hasImage": false,
+          "bulletsLen": 1,
+          "maxBulletLen": 23,
+          "subtitleLen": 19
+        },
+        {
+          "page": 18,
+          "title": "品牌带货与产品体验专区",
+          "layout": "visual_split",
+          "hasTable": false,
+          "hasImage": true,
+          "bulletsLen": 5,
+          "maxBulletLen": 31,
+          "subtitleLen": 25
+        },
+        {
+          "page": 19,
+          "title": "粉丝应援与打卡互动体验",
+          "layout": "visual_split",
+          "hasTable": false,
+          "hasImage": true,
+          "bulletsLen": 5,
+          "maxBulletLen": 30,
+          "subtitleLen": 25
+        },
+        {
+          "page": 20,
+          "title": "内容展陈与年度生态数据长廊",
+          "layout": "visual_split",
+          "hasTable": false,
+          "hasImage": true,
+          "bulletsLen": 5,
+          "maxBulletLen": 33,
+          "subtitleLen": 24
+        },
+        {
+          "page": 21,
+          "title": "博主沙龙与 VIP 商务洽谈空间",
+          "layout": "visual_split",
+          "hasTable": false,
+          "hasImage": true,
+          "bulletsLen": 5,
+          "maxBulletLen": 31,
+          "subtitleLen": 21
+        },
+        {
+          "page": 22,
+          "title": "主盛典分钟级 Rundown（上：第 1–8 环节）",
+          "layout": "table",
+          "hasTable": true,
+          "hasImage": false,
+          "bulletsLen": 1,
+          "maxBulletLen": 25,
+          "subtitleLen": 31
+        },
+        {
+          "page": 23,
+          "title": "主盛典分钟级 Rundown（下：第 9–16 环节）",
+          "layout": "table",
+          "hasTable": true,
+          "hasImage": false,
+          "bulletsLen": 1,
+          "maxBulletLen": 26,
+          "subtitleLen": 22
+        },
+        {
+          "page": 24,
+          "title": "年度奖项体系与评选规则（12 项）",
+          "layout": "table",
+          "hasTable": true,
+          "hasImage": false,
+          "bulletsLen": 3,
+          "maxBulletLen": 52,
+          "subtitleLen": 26
+        },
+        {
+          "page": 25,
+          "title": "奖杯设计与物料延展体系",
+          "layout": "visual_split",
+          "hasTable": false,
+          "hasImage": true,
+          "bulletsLen": 5,
+          "maxBulletLen": 42,
+          "subtitleLen": 24
+        },
+        {
+          "page": 26,
+          "title": "演讲嘉宾建议与邀请风控",
+          "layout": "table",
+          "hasTable": true,
+          "hasImage": false,
+          "bulletsLen": 3,
+          "maxBulletLen": 39,
+          "subtitleLen": 27
+        },
+        {
+          "page": 27,
+          "title": "表演形式与节目编排建议",
+          "layout": "table",
+          "hasTable": true,
+          "hasImage": false,
+          "bulletsLen": 1,
+          "maxBulletLen": 32,
+          "subtitleLen": 29
+        },
+        {
+          "page": 28,
+          "title": "前期招募方案：博主与粉丝",
+          "layout": "cards",
+          "hasTable": false,
+          "hasImage": false,
+          "bulletsLen": 6,
+          "maxBulletLen": 45,
+          "subtitleLen": 16
+        },
+        {
+          "page": 29,
+          "title": "前期招募方案：媒体、伙伴与志愿者",
+          "layout": "cards",
+          "hasTable": false,
+          "hasImage": false,
+          "bulletsLen": 6,
+          "maxBulletLen": 43,
+          "subtitleLen": 18
+        },
+        {
+          "page": 30,
+          "title": "传播推广三阶段节奏：预热 · 爆发 · 长尾",
+          "layout": "table",
+          "hasTable": true,
+          "hasImage": false,
+          "bulletsLen": 1,
+          "maxBulletLen": 31,
+          "subtitleLen": 29
+        },
+        {
+          "page": 31,
+          "title": "传播指标与直播切片计划",
+          "layout": "kpi",
+          "hasTable": false,
+          "hasImage": false,
+          "bulletsLen": 5,
+          "maxBulletLen": 47,
+          "subtitleLen": 37
+        },
+        {
+          "page": 32,
+          "title": "招商赞助等级与权益报价",
+          "layout": "table",
+          "hasTable": true,
+          "hasImage": false,
+          "bulletsLen": 2,
+          "maxBulletLen": 32,
+          "subtitleLen": 31
+        },
+        {
+          "page": 33,
+          "title": "品牌曝光资源矩阵与主舞台冠名包",
+          "layout": "cards",
+          "hasTable": false,
+          "hasImage": false,
+          "bulletsLen": 6,
+          "maxBulletLen": 50,
+          "subtitleLen": 29
+        },
+        {
+          "page": 34,
+          "title": "组织架构与全周期项目排期",
+          "layout": "cards",
+          "hasTable": false,
+          "hasImage": false,
+          "bulletsLen": 6,
+          "maxBulletLen": 32,
+          "subtitleLen": 29
+        },
+        {
+          "page": 35,
+          "title": "分项预算与三档配置比选",
+          "layout": "table",
+          "hasTable": true,
+          "hasImage": false,
+          "bulletsLen": 4,
+          "maxBulletLen": 36,
+          "subtitleLen": 35
+        },
+        {
+          "page": 36,
+          "title": "风险预案、审批清单与交付承诺",
+          "layout": "table",
+          "hasTable": true,
+          "hasImage": false,
+          "bulletsLen": 4,
+          "maxBulletLen": 38,
+          "subtitleLen": 36
+        }
+      ],
+      "slideLayoutIssues": [
+        {
+          "page": 22,
+          "title": "主盛典分钟级 Rundown（上：第 1–8 环节）",
+          "layout": "table",
+          "issues": [
+            "tableRows=8"
+          ],
+          "hasImage": false,
+          "hasTable": true
+        },
+        {
+          "page": 23,
+          "title": "主盛典分钟级 Rundown（下：第 9–16 环节）",
+          "layout": "table",
+          "issues": [
+            "tableRows=8"
+          ],
+          "hasImage": false,
+          "hasTable": true
+        }
+      ]
+    },
+    "AC22_boundary_D": {
+      "pass": true,
+      "edgeParse": {
+        "empty": {
+          "err": null,
+          "ms": 0,
+          "peopleTotal": 500,
+          "budgetTotalWan": 100,
+          "audienceLen": 4
+        },
+        "short500_100": {
+          "err": null,
+          "ms": 0,
+          "peopleTotal": 500,
+          "budgetTotalWan": 100,
+          "audienceLen": 4
+        },
+        "long10000": {
+          "err": null,
+          "ms": 1,
+          "peopleTotal": 500,
+          "budgetTotalWan": 100,
+          "audienceLen": 4
+        }
+      },
+      "edgeNoNaNOk": true
+    }
+  },
+  "details": {
+    "slideCounts": {
+      "official": 36,
+      "second": 36
+    },
+    "secondBroaderTerms": {
+      "counts": {
+        "博主": 0,
+        "应援": 0,
+        "粉丝团": 0,
+        "年度盛典": 2,
+        "星河": 10
+      },
+      "contexts": {
+        "博主": [],
+        "应援": [],
+        "粉丝团": []
+      }
+    },
+    "m8": {
+      "official": {
+        "m8Id": "m8",
+        "m8Title": "城市及场馆推荐",
+        "m8Len": 5107,
+        "m8Snippet": "{\"summary\":\"采用六维加权模型（权重和=1）评估上海世博展览馆、杭州大会展中心、中国西部国际博览城三座真实候选场馆，围绕 2000 人容量与 2000 万元预算推荐首选城市，并给出 8 类配套空间规划。\",\"blocks\":[{\"type\":\"text\",\"heading\":\"一、城市筛选逻辑与六维加权评分模型\",\"text\":\"城市与场馆的选择直接决定嘉宾到场便利度、舞美呈现上限与场租成本效率。针对「星河共鸣计划」举办节点（2027 年 4 月中旬），我们从品牌与城市影响力（权重 0.18）、交通接驳便利度（权重 0.2）、场馆硬体容量层高承重（权重 0.2）、周边酒店承载（权重 0.12）、租赁与综合成本（权重 0.18）以及城市吸引力与圈层号召力（权重 0.12）六个维度构建加权模型，六项权重相加严格等于 1.00。最终三家真实候选场馆加权得分分别为：上海「上海世博展览馆」90.54 分、杭州「杭州大会展中心」90.1 分、成都「中国西部国际博览城」90.06 分。6 维加权模型（品牌与城市影响力 brand 18%、交通接驳便利度 transport 20%、场馆硬体",
+        "candChecks": [
+          {
+            "city": "上海",
+            "venue": "上海世博展览馆",
+            "weightedScore": 90.54,
+            "scoreSumRaw": 90.54,
+            "scoreSumNorm": 90.54,
+            "scoreErr": 1.4210854715202004e-14,
+            "missingFields": [],
+            "scoresKeys": [
+              "brand",
+              "transport",
+              "venue",
+              "hotel",
+              "cost",
+              "appeal"
+            ],
+            "spacesCount": 8,
+            "spaceNames": [
+              "主会场",
+              "市集区",
+              "VIP 接待区",
+              "媒体工作区",
+              "化妆间",
+              "道具间",
+              "仓储区",
+              "车辆停靠"
+            ],
+            "missingSpaces": [],
+            "inM8Venue": true,
+            "inM8City": true,
+            "inM8Score": true,
+            "venueInSlidesNotes": null
+          },
+          {
+            "city": "杭州",
+            "venue": "杭州大会展中心",
+            "weightedScore": 90.1,
+            "scoreSumRaw": 90.1,
+            "scoreSumNorm": 90.1,
+            "scoreErr": 0,
+            "missingFields": [],
+            "scoresKeys": [
+              "brand",
+              "transport",
+              "venue",
+              "hotel",
+              "cost",
+              "appeal"
+            ],
+            "spacesCount": 8,
+            "spaceNames": [
+              "主会场",
+              "市集区",
+              "VIP 接待区",
+              "媒体工作区",
+              "化妆间",
+              "道具间",
+              "仓储区",
+              "车辆停靠"
+            ],
+            "missingSpaces": [],
+            "inM8Venue": true,
+            "inM8City": true,
+            "inM8Score": true,
+            "venueInSlidesNotes": null
+          },
+          {
+            "city": "成都",
+            "venue": "中国西部国际博览城",
+            "weightedScore": 90.06,
+            "scoreSumRaw": 90.06,
+            "scoreSumNorm": 90.06,
+            "scoreErr": 0,
+            "missingFields": [],
+            "scoresKeys": [
+              "brand",
+              "transport",
+              "venue",
+              "hotel",
+              "cost",
+              "appeal"
+            ],
+            "spacesCount": 8,
+            "spaceNames": [
+              "主会场",
+              "市集区",
+              "VIP 接待区",
+              "媒体工作区",
+              "化妆间",
+              "道具间",
+              "仓储区",
+              "车辆停靠"
+            ],
+            "missingSpaces": [],
+            "inM8Venue": true,
+            "inM8City": true,
+            "inM8Score": true,
+            "venueInSlidesNotes": null
+          }
+        ],
+        "sortedDesc": true,
+        "forbiddenHits": [
+          "杭州大会展中心",
+          "上海世博展览馆",
+          "中国西部国际博览城"
+        ],
+        "otherKnownVenuesInM8": [
+          "西博城"
+        ],
+        "p10Title": "候选城市与场馆加权评分对比",
+        "p10Notes": "我们采用六维加权模型对上海、杭州、成都三个真实候选场馆进行量化比选。首选上海「上海世博展览馆」综合加权 90.54 分（品牌 95、交通 92、场馆硬体 94）；杭州与成都作为优质备选分别在租金性价比、区域号召力与档期弹性上形成互补。表中六维分数均为 60–100 区间相对评分，档期与正式报价需取得馆方书面盖章确认为准。",
+        "slidesForbidden": [],
+        "slotNoteOk": true,
+        "scoringNoteSample": "6 维加权模型（品牌与城市影响力 brand 18%、交通接驳便利度 transport 20%、场馆硬体容量层高承重 venue 20%、周边酒店承载 hotel 12%、租赁与综合成本 cost 18%、城市吸引力与圈层号召力 appeal 12%，权重之和 = 1.00），所有评分均在 60–100 分区间由策划组按公开参数与典型行业基准相对打分；weightedScore 按 Σ(scor",
+        "pass": false,
+        "alienVenuesInOfficialM8": [
+          "西博城"
+        ]
+      },
+      "second": {
+        "m8Id": "m8",
+        "m8Title": "城市及场馆推荐",
+        "m8Len": 5023,
+        "m8Snippet": "{\"summary\":\"采用六维加权模型（权重和=1）评估上海新国际博览中心、广交会展馆（琶洲展馆）、成都世纪城新国际会展中心三座真实候选场馆，围绕 800 人容量与 800 万元预算推荐首选城市，并给出 8 类配套空间规划。\",\"blocks\":[{\"type\":\"text\",\"heading\":\"一、城市筛选逻辑与六维加权评分模型\",\"text\":\"城市与场馆的选择直接决定嘉宾到场便利度、舞美呈现上限与场租成本效率。针对「驭光而行·智启新程」举办节点（2027 年 5 月中旬），我们从品牌与城市影响力（权重 0.18）、交通接驳便利度（权重 0.2）、场馆硬体容量层高承重（权重 0.2）、周边酒店承载（权重 0.12）、租赁与综合成本（权重 0.18）以及城市吸引力与圈层号召力（权重 0.12）六个维度构建加权模型，六项权重相加严格等于 1.00。最终三家真实候选场馆加权得分分别为：上海「上海新国际博览中心」91.28 分、广州「广交会展馆（琶洲展馆）」91.24 分、成都「成都世纪城新国际会展中心」90.84 分。6 维加权模型（品牌与城市影响力 brand 18%、交通接驳便利",
+        "candChecks": [
+          {
+            "city": "上海",
+            "venue": "上海新国际博览中心",
+            "weightedScore": 91.28,
+            "scoreSumRaw": 91.28,
+            "scoreSumNorm": 91.28,
+            "scoreErr": 0,
+            "missingFields": [],
+            "scoresKeys": [
+              "brand",
+              "transport",
+              "venue",
+              "hotel",
+              "cost",
+              "appeal"
+            ],
+            "spacesCount": 8,
+            "spaceNames": [
+              "主会场",
+              "市集区",
+              "VIP 接待区",
+              "媒体工作区",
+              "化妆间",
+              "道具间",
+              "仓储区",
+              "车辆停靠"
+            ],
+            "missingSpaces": [],
+            "inM8Venue": true,
+            "inM8City": true,
+            "inM8Score": true,
+            "venueInSlidesNotes": null
+          },
+          {
+            "city": "广州",
+            "venue": "广交会展馆（琶洲展馆）",
+            "weightedScore": 91.24,
+            "scoreSumRaw": 91.24,
+            "scoreSumNorm": 91.24,
+            "scoreErr": 1.4210854715202004e-14,
+            "missingFields": [],
+            "scoresKeys": [
+              "brand",
+              "transport",
+              "venue",
+              "hotel",
+              "cost",
+              "appeal"
+            ],
+            "spacesCount": 8,
+            "spaceNames": [
+              "主会场",
+              "市集区",
+              "VIP 接待区",
+              "媒体工作区",
+              "化妆间",
+              "道具间",
+              "仓储区",
+              "车辆停靠"
+            ],
+            "missingSpaces": [],
+            "inM8Venue": true,
+            "inM8City": true,
+            "inM8Score": true,
+            "venueInSlidesNotes": null
+          },
+          {
+            "city": "成都",
+            "venue": "成都世纪城新国际会展中心",
+            "weightedScore": 90.84,
+            "scoreSumRaw": 90.84,
+            "scoreSumNorm": 90.84,
+            "scoreErr": 0,
+            "missingFields": [],
+            "scoresKeys": [
+              "brand",
+              "transport",
+              "venue",
+              "hotel",
+              "cost",
+              "appeal"
+            ],
+            "spacesCount": 8,
+            "spaceNames": [
+              "主会场",
+              "市集区",
+              "VIP 接待区",
+              "媒体工作区",
+              "化妆间",
+              "道具间",
+              "仓储区",
+              "车辆停靠"
+            ],
+            "missingSpaces": [],
+            "inM8Venue": true,
+            "inM8City": true,
+            "inM8Score": true,
+            "venueInSlidesNotes": null
+          }
+        ],
+        "sortedDesc": true,
+        "forbiddenHits": [],
+        "otherKnownVenuesInM8": [],
+        "p10Title": "候选城市与场馆加权评分对比",
+        "p10Notes": "我们采用六维加权模型对上海、广州、成都三个真实候选场馆进行量化比选。首选上海「上海新国际博览中心」综合加权 91.28 分（品牌 96、交通 94、场馆硬体 90）；广州与成都作为优质备选分别在租金性价比、区域号召力与档期弹性上形成互补。表中六维分数均为 60–100 区间相对评分，档期与正式报价需取得馆方书面盖章确认为准。",
+        "slidesForbidden": [],
+        "slotNoteOk": true,
+        "scoringNoteSample": "6 维加权模型（品牌与城市影响力 brand 18%、交通接驳便利度 transport 20%、场馆硬体容量层高承重 venue 20%、周边酒店承载 hotel 12%、租赁与综合成本 cost 18%、城市吸引力与圈层号召力 appeal 12%，权重之和 = 1.00），所有评分均在 60–100 分区间由策划组按公开参数与典型行业基准相对打分；weightedScore 按 Σ(scor",
+        "pass": true
+      }
+    },
+    "secondCandidatesExpectedMatch": {
+      "actual": [
+        {
+          "city": "上海",
+          "venue": "上海新国际博览中心",
+          "weightedScore": 91.28
+        },
+        {
+          "city": "广州",
+          "venue": "广交会展馆（琶洲展馆）",
+          "weightedScore": 91.24
+        },
+        {
+          "city": "成都",
+          "venue": "成都世纪城新国际会展中心",
+          "weightedScore": 90.84
+        }
+      ],
+      "matchesPromptTrio": false
+    },
+    "defaultBudget": {
+      "tag": "default_standard_2000",
+      "target": 2000,
+      "n": 12,
+      "sum": 2000,
+      "sumMinusTarget": 0,
+      "strictSumEq": true,
+      "sumEq1e9": true,
+      "sumGrid": true,
+      "allGrid": true,
+      "allNonNeg": true,
+      "noNaN": true,
+      "pctSum": 100.00000000000001,
+      "pctStrictEq": false,
+      "pctStrict100": true,
+      "pctRoundMismatchCount": 0,
+      "pctRoundMismatchSample": [],
+      "validateOk": true,
+      "validateErrors": [],
+      "okStandard": true,
+      "items": [
+        {
+          "id": "b1",
+          "category": "舞美搭建与主舞台硬体",
+          "amountWan": 298.2,
+          "pct": 14.9
+        },
+        {
+          "id": "b2",
+          "category": "灯光音响与视频控台",
+          "amountWan": 171.5,
+          "pct": 8.6
+        },
+        {
+          "id": "b3",
+          "category": "创意视觉与多媒体内容制作",
+          "amountWan": 153.4,
+          "pct": 7.7
+        },
+        {
+          "id": "b4",
+          "category": "博主与嘉宾邀请及接待",
+          "amountWan": 225.6,
+          "pct": 11.3
+        },
+        {
+          "id": "b5",
+          "category": "表演演艺与版权",
+          "amountWan": 189.5,
+          "pct": 9.5
+        },
+        {
+          "id": "b6",
+          "category": "外围市集与展位搭建",
+          "amountWan": 198.6,
+          "pct": 9.9
+        },
+        {
+          "id": "b7",
+          "category": "招募与传播投放",
+          "amountWan": 198.6,
+          "pct": 9.9
+        },
+        {
+          "id": "b8",
+          "category": "直播技术与多机位摄制",
+          "amountWan": 135.4,
+          "pct": 6.8
+        },
+        {
+          "id": "b9",
+          "category": "酒店住宿与交通接驳",
+          "amountWan": 98.9,
+          "pct": 4.9
+        },
+        {
+          "id": "b10",
+          "category": "餐饮茶歇与物料证件",
+          "amountWan": 68.6,
+          "pct": 3.4
+        },
+        {
+          "id": "b11",
+          "category": "安保消防医疗与保险报批",
+          "amountWan": 144.4,
+          "pct": 7.2
+        },
+        {
+          "id": "b12",
+          "category": "项目执行与应急预备金",
+          "amountWan": 117.3,
+          "pct": 5.9
+        }
+      ],
+      "priorityAdvice": "标准配置策略（推荐基准）：均衡兼顾现场观演震撼度、直播传播品质与商业转化效率；P0 安全与核心制播足额锁定预算，P1 舞美与市集保障高品质交付，P2 演艺与体验升级实行「基础保底 + 招商超额部分解锁加码」的弹性机制，确保 92%/95% 预算红线前可控调优。",
+      "overrunRule": "总支出承诺额触及预算 92% 触发黄色预警（冻结 P2 新增采购并启动三方比价复核）、95% 触发橙色预警（冻结一切非 P0 变更申请与新增供应商合同）；任何动用应急预备金的单项支出超过 5 万元或预备金池使用超过 50%，须客户负责人与项目总控双签书面审批；单项分包超中标价 10% 自动触发熔断重议，严禁先执行后补签。"
+    },
+    "budgetSummary": {
+      "totalCases": 43,
+      "passCount": 43,
+      "strictSumPassCount": 43,
+      "gridPassCount": 43,
+      "pctSumPassCount": 43,
+      "pctRoundExactPassCount": 20,
+      "validatePassCount": 43,
+      "failures": [],
+      "pctMismatchCasesSample": [
+        {
+          "tag": "change_row0_to_300.7_target_2000",
+          "cnt": 1,
+          "sample": [
+            {
+              "id": "b12",
+              "amountWan": 117.1,
+              "pct": 5.8,
+              "round1Expected": 5.9
+            }
+          ]
+        },
+        {
+          "tag": "change_row0_to_300.7_no_changedId_target_2000",
+          "cnt": 1,
+          "sample": [
+            {
+              "id": "b12",
+              "amountWan": 117.2,
+              "pct": 5.8,
+              "round1Expected": 5.9
+            }
+          ]
+        },
+        {
+          "tag": "tier_flagship_row1_300.7",
+          "cnt": 1,
+          "sample": [
+            {
+              "id": "b6",
+              "amountWan": 190.9,
+              "pct": 9.6,
+              "round1Expected": 9.5
+            }
+          ]
+        },
+        {
+          "tag": "random_2_target_2419.4_idx_9_val_746.1",
+          "cnt": 1,
+          "sample": [
+            {
+              "id": "b8",
+              "amountWan": 117.3,
+              "pct": 4.9,
+              "round1Expected": 4.8
+            }
+          ]
+        },
+        {
+          "tag": "random_4_target_2622.3_idx_7_val_1306.8",
+          "cnt": 1,
+          "sample": [
+            {
+              "id": "b10",
+              "amountWan": 48.4,
+              "pct": 1.9,
+              "round1Expected": 1.8
+            }
+          ]
+        }
+      ],
+      "edgeInputs": [
+        {
+          "badVal": "-50",
+          "target": 2000,
+          "noNaN": true,
+          "allNonNeg": true,
+          "sum": 2000,
+          "strictSumEq": true,
+          "absSumEqTarget": true,
+          "sampleOut2": 0
+        },
+        {
+          "badVal": "-50",
+          "target": 0,
+          "noNaN": true,
+          "allNonNeg": true,
+          "sum": 0,
+          "strictSumEq": true,
+          "absSumEqTarget": true,
+          "sampleOut2": 0
+        },
+        {
+          "badVal": "-50",
+          "target": -100,
+          "noNaN": true,
+          "allNonNeg": true,
+          "sum": 0,
+          "strictSumEq": false,
+          "absSumEqTarget": false,
+          "sampleOut2": 0
+        },
+        {
+          "badVal": "-300.7",
+          "target": 2000,
+          "noNaN": true,
+          "allNonNeg": true,
+          "sum": 2000,
+          "strictSumEq": true,
+          "absSumEqTarget": true,
+          "sampleOut2": 0
+        },
+        {
+          "badVal": "-300.7",
+          "target": 0,
+          "noNaN": true,
+          "allNonNeg": true,
+          "sum": 0,
+          "strictSumEq": true,
+          "absSumEqTarget": true,
+          "sampleOut2": 0
+        },
+        {
+          "badVal": "-300.7",
+          "target": -100,
+          "noNaN": true,
+          "allNonNeg": true,
+          "sum": 0,
+          "strictSumEq": false,
+          "absSumEqTarget": false,
+          "sampleOut2": 0
+        },
+        {
+          "badVal": "abc",
+          "target": 2000,
+          "noNaN": true,
+          "allNonNeg": true,
+          "sum": 2000,
+          "strictSumEq": true,
+          "absSumEqTarget": true,
+          "sampleOut2": 0
+        },
+        {
+          "badVal": "abc",
+          "target": 0,
+          "noNaN": true,
+          "allNonNeg": true,
+          "sum": 0,
+          "strictSumEq": true,
+          "absSumEqTarget": true,
+          "sampleOut2": 0
+        },
+        {
+          "badVal": "abc",
+          "target": -100,
+          "noNaN": true,
+          "allNonNeg": true,
+          "sum": 0,
+          "strictSumEq": false,
+          "absSumEqTarget": false,
+          "sampleOut2": 0
+        },
+        {
+          "badVal": "NaN",
+          "target": 2000,
+          "noNaN": true,
+          "allNonNeg": true,
+          "sum": 2000,
+          "strictSumEq": true,
+          "absSumEqTarget": true,
+          "sampleOut2": 0
+        },
+        {
+          "badVal": "NaN",
+          "target": 0,
+          "noNaN": true,
+          "allNonNeg": true,
+          "sum": 0,
+          "strictSumEq": true,
+          "absSumEqTarget": true,
+          "sampleOut2": 0
+        },
+        {
+          "badVal": "NaN",
+          "target": -100,
+          "noNaN": true,
+          "allNonNeg": true,
+          "sum": 0,
+          "strictSumEq": false,
+          "absSumEqTarget": false,
+          "sampleOut2": 0
+        },
+        {
+          "badVal": "undefined",
+          "target": 2000,
+          "noNaN": true,
+          "allNonNeg": true,
+          "sum": 2000,
+          "strictSumEq": true,
+          "absSumEqTarget": true,
+          "sampleOut2": 0
+        },
+        {
+          "badVal": "undefined",
+          "target": 0,
+          "noNaN": true,
+          "allNonNeg": true,
+          "sum": 0,
+          "strictSumEq": true,
+          "absSumEqTarget": true,
+          "sampleOut2": 0
+        },
+        {
+          "badVal": "undefined",
+          "target": -100,
+          "noNaN": true,
+          "allNonNeg": true,
+          "sum": 0,
+          "strictSumEq": false,
+          "absSumEqTarget": false,
+          "sampleOut2": 0
+        }
+      ],
+      "tiersComparisonLen": 3,
+      "tiersComparisonSample": [
+        {
+          "tier": "lean",
+          "label": "精简配置",
+          "totalWan": 2000
+        },
+        {
+          "tier": "standard",
+          "label": "标准配置（推荐基准）",
+          "totalWan": 2000
+        },
+        {
+          "tier": "flagship",
+          "label": "旗舰配置",
+          "totalWan": 2000
+        }
+      ],
+      "tierItemDiffs": [
+        {
+          "tier": "lean",
+          "differingItems": 12
+        },
+        {
+          "tier": "flagship",
+          "differingItems": 12
+        }
+      ],
+      "validateBudgetSrc": "function validateBudget(items, targetTotalWan) {\r\n    const errors = [];\r\n    const list = Array.isArray(items) ? items : [];\r\n    if (!list.length) errors.push('预算分项为空');\r\n    let sumTicks = 0;\r\n    let pctSumTicks = 0;\r\n    const targetTicks = Math.round(Math.max(0, toNum(targetTotalWan, 0)) * 10);\r\n    list.forEach(function (it, i) {\r\n      const a = toNum(it && it.amountWan, NaN);\r\n      const p = toNum(it && it.pct, NaN);\r\n      if (!Number.isFinite(a) || a < 0) errors.push('第 ' + (i + 1) + ' 项金额非法或为负数');\r\n      else {\r\n        const t = Math.round(a * 10);\r\n        if (Math.abs(a * 10 - t) > 1e-6) errors.push('分项「' + (it.category || it.id) + '」金额未按 0.1 万元粒度取值');\r\n        sumTicks += t;\r\n      }\r\n      if (!Number.isFinite(p) || p < 0) errors.push('第 ' + (i + 1) + ' 项占比非法');\r\n      else {\r\n        pctSumTicks += Math.round(p * 10);\r\n        if (targetTicks > 0 && Number.isFinite(a)) {\r\n          const expectedPct = Math.round((a / (targetTicks / 10)) * 1000) / 10;\r\n          if (Math.abs(p - expectedPct) > 0.2) {\r\n            errors.push('分项「' + (it.category || it.id) + '」占比 ' + p + '% 与金额占比偏差过大');\r\n          }\r\n        }\r\n      }\r\n    });\r\n    if (sumTicks !== targetTicks) {\r\n      errors.push('预算分项合计 ' + (sumTicks / 10) + ' 万元与目标总预算 ' + (targetTicks / 10) + ' 万元不一致');\r\n    }\r\n    if (pctSumTicks !== 1000 && targetTicks >= 0) {\r\n      errors.push('预算占比合计 ' + (pctSumTicks / 10) + '% 不等于 100.0%');\r\n    }\r\n    return {\r\n      ok: errors.length === 0,\r\n      sumWan: sumTicks / 10,\r\n      pctSum: round1(pctSumTicks / 10),\r\n      errors: errors\r\n    };\r\n  }"
+    },
+    "ac10Flags": {
+      "ac10CasesOk": true,
+      "ac10PctRoundOk": false,
+      "edgeNoNaNOk": true,
+      "strictSumAllPass": true
+    },
+    "consistencyChecksSample": [
+      {
+        "id": "audience_sum",
+        "pass": true
+      },
+      {
+        "id": "budget_sum",
+        "pass": true
+      },
+      {
+        "id": "budget_pct",
+        "pass": true
+      },
+      {
+        "id": "rundown_continuous",
+        "pass": true
+      },
+      {
+        "id": "rundown_duration",
+        "pass": true
+      },
+      {
+        "id": "zones_7_elements",
+        "pass": true
+      },
+      {
+        "id": "modules_coverage",
+        "pass": true
+      },
+      {
+        "id": "guest_compliance",
+        "pass": true
+      },
+      {
+        "id": "risk_count",
+        "pass": true
+      },
+      {
+        "id": "sponsor_logic",
+        "pass": true
+      }
+    ],
+    "promptTamperStrict": {
+      "results": [
+        {
+          "name": "budget_plus_500",
+          "score": 90,
+          "scoreDrop": 10,
+          "failedItems": [
+            "budget_reconcile:预算分项合计与占比双勾稽（含篡改检测）"
+          ],
+          "vcOk": false,
+          "vcErrors": [
+            "[budget_sum] 预算分项 12 项合计 2500 万元，目标总预算 2000 万元"
+          ],
+          "vcFailedChecks": [
+            "budget_sum"
+          ],
+          "ok": true
+        },
+        {
+          "name": "delete_one_module",
+          "score": 90,
+          "scoreDrop": 10,
+          "failedItems": [
+            "modules_complete:9 大核心模块齐全且结构达标签"
+          ],
+          "vcOk": false,
+          "vcErrors": [
+            "[modules_coverage] 当前模块数 8（要求 m1–m9 共 9 项）"
+          ],
+          "vcFailedChecks": [
+            "modules_coverage"
+          ],
+          "ok": true
+        },
+        {
+          "name": "clear_zones_fields_empty_str",
+          "score": 90,
+          "scoreDrop": 10,
+          "failedItems": [
+            "zones_complete:8 大互动分区齐全且 8 字段均≥25 字"
+          ],
+          "vcOk": false,
+          "vcErrors": [
+            "[zones_7_elements] 共 8 个分区，每区核验 7 要素非空（≥8 字）；异常分区：年度内容数据或平台生态成果展陈区"
+          ],
+          "vcFailedChecks": [
+            "zones_7_elements"
+          ],
+          "ok": true
+        }
+      ],
+      "allPassStrict": true
+    },
+    "edgeParse": {
+      "empty": {
+        "err": null,
+        "ms": 0,
+        "peopleTotal": 500,
+        "budgetTotalWan": 100,
+        "audienceLen": 4
+      },
+      "short500_100": {
+        "err": null,
+        "ms": 0,
+        "peopleTotal": 500,
+        "budgetTotalWan": 100,
+        "audienceLen": 4
+      },
+      "long10000": {
+        "err": null,
+        "ms": 1,
+        "peopleTotal": 500,
+        "budgetTotalWan": 100,
+        "audienceLen": 4
+      }
+    }
+  }
+}

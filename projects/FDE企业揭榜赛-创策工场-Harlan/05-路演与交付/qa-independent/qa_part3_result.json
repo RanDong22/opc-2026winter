@@ -1,0 +1,719 @@
+{
+  "generatedAt": "2026-12-30",
+  "viewportDesktop": "1440x900",
+  "viewportMobile": "390x844",
+  "passed": 19,
+  "total": 19,
+  "results": [
+    {
+      "id": "AC-01.http",
+      "desc": "HTTP 打开：__PF_READY=true、0 pageerror、0 外部请求、title/brand 含创策工场、首屏含官方 Brief 与完整提案（36 页）",
+      "pass": true,
+      "detail": {
+        "ready": true,
+        "title": "创策工场 · 活动营销 AI 提案流水线",
+        "brand": "创策工场",
+        "errs": [],
+        "consoleErr": [],
+        "reqCount": 10,
+        "external": [],
+        "briefSummaryHas2000": true,
+        "briefSummarySnippet": "平台博主粉丝年度大会盛典\n互联网平台/内容生态\n现场规模\n2000 人\n整体预算\n2000 万元\n活动时间\n2027 年 4 月中旬（推荐 2027-04-17）\n活动形式\n外围市集 + 年度主盛典 + 分区互动体验 + 传播直播 + 年度荣誉表彰",
+        "modules": 9,
+        "slides": 36,
+        "viewOverviewVisible": true,
+        "viewCopyVisible": false,
+        "hasDataDisclaimer": true
+      }
+    },
+    {
+      "id": "AC-01.file",
+      "desc": "file:// 直接打开：__PF_READY=true、0 pageerror、0 外部请求、0 控制台资源错误、提案完整",
+      "pass": true,
+      "detail": {
+        "url": "file:///D:/xiaohuanxiong/opc-2026winter/.worktree/fde-01-mvp/projects/FDE企业揭榜赛-创策工场-Harlan/04-数据与原型/pitch-forge/index.html",
+        "title": "创策工场 · 活动营销 AI 提案流水线",
+        "errs": [],
+        "external": [],
+        "consoleErr": [],
+        "reqs": 10,
+        "modules": 9,
+        "slides": 36,
+        "briefSummaryHas2000": true
+      }
+    },
+    {
+      "id": "AC-04",
+      "desc": "三角色/门禁状态机：3 按钮、planner 不可批准文案（disabled+提示）、account 提交→pending_review→批准 approved、驳回 rejected+批注入 revision-log、刷新后持久化",
+      "pass": true,
+      "detail": {
+        "roleBtns": [
+          "account",
+          "planner",
+          "designer"
+        ],
+        "badgePlanner": "策划师",
+        "plannerActive": true,
+        "approveDisabledForPlanner": true,
+        "gateAfterPlannerTry": "pending_review",
+        "gateStatusTextPlanner": "当前环节：文案创作 · 待审核（需客户负责人审核）",
+        "badgeAccount": "客户负责人",
+        "submitStatus": "pending_review",
+        "approveStatus": "approved",
+        "rejectStatus": "rejected",
+        "rejState": {
+          "status": "rejected",
+          "comment": "QA独立验收批注-视觉需补充分区预算细节"
+        },
+        "revCount": 7,
+        "persisted": true,
+        "afterReloadGates": {
+          "brief": "approved",
+          "copy": "approved",
+          "visual": "rejected",
+          "ppt": "draft",
+          "delivery": "draft"
+        },
+        "lsKeys": [
+          "pf_proposal_studio_v1"
+        ]
+      }
+    },
+    {
+      "id": "AC-03.browser",
+      "desc": "#btn-load-second 点击后 Brief 概要(800 人/800 万) 与 PPT 页标题同步更新为新能源新车语境",
+      "pass": true,
+      "detail": {
+        "summary": "新车上市发布暨车主嘉年华\n新能源汽车\n现场规模\n800 人\n整体预算\n800 万元\n活动时间\n2027 年 5 月中旬（推荐 2027-05-15）\n活动形式\n城市外展市集 + 新车上市发布会 + 深度试乘试驾 + 全程传播直播 + 车主社群嘉年华",
+        "peopleTotal": 800,
+        "budgetTotalWan": 800,
+        "coverTitle": "驭光而行·智启新程 · 新车上市发布暨车主嘉年华",
+        "subtitle": "核心口号：一束智电之光，照亮下一程出行想象",
+        "pptListFirst": "01驭光而行·智启新程 · 新车上市发布暨车主嘉年华",
+        "directionName": "驭光而行·智启新程",
+        "slides": 36
+      }
+    },
+    {
+      "id": "AC-06.dom",
+      "desc": "DOM：3 张 .direction-card，点击第 2 张后 .is-active 与 state.directionId 切换；#structure-options 3 卡、#structure-compare-table ≥3 行含优劣势/预算适配",
+      "pass": true,
+      "detail": {
+        "dirCount": 3,
+        "dirIdBefore": "galaxy",
+        "dirIdAfter": "heat-wave",
+        "activeIdx": 1,
+        "structCards": 3,
+        "structRows": 8,
+        "structTextSample": "对比维度\t星环交响·四幕史诗结构\t落日派对·音乐季狂欢结构\t虫洞跃迁·跨次元双线结构\n定位口号\t外围市集漫游 → 星环主剧场四幕荣誉交响 → 散场后粉丝星光夜市\t17:30 落日开场 → 音乐/游戏/荣誉高密度混搭 → 20:30 外场 After Party\t线下赛博枢纽 × 线上元宇宙平行会场同步破壁\n活动节奏\t13:00 外围市集与 8 大分区开放 → 18:15 星光红毯与内场暖场 → 1",
+        "dirName": "热浪共创季"
+      }
+    },
+    {
+      "id": "AC-10.dom",
+      "desc": "DOM：修改 .budget-amount-input=300.7 后 #budget-sum-display=2000/#budget-pct-display=100.0/#budget-check-status=通过；总额改 1888 后配平且 0.1 万刻度和=1888",
+      "pass": true,
+      "detail": {
+        "sumDisp": "2000 万元",
+        "pctDisp": "100.0%",
+        "check": "预算配平通过",
+        "budgetItemsSum": 2000.0,
+        "sumDisp1888": "1888 万元",
+        "pctDisp1888": "100.0%",
+        "check1888": "预算配平通过",
+        "itemsTicksSum1888": 1888.0,
+        "sumDispBack": "2000 万元"
+      }
+    },
+    {
+      "id": "AC-11.dom",
+      "desc": "DOM：#rundown-table .rundown-row 行数=数据 rundown.items (16 行)，#rundown-duration-display 含总分钟 180",
+      "pass": true,
+      "detail": {
+        "rows": 16,
+        "items": 16,
+        "display": "共 180 分钟（17:30–20:30，连续无重叠）",
+        "totalMinutes": 180
+      }
+    },
+    {
+      "id": "AC-12.dom",
+      "desc": "DOM：9 个模块 tab 切换 textarea 内容对应；编辑保存后 state 更新且 revision-log 新增；consistency-item ≥10 全 pass；rubric-item ≥10 且 score≥85",
+      "pass": true,
+      "detail": {
+        "moduleTabs": [
+          "m1",
+          "m2",
+          "m3",
+          "m4",
+          "m5",
+          "m6",
+          "m7",
+          "m8",
+          "m9",
+          "org",
+          "budget",
+          "risks"
+        ],
+        "modLens": {
+          "m1": 3666,
+          "m2": 3315,
+          "m3": 6299,
+          "m4": 4006,
+          "m5": 5499,
+          "m6": 4752,
+          "m7": 4456,
+          "m8": 4677,
+          "m9": 6324
+        },
+        "distinctHeads": 9,
+        "mod1Head": "【一、核心创意主题、口号与精神内核】\n本次方案以「热浪共",
+        "revBefore": 5,
+        "revAfter": 6,
+        "savedInState": true,
+        "revTextHasSave": true,
+        "consistencyCount": 10,
+        "consistencyAllPass": true,
+        "rubricItems": 12,
+        "rubricScore": 100
+      }
+    },
+    {
+      "id": "AC-05",
+      "desc": "数据同源联动：切换方向后 #slide-preview --ppt-primary == proposal.palette.primary (#FF6B4A) 且封面/主题页反映新方向；预算合计与占比同步（AC-10.dom）；交付对照表见 AC-25",
+      "pass": true,
+      "detail": {
+        "palPrimary": "#FF6B4A",
+        "pptPrimaryVar": "#FF6B4A",
+        "coverTitle": "热浪共创季 · 博主粉丝年度大会盛典",
+        "coverSubtitle": "核心口号：趁热上场，和热爱一起沸腾",
+        "dirName": "热浪共创季",
+        "dirChanged": true
+      }
+    },
+    {
+      "id": "AC-13.dom",
+      "desc": "DOM：#view-visual 10 张 .visual-card img 全部 complete 且 naturalWidth ≥ 1600（实测宽度列表）",
+      "pass": true,
+      "detail": {
+        "cardCount": 10,
+        "imgs": [
+          [
+            "kv-main.png",
+            1600,
+            900
+          ],
+          [
+            "stage-overview.png",
+            1600,
+            900
+          ],
+          [
+            "stage-award.png",
+            1600,
+            900
+          ],
+          [
+            "market-overview.png",
+            1600,
+            900
+          ],
+          [
+            "brand-booth.png",
+            1600,
+            900
+          ],
+          [
+            "fan-checkin.png",
+            1600,
+            900
+          ],
+          [
+            "creator-experience.png",
+            1600,
+            900
+          ],
+          [
+            "salon-meetup.png",
+            1600,
+            900
+          ],
+          [
+            "vip-lounge.png",
+            1600,
+            900
+          ],
+          [
+            "collateral-kit.png",
+            1600,
+            900
+          ]
+        ]
+      }
+    },
+    {
+      "id": "AC-14",
+      "desc": "DOM：场景筛选 stage 仅显示 stage 卡（['stage:stage-overview', 'stage:stage-award']）、全量 10 张恢复；点卡 is-selected+Prompt 载入；改 Prompt 应用生效并写修订；5 个矢量容器各含 SVG ≥5 节点且含中文字形",
+      "pass": true,
+      "detail": {
+        "stageVisible": [
+          "stage:stage-overview",
+          "stage:stage-award"
+        ],
+        "allVisible": 10,
+        "selectedClass": true,
+        "selectedTitle": "主视觉 KV：星河共鸣盛典全景概念图",
+        "promptLen": 838,
+        "promptSaved": true,
+        "revHasPrompt": true,
+        "diagrams": {
+          "diagram-route": {
+            "svg": 1,
+            "nodes": 73,
+            "texts": 31,
+            "zhTexts": 25
+          },
+          "diagram-org": {
+            "svg": 1,
+            "nodes": 71,
+            "texts": 36,
+            "zhTexts": 30
+          },
+          "diagram-gantt": {
+            "svg": 1,
+            "nodes": 56,
+            "texts": 28,
+            "zhTexts": 20
+          },
+          "diagram-budget": {
+            "svg": 1,
+            "nodes": 52,
+            "texts": 26,
+            "zhTexts": 26
+          },
+          "diagram-funnel": {
+            "svg": 1,
+            "nodes": 37,
+            "texts": 17,
+            "zhTexts": 17
+          }
+        }
+      }
+    },
+    {
+      "id": "AC-15.dom",
+      "desc": "DOM：#ppt-slide-list 36 条=slides 36（33–38）；点击切换 #slide-preview-title；add→37 / move-down→顺序变化=True / remove→36；修订日志记录",
+      "pass": true,
+      "detail": {
+        "slidesN": 36,
+        "listCount": 36,
+        "titleBefore": "热浪共创季 · 博主粉丝年度大会盛典",
+        "titleAfter": "执行摘要：核心规模与投入产出概览",
+        "titleAfter2": "主视觉 KV 与整体视觉调性",
+        "activeIdx": 4,
+        "nAdd": 37,
+        "nRemove": 36,
+        "metaInfo": "共 36 页\n·\n原生可编辑 PPTX",
+        "moved": true,
+        "revDelta": 3
+      }
+    },
+    {
+      "id": "AC-25",
+      "desc": "交付中心：#acceptance-matrix 行数 22≥22；关键词（分钟级/招商/风险/效果图/2 小时）齐全；抽 9 行 slideRefs 页码有效且标题对齐 9 行",
+      "pass": true,
+      "detail": {
+        "rowCount": 22,
+        "codes": [
+          "m1",
+          "m2",
+          "m3",
+          "m4",
+          "m5",
+          "m6",
+          "m7",
+          "m8",
+          "m9",
+          "d1",
+          "d2",
+          "d3",
+          "d4",
+          "d5",
+          "d6",
+          "d7",
+          "d8",
+          "d9",
+          "d10",
+          "e1",
+          "e2",
+          "e3"
+        ],
+        "kwMissing": [],
+        "allRefsValid": true,
+        "sample": [
+          {
+            "code": "m1",
+            "req": "活动定位与创意主题：主题、核心口号、创意概念、视觉方向；平台/博主/粉丝/商业关系；主视觉、舞台风格",
+            "refs": [
+              4,
+              5,
+              6
+            ],
+            "titles": [
+              "活动定位与创意概念：星河共鸣计划",
+              "主视觉 KV 与整体视觉调性",
+              "三大创意方向比选与差异化定位"
+            ]
+          },
+          {
+            "code": "m2",
+            "req": "前期招募方案：博主（筛选标准、报名流程、评审机制、权益等级、参会任务、内容产出要求、违约管理）、粉丝",
+            "refs": [
+              28,
+              29
+            ],
+            "titles": [
+              "前期招募方案：博主与粉丝",
+              "前期招募方案：媒体、伙伴与志愿者"
+            ]
+          },
+          {
+            "code": "m3",
+            "req": "传播推广方案：完整预热期、爆发期、长尾期传播节奏，传播渠道与传播指标",
+            "refs": [
+              30,
+              31
+            ],
+            "titles": [
+              "传播推广三阶段节奏：预热 · 爆发 · 长尾",
+              "传播指标与直播切片计划"
+            ]
+          },
+          {
+            "code": "m4",
+            "req": "招商赞助与商业合作方案：赞助等级与对应权益、主舞台冠名、品牌曝光资源与商务报价建议",
+            "refs": [
+              32,
+              33
+            ],
+            "titles": [
+              "招商赞助等级与权益报价",
+              "品牌曝光资源矩阵与主舞台冠名包"
+            ]
+          },
+          {
+            "code": "m6",
+            "req": "演讲嘉宾建议：嘉宾画像、候选方向与邀请策略；演讲主题、时长、形式、出场顺序与接待；邀请难度、档期风险",
+            "refs": [
+              26
+            ],
+            "titles": [
+              "演讲嘉宾建议与邀请风控"
+            ]
+          },
+          {
+            "code": "m7",
+            "req": "表演形式建议：开场秀/乐队/舞团/歌手/DJ/沉浸式表演、博主共创/应援/跨界节目、虚拟人/多媒体秀",
+            "refs": [
+              27
+            ],
+            "titles": [
+              "表演形式与节目编排建议"
+            ]
+          },
+          {
+            "code": "m8",
+            "req": "城市及场馆推荐：2—3 个候选城市与场馆，评估品牌与交通接驳、容量层高承重与电力网络货运、搭建安保消",
+            "refs": [
+              10,
+              11
+            ],
+            "titles": [
+              "候选城市与场馆加权评分对比",
+              "推荐场馆空间与住宿接待配套"
+            ]
+          },
+          {
+            "code": "d7",
+            "req": "舞美空间、市集动线及主要区域效果图（含 8 大分区效果图与空间落位）",
+            "refs": [
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21
+            ],
+            "titles": [
+              "主舞台舞美全景：沉浸式剧场",
+              "颁奖时刻舞台视觉：荣誉加冕高光",
+              "外围市集规划与展位分级体系",
+              "8 大互动分区配置矩阵（上：1–4 区）",
+              "8 大互动分区配置矩阵（下：5–8 区）",
+              "品牌带货与产品体验专区",
+              "粉丝应援与打卡互动体验",
+              "内容展陈与年度生态数据长廊",
+              "博主沙龙与 VIP 商务洽谈空间"
+            ]
+          },
+          {
+            "code": "d9",
+            "req": "分项预算表及不同版本配置（精简 / 标准 / 旗舰三档比选）",
+            "refs": [
+              35
+            ],
+            "titles": [
+              "分项预算与三档配置比选"
+            ]
+          }
+        ],
+        "aligned": 9,
+        "slideCount": 36
+      }
+    },
+    {
+      "id": "AC-19",
+      "desc": "导出 JSON（含 brief/directionId/budget/slides/proposal）→改方向与预算→导入恢复导出时刻状态并写修订；导出 Markdown 非空含 9 大模块与预算表",
+      "pass": true,
+      "detail": {
+        "jsonFile": "qa_exported_project.json",
+        "jsonSize": 547821,
+        "jsonKeys": [
+          "format",
+          "version",
+          "exportedAt",
+          "briefText",
+          "brief",
+          "directionId",
+          "role",
+          "budgetTier",
+          "budgetTotalWan",
+          "budgetItems",
+          "slides",
+          "proposal",
+          "gates",
+          "revisions",
+          "timers",
+          "timings",
+          "lastPipelineMs",
+          "activeGateStep",
+          "activeModule",
+          "currentSlideIdx"
+        ],
+        "hasKeys": true,
+        "snapshot": {
+          "directionId": "dimension-league",
+          "budgetTotalWan": 2000,
+          "slides": 36
+        },
+        "modified": {
+          "directionId": "galaxy",
+          "budget": 1888
+        },
+        "modOk": true,
+        "imported": {
+          "directionId": "dimension-league",
+          "budget": 2000,
+          "slides": 36
+        },
+        "importOk": true,
+        "mdFile": "创策工场-平台博主粉丝年度大会盛典-文案全文.md",
+        "mdLen": 143632,
+        "mdOk": true,
+        "mdHead": "# 次元破壁者联盟 · 博主粉丝年度大会盛典\n\n> **核心口号**：打破第四面墙，让热爱跨越次元  \n> **生成引擎**：创策工场本地行业生成引擎 v1.0 · 版本 1.0.0  \n> **生成"
+      }
+    },
+    {
+      "id": "AC-22",
+      "desc": "边界：parseBrief 空/短(500人/100万)/超长不异常且抽取正确；rebalanceBudget 负数/非法输入无 NaN；坏 JSON 导入不崩且 toast 友好提示",
+      "pass": true,
+      "detail": {
+        "pageErrDelta": 0,
+        "toast": "项目交接 JSON 已导入并恢复状态\n方案 Markdown 已导出：创策工场-平台博主粉丝年度大会盛典-文案全文.md\n文件格式不正确，导入失败：JSON 解析错误",
+        "boundary": {
+          "empty": {
+            "people": 500,
+            "budget": 100,
+            "mod": 9
+          },
+          "short": {
+            "people": 500,
+            "budget": 100
+          },
+          "long": {
+            "len": 9100,
+            "people": 500
+          },
+          "rebal": {
+            "vals": [
+              0,
+              0,
+              100
+            ],
+            "nan": false,
+            "neg": false
+          }
+        }
+      }
+    },
+    {
+      "id": "AC-18",
+      "desc": "runFullPipeline 两次 durationMs=32/31 ms (<900000)；2000↔800 且方向不同；计时器递增/暂停/归零；#stage-timing-list 4≥4；#timing-report 含 3–5 天→2 小时 与 纯自动/人机协同 区分",
+      "pass": true,
+      "detail": {
+        "run1": {
+          "durationMs": 32.29999999701977,
+          "people": 2000,
+          "title": "星河共鸣计划",
+          "slides": 9
+        },
+        "run2": {
+          "durationMs": 31.19999998807907,
+          "people": 800,
+          "title": "驭光而行·智启新程"
+        },
+        "lastPipelineMs": 31.19999998807907,
+        "autoDurationDisplay": "31.2 毫秒（0.03 秒）",
+        "stageItems": 4,
+        "stageTypes": [
+          "brief:Brief 解析\n0.7 ms",
+          "copy:文案生成\n27.3 ms",
+          "visual:视觉组装\n0.2 ms",
+          "ppt:PPT 组装\n3.0 ms"
+        ],
+        "timer": {
+          "t0": "00:00:00",
+          "t1": "00:00:01",
+          "t2": "00:00:02",
+          "pause1": "00:00:02",
+          "pause2": "00:00:02",
+          "reset": "00:00:00",
+          "timerOk": true
+        },
+        "timingReportSnippet": "纯自动生成耗时（实测）\n32.3 毫秒（0.03 秒）\n机器实测 performance.now() 差值，不含人工审阅\n人机协同总时长（累计）\n00:00:00\n含人工审阅、门禁审批、模块修订与导出操作耗时\n行业基线与目标对照\n3–5 天人工基线（任务书口径）→ 目标 ≤ 2 小时（120 分钟）\n纯自动生成段为毫秒/秒级，人机协同总时长以门禁操作计时为准\n分阶段耗时明细\t耗时\nBrief 解析\t0.3 ms\n文案生成（9 大模块 + 结构/rundown/预算）\t28.7 ms\n视觉与色板组装\t0.0 ms\nP",
+        "timingOk": true
+      }
+    },
+    {
+      "id": "AC-20",
+      "desc": "桌面 1440×900：五视图 scrollWidth ≤ 1440（实测 [1440, 1440, 1440, 1440, 1440]），顶栏与门禁条不重叠=True，截图 5 张",
+      "pass": true,
+      "detail": {
+        "views": {
+          "overview": {
+            "scrollWidth": 1440,
+            "innerWidth": 1440,
+            "visibleView": [
+              "view-overview"
+            ]
+          },
+          "copy": {
+            "scrollWidth": 1440,
+            "innerWidth": 1440,
+            "visibleView": [
+              "view-copy"
+            ]
+          },
+          "visual": {
+            "scrollWidth": 1440,
+            "innerWidth": 1440,
+            "visibleView": [
+              "view-visual"
+            ]
+          },
+          "ppt": {
+            "scrollWidth": 1440,
+            "innerWidth": 1440,
+            "visibleView": [
+              "view-ppt"
+            ]
+          },
+          "delivery": {
+            "scrollWidth": 1440,
+            "innerWidth": 1440,
+            "visibleView": [
+              "view-delivery"
+            ]
+          }
+        },
+        "boxes": {
+          "top": [
+            -14,
+            81.1875
+          ],
+          "gate": [
+            81.1875,
+            186.0625
+          ]
+        },
+        "shots": [
+          "qa-01-overview-desktop.png",
+          "qa-02-copy-desktop.png",
+          "qa-03-visual-desktop.png",
+          "qa-04-ppt-desktop.png",
+          "qa-05-delivery-desktop.png"
+        ]
+      }
+    },
+    {
+      "id": "AC-21",
+      "desc": "移动 390×844：五视图 scrollWidth ≤ 391（实测 [390, 390, 390, 390, 390]），0 pageerror，门禁按钮可见可达",
+      "pass": true,
+      "detail": {
+        "views": {
+          "overview": {
+            "doc": 390,
+            "body": 390,
+            "iw": 390
+          },
+          "copy": {
+            "doc": 390,
+            "body": 418,
+            "iw": 390
+          },
+          "visual": {
+            "doc": 390,
+            "body": 390,
+            "iw": 390
+          },
+          "ppt": {
+            "doc": 390,
+            "body": 390,
+            "iw": 390
+          },
+          "delivery": {
+            "doc": 390,
+            "body": 390,
+            "iw": 390
+          }
+        },
+        "pageErrors": [],
+        "gateSubmitBox": {
+          "w": 118,
+          "h": 32.796875,
+          "vis": true
+        },
+        "shots": [
+          "qa-07-mobile-overview.png",
+          "qa-08-mobile-visual.png",
+          "qa-15-mobile-delivery.png",
+          "qa-09-mobile-gate.png"
+        ]
+      }
+    },
+    {
+      "id": "AC-16.export",
+      "desc": "浏览器 buildPptxBase64() 返回纯 base64 → 落盘 qa_browser_export.pptx（3670271 字节，ZIP 头 PK），导出时 slides=36",
+      "pass": true,
+      "detail": {
+        "bytes": 3670271,
+        "b64Len": 4893696,
+        "slidesWhenExport": 36,
+        "path": "D:\\xiaohuanxiong\\opc-2026winter\\.worktree\\fde-01-mvp\\projects\\FDE企业揭榜赛-创策工场-Harlan\\05-路演与交付\\qa-independent\\qa_browser_export.pptx"
+      }
+    }
+  ]
+}

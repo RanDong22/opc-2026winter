@@ -1,0 +1,131 @@
+{
+  "results": [
+    {
+      "id": "AC-23.1",
+      "desc": "00-命题与任务书.md 完整保留六大章节原文与要求对照表（P/S/G/O/D/E/C 行数）",
+      "pass": true,
+      "detail": {
+        "chaptersMissing": [],
+        "keyMissing": [],
+        "matrixRowCount": 17,
+        "fileSize": 8505
+      }
+    },
+    {
+      "id": "AC-23.2",
+      "desc": "04-官方输入材料说明.md 记录文件名/SHA-256/来源/不可外发备注/忽略位置，且本地原件 SHA 与大小核对一致",
+      "pass": true,
+      "detail": {
+        "missing": [],
+        "actualSha": "05bc0db777e1d2415bb09e359df8849df8d522ae23fcb88945da03606c3ba6bf",
+        "shaMatch": true,
+        "actualSize": 26307,
+        "sizeExpected": 26307
+      }
+    },
+    {
+      "id": "AC-23.3",
+      "desc": "03-原始截图与录屏/ 存有 ≥8 张真实截图（含 5 视图、门禁/角色、移动端、第二 Brief；本次执行时 qa-* 截图 13 张）",
+      "pass": true,
+      "detail": {
+        "totalShots": 13,
+        "qaShots": 13,
+        "qaFiles": [
+          "qa-01-overview-desktop.png",
+          "qa-02-copy-desktop.png",
+          "qa-03-visual-desktop.png",
+          "qa-04-ppt-desktop.png",
+          "qa-05-delivery-desktop.png",
+          "qa-06-gate-role-desktop.png",
+          "qa-07-mobile-overview.png",
+          "qa-08-mobile-visual.png",
+          "qa-09-mobile-gate.png",
+          "qa-10-second-brief-ppt.png",
+          "qa-11-visual-selected-desktop.png",
+          "qa-12-copy-desktop.png",
+          "qa-15-mobile-delivery.png"
+        ],
+        "viewsCovered": [
+          "overview",
+          "copy",
+          "visual",
+          "ppt",
+          "delivery"
+        ],
+        "sizes": {
+          "qa-01-overview-desktop.png": 253381,
+          "qa-02-copy-desktop.png": 262262,
+          "qa-03-visual-desktop.png": 569791,
+          "qa-04-ppt-desktop.png": 364640,
+          "qa-05-delivery-desktop.png": 230167,
+          "qa-06-gate-role-desktop.png": 259926,
+          "qa-07-mobile-overview.png": 87601,
+          "qa-08-mobile-visual.png": 87296,
+          "qa-09-mobile-gate.png": 87601,
+          "qa-10-second-brief-ppt.png": 367908,
+          "qa-11-visual-selected-desktop.png": 224675,
+          "qa-12-copy-desktop.png": 244828,
+          "qa-15-mobile-delivery.png": 84452
+        }
+      }
+    },
+    {
+      "id": "AC-24.1",
+      "desc": "官方 docx 未被 git 跟踪（ls-files=0），被 .gitignore 命中（check-ignore 与 status --ignored 命中）",
+      "pass": true,
+      "detail": {
+        "worktree": {
+          "tracked_official": [],
+          "check_ignore": ".gitignore:73:**/官方输入材料/\tprojects/FDE企业揭榜赛-创策工场-Harlan/04-数据与原型/官方输入材料/测试场景-互联网平台博主粉丝年度大会盛典策划案需求.docx",
+          "ignored_dir_listed": true,
+          "ignored_lines_sample": [
+            "?? projects/FDE企业揭榜赛-创策工场-Harlan/01-需求理解与方案/04-官方输入材料说明.md",
+            "!! projects/FDE企业揭榜赛-创策工场-Harlan/04-数据与原型/官方输入材料/"
+          ],
+          "ls_files_docx": []
+        },
+        "main": {
+          "tracked_official": [],
+          "check_ignore": ".gitignore:39:.worktree/\t.worktree/fde-01-mvp/projects/FDE企业揭榜赛-创策工场-Harlan/04-数据与原型/官方输入材料/测试场景-互联网平台博主粉丝年度大会盛典策划案需求.docx",
+          "ignored_dir_listed": true,
+          "ignored_lines_sample": [
+            "!! projects/FDE企业揭榜赛-AI赋能活动营销方案全流程-Harlan/04-数据与原型/官方输入材料/"
+          ],
+          "ls_files_docx": []
+        }
+      }
+    },
+    {
+      "id": "AC-24.2",
+      "desc": "pitch-forge/ 内不存在官方 .docx 原件文件或企业 LOGO 图片",
+      "pass": true,
+      "detail": {
+        "docxFiles": [],
+        "imageCount": 20,
+        "nonVisualImageFiles": [],
+        "logoNamed": []
+      }
+    },
+    {
+      "id": "AC-24.3",
+      "desc": "项目 HTML/JS/MD 等不含 API Key / Secret / 手机号，原型源码正文不出现参赛者姓名（匿名）",
+      "pass": true,
+      "detail": {
+        "filesScanned": 20,
+        "phoneHits": [],
+        "secretHits": [],
+        "nameHitsInPrototype": []
+      }
+    },
+    {
+      "id": "AC-24.4",
+      "desc": "导出文案全文 Markdown 中无参赛者姓名（匿名评审）",
+      "pass": true,
+      "detail": {
+        "nameHits": []
+      }
+    }
+  ],
+  "passed": 7,
+  "total": 7
+}

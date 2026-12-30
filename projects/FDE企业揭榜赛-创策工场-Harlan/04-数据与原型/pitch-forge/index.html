@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>创策工场 · 活动营销 AI 提案流水线</title>
+  <link rel="stylesheet" href="assets/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%234F46E5%22/%3E%3Cpath d=%22M16 6l3 7 7 3-7 3-3 7-3-7-7-3 7-3z%22 fill=%22white%22/%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 左侧品牌与主导航轨 -->
+    <aside class="sidebar" aria-label="全局导航与品牌信息">
+      <div class="brand-block">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="40" height="40">
+            <defs>
+              <linearGradient id="brand-logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#6366F1"/>
+                <stop offset="55%" stop-color="#7C3AED"/>
+                <stop offset="100%" stop-color="#06B6D4"/>
+              </linearGradient>
+            </defs>
+            <path d="M24 3 L42 13.5 V34.5 L24 45 L6 34.5 V13.5 Z" fill="url(#brand-logo-grad)"/>
+            <path d="M24 10 L28.4 19.6 L39 21.2 L31.5 28.4 L33.3 39 L24 33.9 L14.7 39 L16.5 28.4 L9 21.2 L19.6 19.6 Z" fill="#FFFFFF" opacity="0.95"/>
+            <circle cx="24" cy="25" r="3.4" fill="#06B6D4"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div id="brand-title" class="brand-title">创策工场</div>
+          <div class="brand-subtitle">活动营销 AI 提案流水线</div>
+        </div>
+      </div>
+
+      <div class="nav-section-label">工作台导航</div>
+      <nav id="main-nav" class="main-nav" aria-label="主工作区切换">
+        <button type="button" id="nav-overview" class="nav-item is-active" data-view="overview">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <span class="nav-label">流水线总览</span>
+        </button>
+        <button type="button" id="nav-copy" class="nav-item" data-view="copy">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span class="nav-label">① 文案创作中心</span>
+        </button>
+        <button type="button" id="nav-visual" class="nav-item" data-view="visual">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+          <span class="nav-label">② 视觉创意中心</span>
+        </button>
+        <button type="button" id="nav-ppt" class="nav-item" data-view="ppt">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 8h6M7 11.5h10"/></svg>
+          <span class="nav-label">③ PPT 创作中心</span>
+        </button>
+        <button type="button" id="nav-delivery" class="nav-item" data-view="delivery">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8"/><path d="M1 8l11-5 11 5-11 5L1 8z"/><path d="M8.5 12.5l2 2 4-4"/></svg>
+          <span class="nav-label">交付与验收</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="compliance-card" role="note" aria-label="合规说明">
+        <div class="compliance-head">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          <span>合规与版权说明</span>
+        </div>
+        <p class="compliance-line">脱敏演示数据 · 非官方原件</p>
+        <p class="compliance-line">视觉图均为 AI 概念效果图</p>
+        <p class="compliance-note">纯本地离线生成引擎 · 零外部数据外发</p>
+      </div>
+      <div class="sidebar-version">PitchForge Engine v1.0.0 · 离线可用</div>
+    </aside>
+
+    <!-- 右侧主工作区 -->
+    <div class="main-shell">
+      <!-- 顶部全局操作栏 -->
+      <header id="topbar" class="topbar">
+        <div class="topbar-row topbar-main">
+          <div class="brief-actions" role="group" aria-label="Brief 导入与流水线操作">
+            <button type="button" id="btn-load-demo" class="btn btn-secondary" title="载入官方场景演示 Brief">载入官方场景</button>
+            <button type="button" id="btn-load-second" class="btn btn-secondary" title="载入新能源汽车 Brief 并一键跑通">跑通新车 Brief</button>
+            <button type="button" id="btn-import-brief" class="btn btn-secondary" title="导入 .docx / .txt / .md Brief 文件">导入 Brief 文件</button>
+            <input type="file" id="input-brief-file" accept=".docx,.txt,.md" style="display:none">
+            <button type="button" id="btn-run-pipeline" class="btn btn-primary btn-run">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19.5 10H13L13 2z"/></svg>
+              <span>一键运行流水线</span>
+            </button>
+          </div>
+
+          <div class="role-timer-group">
+            <div class="role-area">
+              <div id="role-switcher" class="role-switcher" role="group" aria-label="角色切换">
+                <button type="button" data-role="account" class="is-active">客户负责人</button>
+                <button type="button" data-role="planner">策划师</button>
+                <button type="button" data-role="designer">设计师</button>
+              </div>
+              <span id="role-badge" class="role-badge">客户负责人</span>
+            </div>
+            <div class="timer-box" role="group" aria-label="人机协同计时器">
+              <span class="timer-label">协同计时</span>
+              <span id="timer-display" class="timer-display">00:00:00</span>
+              <button type="button" id="btn-timer-toggle" class="btn btn-ghost btn-xs">开始/暂停</button>
+              <button type="button" id="btn-timer-reset" class="btn btn-ghost btn-xs">重置</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-row topbar-sub">
+          <div class="auto-duration-wrap">
+            <span class="auto-label">纯自动生成耗时</span>
+            <span id="auto-duration-display" class="auto-duration-value">未运行</span>
+          </div>
+          <div id="stage-timing-list" class="stage-timing-list" aria-label="阶段耗时明细">
+            <div class="stage-timing-item" data-stage="brief"><span class="stage-name">Brief 解析</span><span class="stage-ms">0 ms</span></div>
+            <div class="stage-timing-item" data-stage="copy"><span class="stage-name">文案生成</span><span class="stage-ms">0 ms</span></div>
+            <div class="stage-timing-item" data-stage="visual"><span class="stage-name">视觉组装</span><span class="stage-ms">0 ms</span></div>
+            <div class="stage-timing-item" data-stage="ppt"><span class="stage-name">PPT 组装</span><span class="stage-ms">0 ms</span></div>
+          </div>
+          <div class="topbar-compliance-chip" title="数据为脱敏演示，视觉图均为 AI 概念效果图">
+            <span class="dot dot-cyan"></span>数据为脱敏演示 · AI 概念效果图
+          </div>
+        </div>
+      </header>
+
+      <!-- 门禁常驻条（在 5 个视图容器外，切换任意视图均可见） -->
+      <section id="gate-bar" class="gate-bar" aria-label="人工门禁审批">
+        <div class="gate-bar-top">
+          <div id="gate-status" class="gate-status" role="status" aria-live="polite">
+            <span class="gate-status-dot"></span>
+            <span class="gate-status-text">当前环节：文案创作 · 待审核（需客户负责人审批）</span>
+          </div>
+          <div class="gate-controls">
+            <input id="input-reject-comment" class="gate-comment-input" type="text" placeholder="填写退回批注（如：预算超支需压降舞美）" aria-label="退回批注">
+            <div class="gate-buttons">
+              <button type="button" id="btn-gate-submit" class="btn btn-secondary">提交审核</button>
+              <button type="button" id="btn-gate-approve" class="btn btn-primary">审核通过</button>
+              <button type="button" id="btn-gate-reject" class="btn btn-danger">退回修改</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="gate-bar-bottom">
+          <div class="gate-steps" role="group" aria-label="门禁环节选择">
+            <button type="button" class="gate-step-chip" data-gate-step="brief">需求确认</button>
+            <button type="button" class="gate-step-chip is-active" data-gate-step="copy">文案创作</button>
+            <button type="button" class="gate-step-chip" data-gate-step="visual">视觉创意</button>
+            <button type="button" class="gate-step-chip" data-gate-step="ppt">PPT 制作</button>
+            <button type="button" class="gate-step-chip" data-gate-step="delivery">交付签发</button>
+          </div>
+
+          <div id="pipeline-steps" class="pipeline-steps" aria-label="全局流水线进度">
+            <div class="pipeline-step" data-step="brief" data-status="approved">
+              <span class="pipeline-step-dot"></span>
+              <div class="pipeline-step-info">
+                <span class="pipeline-step-name">需求确认</span>
+                <span class="pipeline-step-status-text">已通过</span>
+              </div>
+            </div>
+            <div class="pipeline-step" data-step="copy" data-status="pending_review">
+              <span class="pipeline-step-dot"></span>
+              <div class="pipeline-step-info">
+                <span class="pipeline-step-name">文案创作</span>
+                <span class="pipeline-step-status-text">待审核</span>
+              </div>
+            </div>
+            <div class="pipeline-step" data-step="visual" data-status="draft">
+              <span class="pipeline-step-dot"></span>
+              <div class="pipeline-step-info">
+                <span class="pipeline-step-name">视觉创意</span>
+                <span class="pipeline-step-status-text">草稿</span>
+              </div>
+            </div>
+            <div class="pipeline-step" data-step="ppt" data-status="draft">
+              <span class="pipeline-step-dot"></span>
+              <div class="pipeline-step-info">
+                <span class="pipeline-step-name">PPT 制作</span>
+                <span class="pipeline-step-status-text">草稿</span>
+              </div>
+            </div>
+            <div class="pipeline-step" data-step="delivery" data-status="draft">
+              <span class="pipeline-step-dot"></span>
+              <div class="pipeline-step-info">
+                <span class="pipeline-step-name">交付签发</span>
+                <span class="pipeline-step-status-text">草稿</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <main class="workspace" id="workspace">
+        <!-- 1. 流水线总览 -->
+        <section id="view-overview" class="app-view" data-view-panel="overview" aria-label="流水线总览">
+          <div class="page-header">
+            <div class="page-header-copy">
+              <div class="eyebrow">PIPELINE OVERVIEW</div>
+              <h1 class="page-title">流水线总览</h1>
+              <p class="page-desc">统一 Brief 数据模型驱动文案、视觉与 PPT 三中心联动，一次解析、全局同源更新。</p>
+            </div>
+            <div class="page-actions">
+              <button type="button" id="btn-goto-copy" class="btn btn-primary">进入文案创作</button>
+              <button type="button" id="btn-goto-visual" class="btn btn-secondary">查看视觉创意</button>
+              <button type="button" id="btn-goto-ppt" class="btn btn-secondary">预览提案 PPT</button>
+            </div>
+          </div>
+
+          <div class="card brief-summary-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">当前项目 Brief 概要</h2>
+                <p class="card-subtitle">官方参数对齐脱敏演示场景 · 本地确定性解析</p>
+              </div>
+              <span class="badge badge-approved">Brief 已解析</span>
+            </div>
+            <div id="brief-summary" class="brief-summary">
+              <div class="brief-title-row">
+                <strong class="brief-name">互联网平台博主粉丝年度大会盛典策划需求</strong>
+                <span class="tag">互联网平台 / 内容生态</span>
+              </div>
+              <div class="brief-meta-grid">
+                <div class="brief-meta-item"><span class="meta-label">现场规模</span><span class="meta-value">2000 人</span></div>
+                <div class="brief-meta-item"><span class="meta-label">整体预算</span><span class="meta-value">2000 万元</span></div>
+                <div class="brief-meta-item"><span class="meta-label">活动时间</span><span class="meta-value">2027 年 4 月中旬（推荐 04-17 周六）</span></div>
+                <div class="brief-meta-item"><span class="meta-label">活动形式</span><span class="meta-value">外围市集 + 主盛典 + 分区互动 + 传播直播</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="overview-kpis" class="overview-kpis">
+            <div class="kpi-card">
+              <div class="kpi-label">人群总数</div>
+              <div class="kpi-value">2000 <small>人</small></div>
+              <div class="kpi-foot">博主 1000 · 粉丝 500 · 媒体 200 · 客户 300</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">预算总额</div>
+              <div class="kpi-value">2000 <small>万元</small></div>
+              <div class="kpi-foot">三档配置可选 · 分项精确配平</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">9 大模块覆盖</div>
+              <div class="kpi-value">9 <small>/ 9</small></div>
+              <div class="kpi-foot">另含组织 / 预算 / 风险 3 个扩展章节</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">预计 PPT 页数</div>
+              <div class="kpi-value">35 <small>页</small></div>
+              <div class="kpi-foot">原生文本与表格 · 16:9 可编辑</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">三套可比较活动结构</h2>
+                <p class="card-subtitle">围绕节奏形态、市集重心、仪式浓度与预算适配进行差异化比选</p>
+              </div>
+            </div>
+            <div id="structure-options" class="structure-options">
+              <article class="structure-card">
+                <div class="structure-tag">结构 A · 首选推荐</div>
+                <h3 class="structure-name">双线并进：市集狂欢 + 年度盛典</h3>
+                <p class="structure-desc">白天外围品牌市集与 8 大互动分区充分打卡，晚间主盛典集中颁奖与内容发布，昼夜流量接力。</p>
+                <ul class="structure-points">
+                  <li><strong>优势：</strong>受众分层清晰，商业展位曝光与舞台仪式感兼顾。</li>
+                  <li><strong>预算适配：</strong>标准配置下舞美与市集投入比例均衡。</li>
+                </ul>
+              </article>
+              <article class="structure-card">
+                <div class="structure-tag">结构 B · 内容向</div>
+                <h3 class="structure-name">沉浸叙事：篇章式年度内容剧场</h3>
+                <p class="structure-desc">以年度内容篇章串联演讲、颁奖与跨界表演，市集作为序章与尾声延展，强化故事线与内容质感。</p>
+                <ul class="structure-points">
+                  <li><strong>优势：</strong>内容浓度高，媒体传播话题集中，品牌调性突出。</li>
+                  <li><strong>预算适配：</strong>舞美视觉与演艺版权投入占比相对较高。</li>
+                </ul>
+              </article>
+              <article class="structure-card">
+                <div class="structure-tag">结构 C · 传播向</div>
+                <h3 class="structure-name">全域联动：多机位直播 + 城市分会场</h3>
+                <p class="structure-desc">主会场与多个互动分区实时连线直播，短视频切片同步分发，放大线上声量与平台生态传播。</p>
+                <ul class="structure-points">
+                  <li><strong>优势：</strong>线上触达规模最大化，适合冲榜与话题引爆。</li>
+                  <li><strong>预算适配：</strong>直播技术、导播与推流带宽预算倾斜。</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+
+          <div class="card workflow-card">
+            <h2 class="card-title">流水线工作方式</h2>
+            <p class="workflow-sentence">流水线工作方式：Brief 解析 → 三方向比选 → 文案/预算/rundown 勾稽 → 视觉与舞美 → 原生 PPT 组装 → 人工门禁签发</p>
+            <div class="workflow-chain" aria-hidden="true">
+              <span class="wf-node">Brief 解析</span><span class="wf-arrow">→</span>
+              <span class="wf-node">三方向比选</span><span class="wf-arrow">→</span>
+              <span class="wf-node">文案/预算/rundown 勾稽</span><span class="wf-arrow">→</span>
+              <span class="wf-node">视觉与舞美</span><span class="wf-arrow">→</span>
+              <span class="wf-node">原生 PPT 组装</span><span class="wf-arrow">→</span>
+              <span class="wf-node wf-node-accent">人工门禁签发</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. 文案创作中心 -->
+        <section id="view-copy" class="app-view" data-view-panel="copy" hidden aria-label="文案创作中心">
+          <div class="page-header">
+            <div class="page-header-copy">
+              <div class="eyebrow">COPYWRITING STUDIO</div>
+              <h1 class="page-title">文案创作中心</h1>
+              <p class="page-desc">三套创意方向比选、九大核心模块与三大扩展章节编辑、预算自动配平与分钟级流程勾稽。</p>
+            </div>
+            <div class="page-actions">
+              <span class="badge badge-pending_review">文案环节 · 待审核</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">创意方向比选</h2>
+                <p class="card-subtitle">选定方向后自动联动全局色板、文案主题口号与 PPT 主题色</p>
+              </div>
+              <div id="direction-palette-mini" class="direction-palette-mini" aria-label="当前方向迷你色板">
+                <span class="mini-swatch" style="background:#4F46E5" title="#4F46E5"></span>
+                <span class="mini-swatch" style="background:#7C3AED" title="#7C3AED"></span>
+                <span class="mini-swatch" style="background:#06B6D4" title="#06B6D4"></span>
+                <span class="mini-swatch-label">星河色板</span>
+              </div>
+            </div>
+            <div id="direction-cards" class="direction-grid"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">三套活动结构横向对比</h2>
+                <p class="card-subtitle">从流程形态、市集重心、仪式浓度、直播权重与预算适配多维度对比</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table id="structure-compare-table">
+                <thead>
+                  <tr>
+                    <th>对比维度</th>
+                    <th>结构 A · 双线并进</th>
+                    <th>结构 B · 沉浸叙事</th>
+                    <th>结构 C · 全域联动</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>流程形态</strong></td>
+                    <td>白天市集游园 + 晚间年度盛典双段落</td>
+                    <td>篇章式剧场叙事贯穿全程</td>
+                    <td>主会场与多分区连线接力直播</td>
+                  </tr>
+                  <tr>
+                    <td><strong>核心优势</strong></td>
+                    <td>兼顾商业转化与颁奖仪式感，受众动线自然</td>
+                    <td>品牌叙事完整，媒体深度报道素材丰富</td>
+                    <td>线上声量峰值高，短视频切片产出密集</td>
+                  </tr>
+                  <tr>
+                    <td><strong>预算适配</strong></td>
+                    <td>标准配置首选，舞美与市集投入均衡</td>
+                    <td>舞美特效与演艺版权预算占比上浮</td>
+                    <td>多机位导播、推流与直播技术投入倾斜</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card module-workbench-card">
+            <div class="card-head module-tabs-head">
+              <div>
+                <h2 class="card-title">方案模块创作台</h2>
+                <p class="card-subtitle">9 大核心模块 + 组织 / 预算 / 风险 3 大扩展章节，修改保存后自动重算勾稽与 Rubric</p>
+              </div>
+              <button type="button" id="btn-save-module" class="btn btn-primary">保存模块修改</button>
+            </div>
+            <div id="module-tabs" class="module-tabs" role="tablist" aria-label="方案模块切换">
+              <button type="button" class="module-tab is-active" data-module="m1" role="tab" aria-selected="true">1 活动定位与创意主题</button>
+              <button type="button" class="module-tab" data-module="m2" role="tab" aria-selected="false">2 前期招募方案</button>
+              <button type="button" class="module-tab" data-module="m3" role="tab" aria-selected="false">3 传播推广方案</button>
+              <button type="button" class="module-tab" data-module="m4" role="tab" aria-selected="false">4 招商赞助方案</button>
+              <button type="button" class="module-tab" data-module="m5" role="tab" aria-selected="false">5 活动形式与内容</button>
+              <button type="button" class="module-tab" data-module="m6" role="tab" aria-selected="false">6 演讲嘉宾建议</button>
+              <button type="button" class="module-tab" data-module="m7" role="tab" aria-selected="false">7 表演形式建议</button>
+              <button type="button" class="module-tab" data-module="m8" role="tab" aria-selected="false">8 城市及场馆推荐</button>
+              <button type="button" class="module-tab" data-module="m9" role="tab" aria-selected="false">9 交通住宿与接待</button>
+              <button type="button" class="module-tab module-tab-extra" data-module="org" role="tab" aria-selected="false">组织架构</button>
+              <button type="button" class="module-tab module-tab-extra" data-module="budget" role="tab" aria-selected="false">预算方案</button>
+              <button type="button" class="module-tab module-tab-extra" data-module="risks" role="tab" aria-selected="false">风险预案</button>
+            </div>
+            <div id="module-editor" class="module-editor">
+              <div id="module-render" class="module-render">
+                <h3 class="module-render-title">1 活动定位与创意主题</h3>
+                <p>围绕平台创作者生态与年度荣誉叙事展开定位，建议首选「星河共鸣计划」作为年度主题方向，同步输出视觉基调、物料体系与传播主线。</p>
+              </div>
+              <label class="field-label" for="module-textarea">模块可编辑文本（保存后联动提案与 PPT）</label>
+              <textarea id="module-textarea" class="module-textarea" rows="14" spellcheck="false">【模块概览】以创作者年度荣誉为核心叙事，连接博主、粉丝与品牌伙伴三方价值。
+【创意方向】首选星河共鸣计划，以靛蓝紫与星河青构建统一视觉语言。
+【传播主线】预热期话题征集与榜单竞猜，爆发期盛典直播与热点冲榜，长尾期二创内容持续发酵。</textarea>
+            </div>
+          </div>
+
+          <!-- 预算面板常驻可见，不随 tab 隐藏 -->
+          <div class="card" id="budget-panel">
+            <div class="card-head budget-head">
+              <div>
+                <h2 class="card-title">分项预算与三档配平</h2>
+                <p class="card-subtitle">单位：万元 · 修改任意分项金额后自动按原权重等比配平其余分项</p>
+              </div>
+              <div class="budget-controls">
+                <label class="budget-total-label" for="budget-total-input">总预算（万元）</label>
+                <input type="number" id="budget-total-input" value="2000" step="0.1" min="0">
+                <div class="tier-buttons" role="group" aria-label="预算档位">
+                  <button type="button" class="btn btn-secondary tier-btn" data-tier="lean">精简配置</button>
+                  <button type="button" class="btn btn-secondary tier-btn is-active" data-tier="standard">标准配置</button>
+                  <button type="button" class="btn btn-secondary tier-btn" data-tier="flagship">旗舰配置</button>
+                </div>
+              </div>
+            </div>
+            <div class="budget-summary-bar">
+              <div class="budget-stat">
+                <span class="budget-stat-label">分项合计</span>
+                <strong id="budget-sum-display" class="budget-stat-value">2000 万元</strong>
+              </div>
+              <div class="budget-stat">
+                <span class="budget-stat-label">占比合计</span>
+                <strong id="budget-pct-display" class="budget-stat-value">100.0%</strong>
+              </div>
+              <div id="budget-check-status" class="budget-check-status" role="status">预算配平通过</div>
+            </div>
+            <div class="table-wrap">
+              <table id="budget-table"></table>
+            </div>
+          </div>
+
+          <!-- 排期面板 -->
+          <div class="card" id="rundown-panel">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">分钟级活动 Rundown</h2>
+                <p class="card-subtitle">首尾时间连续无重叠 · 屏控、物料与传播画面逐项对应</p>
+              </div>
+              <div class="rundown-duration-badge">
+                总时长 <strong id="rundown-duration-display">180 分钟</strong>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table id="rundown-table"></table>
+            </div>
+          </div>
+
+          <!-- 勾稽与 Rubric -->
+          <div class="copy-checks-grid">
+            <div class="card consistency-card">
+              <div class="card-head">
+                <h2 class="card-title">数据一致性与硬勾稽检查</h2>
+                <span class="badge badge-approved">实时校验</span>
+              </div>
+              <div id="consistency-checks" class="consistency-checks"></div>
+            </div>
+            <div class="card rubric-card" id="rubric-panel">
+              <div class="card-head">
+                <h2 class="card-title">行业 Rubric 自检评分</h2>
+                <div id="rubric-score" class="rubric-score">--</div>
+              </div>
+              <div class="rubric-items"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. 视觉创意中心 -->
+        <section id="view-visual" class="app-view" data-view-panel="visual" hidden aria-label="视觉创意中心">
+          <div class="page-header">
+            <div class="page-header-copy">
+              <div class="eyebrow">VISUAL &amp; SPATIAL STUDIO</div>
+              <h1 class="page-title">视觉创意中心</h1>
+              <p class="page-desc">统一色板规范、10 张同风格 AI 概念效果图与 Prompt 管理，以及精确绘制矢量业务图。</p>
+            </div>
+            <div class="page-actions">
+              <span class="compliance-inline-note">视觉图均为 AI 概念效果图 · 非实景照片</span>
+            </div>
+          </div>
+
+          <div class="card palette-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">品牌主题色板规范</h2>
+                <p class="card-subtitle">与当前创意方向联动的主色、辅色、强调色与背景文字色</p>
+              </div>
+            </div>
+            <div id="palette-swatches" class="palette-swatches">
+              <div class="swatch" data-color="#4F46E5">
+                <div class="swatch-color" style="background:#4F46E5"></div>
+                <div class="swatch-meta"><strong>主色 Primary</strong><span class="swatch-hex">#4F46E5</span></div>
+              </div>
+              <div class="swatch" data-color="#7C3AED">
+                <div class="swatch-color" style="background:#7C3AED"></div>
+                <div class="swatch-meta"><strong>辅色 Secondary</strong><span class="swatch-hex">#7C3AED</span></div>
+              </div>
+              <div class="swatch" data-color="#06B6D4">
+                <div class="swatch-color" style="background:#06B6D4"></div>
+                <div class="swatch-meta"><strong>强调 Accent</strong><span class="swatch-hex">#06B6D4</span></div>
+              </div>
+              <div class="swatch" data-color="#F4F5FA">
+                <div class="swatch-color swatch-color-bordered" style="background:#F4F5FA"></div>
+                <div class="swatch-meta"><strong>底色 Background</strong><span class="swatch-hex">#F4F5FA</span></div>
+              </div>
+              <div class="swatch" data-color="#13162B">
+                <div class="swatch-color" style="background:#13162B"></div>
+                <div class="swatch-meta"><strong>字色 Text</strong><span class="swatch-hex">#13162B</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card gallery-card">
+            <div class="card-head visual-gallery-head">
+              <div>
+                <h2 class="card-title">AI 概念效果图库</h2>
+                <p class="card-subtitle">点击效果图设为当前选中并载入 Prompt；完整保留「AI 生成」水印</p>
+              </div>
+              <div class="scene-filters" role="group" aria-label="按场景筛选效果图">
+                <button type="button" data-scene-filter="all" class="is-active">全部</button>
+                <button type="button" data-scene-filter="kv">主视觉</button>
+                <button type="button" data-scene-filter="stage">舞台舞美</button>
+                <button type="button" data-scene-filter="market">市集品牌</button>
+                <button type="button" data-scene-filter="zone">互动分区</button>
+                <button type="button" data-scene-filter="vip">VIP接待</button>
+                <button type="button" data-scene-filter="material">物料延展</button>
+              </div>
+            </div>
+            <div id="visual-gallery" class="visual-gallery"></div>
+
+            <div class="prompt-editor-panel">
+              <div class="prompt-editor-head">
+                <div>
+                  <span class="prompt-editor-label">当前选中效果图</span>
+                  <strong id="selected-visual-title" class="selected-visual-title">主视觉 KV 概念效果图</strong>
+                </div>
+                <button type="button" id="btn-apply-prompt" class="btn btn-primary">应用 Prompt 更新</button>
+              </div>
+              <label class="field-label" for="visual-prompt-input">生成提示词（设计师角色可编辑，保存写入修订日志）</label>
+              <textarea id="visual-prompt-input" rows="4" placeholder="在此编辑选中效果图的生成提示词…"></textarea>
+            </div>
+          </div>
+
+          <div class="section-divider">
+            <div>
+              <h2 class="section-title">精确矢量业务图表</h2>
+              <p class="section-subtitle">基于提案数据实时绘制 SVG 矢量图，文字清晰、几何尺寸精确、可直接嵌入原生 PPT</p>
+            </div>
+          </div>
+
+          <div class="diagram-grid">
+            <div class="card diagram-card diagram-card-wide">
+              <div class="diagram-card-head">
+                <h3 class="diagram-title">空间动线平面示意图（精确矢量绘制）</h3>
+                <span class="tag">8 大分区 · 人流动线</span>
+              </div>
+              <div class="svg-diagram" id="diagram-route"></div>
+            </div>
+            <div class="card diagram-card">
+              <div class="diagram-card-head">
+                <h3 class="diagram-title">项目组织架构图（精确矢量绘制）</h3>
+                <span class="tag">六阶段协同</span>
+              </div>
+              <div class="svg-diagram" id="diagram-org"></div>
+            </div>
+            <div class="card diagram-card diagram-card-wide">
+              <div class="diagram-card-head">
+                <h3 class="diagram-title">全流程排期甘特图（精确矢量绘制）</h3>
+                <span class="tag">倒排工期里程碑</span>
+              </div>
+              <div class="svg-diagram" id="diagram-gantt"></div>
+            </div>
+            <div class="card diagram-card">
+              <div class="diagram-card-head">
+                <h3 class="diagram-title">预算结构占比图（精确矢量绘制）</h3>
+                <span class="tag">分项占比</span>
+              </div>
+              <div class="svg-diagram" id="diagram-budget"></div>
+            </div>
+            <div class="card diagram-card">
+              <div class="diagram-card-head">
+                <h3 class="diagram-title">传播转化漏斗图（精确矢量绘制）</h3>
+                <span class="tag">触达 → 到场</span>
+              </div>
+              <div class="svg-diagram" id="diagram-funnel"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. PPT 创作中心 -->
+        <section id="view-ppt" class="app-view" data-view-panel="ppt" hidden aria-label="PPT 创作中心">
+          <div class="page-header">
+            <div class="page-header-copy">
+              <div class="eyebrow">PRESENTATION STUDIO</div>
+              <h1 class="page-title">PPT 创作中心</h1>
+              <p class="page-desc">33–38 页原生可编辑 PPT 大纲管理、高保真 16:9 实时预览与一键导出交付。</p>
+            </div>
+            <div class="page-actions">
+              <div id="ppt-meta-info" class="ppt-meta-info">
+                <span class="ppt-meta-count">共 36 页</span>
+                <span class="ppt-meta-divider">·</span>
+                <span>原生可编辑 PPTX</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ppt-workbench">
+            <aside class="card ppt-outline-card">
+              <div class="ppt-outline-head">
+                <h2 class="card-title">幻灯片大纲</h2>
+                <span class="ppt-outline-hint">点击切换预览</span>
+              </div>
+              <div id="ppt-slide-list" class="ppt-slide-list" role="listbox" aria-label="幻灯片页列表"></div>
+            </aside>
+
+            <div class="ppt-stage-column">
+              <div class="ppt-preview-shell">
+                <div id="slide-preview" class="slide-preview" style="--ppt-primary: #4F46E5;">
+                  <div class="ppt-slide-topbar"></div>
+                  <div class="ppt-slide-inner">
+                    <div class="ppt-slide-section-tag">
+                      <span class="ppt-section-pill">封面</span>
+                      <span class="ppt-section-line"></span>
+                    </div>
+                    <h2 id="slide-preview-title" class="slide-preview-title">星河共鸣计划 · 年度盛典全案</h2>
+                    <div id="slide-preview-body" class="slide-preview-body">
+                      <p class="slide-preview-lead">平台博主粉丝年度大会盛典整合营销提案</p>
+                      <div class="ppt-preview-cards">
+                        <div class="ppt-preview-card"><strong>2000 人</strong><span>线下盛典规模</span></div>
+                        <div class="ppt-preview-card"><strong>2000 万</strong><span>整体预算规划</span></div>
+                        <div class="ppt-preview-card"><strong>9 大模块</strong><span>全案深度交付</span></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ppt-slide-footer">
+                    <span class="ppt-footer-brand">创策工场 · 活动营销 AI 提案流水线</span>
+                    <span class="ppt-footer-note">AI 概念效果图 · 非实景照片</span>
+                    <span class="ppt-footer-page">01</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card ppt-actions-card">
+                <div class="ppt-actions-group">
+                  <span class="ppt-actions-label">页面调整</span>
+                  <div class="btn-row">
+                    <button type="button" id="btn-add-slide" class="btn btn-secondary">新增一页</button>
+                    <button type="button" id="btn-remove-slide" class="btn btn-secondary">删除当前页</button>
+                    <button type="button" id="btn-move-slide-up" class="btn btn-ghost">上移一页</button>
+                    <button type="button" id="btn-move-slide-down" class="btn btn-ghost">下移一页</button>
+                  </div>
+                </div>
+                <div class="ppt-actions-group ppt-export-group">
+                  <span class="ppt-actions-label">导出与交付</span>
+                  <div class="btn-row export-row">
+                    <button type="button" id="btn-export-pptx" class="btn btn-primary">导出可编辑 PPTX</button>
+                    <a id="link-download-sample-pptx" class="btn btn-secondary" href="exports/创策工场-星河盛典提案-v1.0.pptx" download>下载预置完整提案 PPTX</a>
+                    <a id="link-download-pdf" class="btn btn-secondary" href="exports/创策工场-星河盛典提案-v1.0.pdf" download>下载完整提案 PDF</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. 交付与验收 -->
+        <section id="view-delivery" class="app-view" data-view-panel="delivery" hidden aria-label="交付与验收">
+          <div class="page-header">
+            <div class="page-header-copy">
+              <div class="eyebrow">DELIVERY &amp; ACCEPTANCE</div>
+              <h1 class="page-title">交付与验收</h1>
+              <p class="page-desc">任务书要求逐项对照、提效基线实测报告、人工门禁留痕与项目异步交接。</p>
+            </div>
+            <div class="page-actions">
+              <button type="button" id="btn-export-json" class="btn btn-primary">导出项目 JSON</button>
+              <button type="button" id="btn-export-markdown" class="btn btn-secondary">导出方案 Markdown</button>
+            </div>
+          </div>
+
+          <div class="card import-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">项目异步交接与状态恢复</h2>
+                <p class="card-subtitle">支持客户负责人、策划师、设计师之间通过 JSON 项目包离线交接完整提案与门禁状态</p>
+              </div>
+            </div>
+            <div class="import-row">
+              <input type="file" id="input-import-json" class="file-input" accept=".json" aria-label="选择项目 JSON 文件">
+              <button type="button" id="btn-import-json" class="btn btn-primary">导入 JSON 恢复状态</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">任务书交付物与验收对照矩阵</h2>
+                <p class="card-subtitle">覆盖 9 大核心模块（m1–m9）、10 项交付物（d1–d10）与 3 项评价标准（e1–e3）</p>
+              </div>
+            </div>
+            <div id="acceptance-matrix" class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>编号</th>
+                    <th>类型</th>
+                    <th>任务书要求</th>
+                    <th>原型位置</th>
+                    <th>PPT 页码</th>
+                    <th>交付物形态</th>
+                    <th>状态</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card timing-report-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">提效计时核验报告</h2>
+                <p class="card-subtitle">严格区分纯自动生成耗时与人机协同总时长，可复现核验</p>
+              </div>
+            </div>
+            <div id="timing-report" class="timing-report">
+              <div class="timing-metric-grid">
+                <div class="timing-metric-box">
+                  <span class="timing-metric-label">纯自动生成耗时（实测）</span>
+                  <strong class="timing-metric-value">未运行（待点击一键运行）</strong>
+                </div>
+                <div class="timing-metric-box">
+                  <span class="timing-metric-label">人机协同总时长（累计）</span>
+                  <strong class="timing-metric-value">00:00:00</strong>
+                </div>
+                <div class="timing-metric-box timing-baseline-box">
+                  <span class="timing-metric-label">行业基线与目标对照</span>
+                  <strong class="timing-metric-value">3–5 天人工基线（任务书口径）→ 目标 ≤ 2 小时</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card revision-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">修订与门禁留痕时间线</h2>
+                <p class="card-subtitle">记录角色、操作类型、门禁批注与时间戳，全流程可追溯</p>
+              </div>
+              <span class="badge badge-active">全程留痕</span>
+            </div>
+            <div id="revision-log" class="revision-log"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="vendor/fflate.umd.js"></script>
+  <script src="vendor/pptxgen.bundle.js"></script>
+  <script src="data/briefs.js"></script>
+  <script src="assets/core.js"></script>
+  <script src="assets/pipeline.js"></script>
+  <script src="assets/ppt-builder.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

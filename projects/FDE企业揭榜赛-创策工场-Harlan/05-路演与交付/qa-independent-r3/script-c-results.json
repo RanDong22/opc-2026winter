@@ -1,0 +1,311 @@
+{
+  "checks": {
+    "C.http.ready_and_title": {
+      "ok": true,
+      "detail": {
+        "ready": true,
+        "errs": [],
+        "title": "创策工场 · 活动营销 AI 提案流水线",
+        "brand": "创策工场",
+        "extReqs": []
+      }
+    },
+    "C.http.initial_state": {
+      "ok": true,
+      "detail": {
+        "people": 2000,
+        "slides": 36,
+        "mods": 9
+      }
+    },
+    "C.meta_info_36": {
+      "ok": true,
+      "detail": {
+        "meta": "共 36 页·原生可编辑 PPTX",
+        "count": "共 36 页"
+      }
+    },
+    "C.ppt_slide_item_eq_state": {
+      "ok": true,
+      "detail": {
+        "dom": 36,
+        "state": 36
+      }
+    },
+    "C.desktop.5views": {
+      "ok": true,
+      "detail": [
+        {
+          "view": "overview",
+          "targetVis": true,
+          "visList": [
+            "overview"
+          ],
+          "sw": 1440
+        },
+        {
+          "view": "copy",
+          "targetVis": true,
+          "visList": [
+            "copy"
+          ],
+          "sw": 1440
+        },
+        {
+          "view": "visual",
+          "targetVis": true,
+          "visList": [
+            "visual"
+          ],
+          "sw": 1440
+        },
+        {
+          "view": "ppt",
+          "targetVis": true,
+          "visList": [
+            "ppt"
+          ],
+          "sw": 1440
+        },
+        {
+          "view": "delivery",
+          "targetVis": true,
+          "visList": [
+            "delivery"
+          ],
+          "sw": 1440
+        }
+      ]
+    },
+    "C.matrix_rows_22_add": {
+      "ok": true,
+      "detail": {
+        "before": 22,
+        "after": 22,
+        "slides": 37
+      }
+    },
+    "C.R2-05.matrix_sync_after_add": {
+      "ok": true,
+      "detail": []
+    },
+    "C.R2-05.refs_changed_for_shifted_pages": {
+      "ok": true,
+      "detail": [
+        {
+          "code": "m1",
+          "beforeRefs": "P04、P05、P06",
+          "afterRefs": "P05、P06、P07",
+          "afterDeliv": "PPT 第 5–7 页创意定位与三方向比选 + 模块 m1 全文"
+        },
+        {
+          "code": "m5",
+          "beforeRefs": "P12、P15、P22、P23、P24、P25",
+          "afterRefs": "P13、P16、P23、P24、P25、P26",
+          "afterDeliv": "PPT 第 13、16、23–26 页动线、Rundown、奖项与物料 + 模块 m5 全文"
+        },
+        {
+          "code": "m8",
+          "beforeRefs": "P10、P11",
+          "afterRefs": "P11、P12",
+          "afterDeliv": "PPT 第 11–12 页城市评分与场馆空间落位 + 模块 m8 全文"
+        },
+        {
+          "code": "d3",
+          "beforeRefs": "P10、P11、P34",
+          "afterRefs": "P11、P12、P35",
+          "afterDeliv": "PPT 第 11–12、35 页城市场馆、住宿接待与组织接驳保障"
+        },
+        {
+          "code": "d8",
+          "beforeRefs": "P34",
+          "afterRefs": "P35",
+          "afterDeliv": "PPT 第 35 页组织架构与全周期项目排期"
+        },
+        {
+          "code": "e1",
+          "beforeRefs": "P04、P05、P24、P30",
+          "afterRefs": "P05、P06、P25、P31",
+          "afterDeliv": "PPT 全稿文字（重点见第 5–6、25、31 页）+ Markdown 全文（中文正文 ≥18,000 字）"
+        },
+        {
+          "code": "e3",
+          "beforeRefs": "P01、P03、P36",
+          "afterRefs": "P01、P04、P37",
+          "afterDeliv": "PPT 第 1、4、37 页封面、摘要与交付承诺 + 计时报告对照 3–5 天 → ≤2 小时"
+        }
+      ]
+    },
+    "C.R2-05.matrix_restored_after_remove": {
+      "ok": true,
+      "detail": {
+        "slides": 36,
+        "restored": true
+      }
+    },
+    "C.AC04.role_gate_buttons": {
+      "ok": true,
+      "detail": {
+        "plannerDisabled": true,
+        "designerDisabled": true,
+        "accountDisabled": false,
+        "plannerStatus": "当前环节：文案创作 · 待审核（需客户负责人审核）",
+        "badge": "客户负责人"
+      }
+    },
+    "C.AC12.module_tab_switch": {
+      "ok": true,
+      "detail": {
+        "len1": 3783,
+        "len3": 6172
+      }
+    },
+    "C.AC19.json_export": {
+      "ok": true,
+      "detail": {
+        "filename": "创策工场-平台博主粉丝年度大会盛典-项目交接.json",
+        "keys": [
+          "format",
+          "version",
+          "exportedAt",
+          "briefText",
+          "brief",
+          "directionId",
+          "role",
+          "budgetTier",
+          "budgetTotalWan",
+          "budgetItems",
+          "slides",
+          "proposal",
+          "gates",
+          "revisions",
+          "timers"
+        ],
+        "mods": 9
+      }
+    },
+    "C.AC22.bad_json_toast_no_pageerror": {
+      "ok": true,
+      "detail": {
+        "errs": [],
+        "toast": "当前角色：策划师\n当前角色：设计师\n当前角色：客户负责人\n项目 JSON 已导出：创策工场-平台博主粉丝年度大会盛典-项目交接.json\n文件格式不正确，导入失败：JSON 解析错误"
+      }
+    },
+    "C.browser_pptx_36_and_notes_ok": {
+      "ok": true,
+      "detail": {
+        "pages": 36,
+        "notesBad": [],
+        "n21has博主沙龙": true,
+        "n34len": 238
+      }
+    },
+    "C.AC03.load_second_sync": {
+      "ok": true,
+      "detail": {
+        "people": 800,
+        "briefSummary": "新车上市发布暨车主嘉年华新能源汽车现场规模800 人整体预算800 万元活动时间2027 年 5 月中旬（推荐 2027-05-15）活动形式城市外展市集 + 新车上市发布会 + 深度试乘试驾 + 全程传播直播 + 车主社群嘉年华",
+        "s1Title": "驭光而行·智启新程 · 新车上市发布暨车主嘉年华",
+        "n21": "将车主沙龙与 VIP 商务洽谈组合讲解：前者解决「情感连接与"
+      }
+    },
+    "C.AC03.second_no_cross_words": {
+      "ok": true,
+      "detail": {
+        "slides博主": 0,
+        "mod博主": 0
+      }
+    },
+    "C.http.pageerror_zero": {
+      "ok": true,
+      "detail": []
+    },
+    "C.file.ready_and_offline": {
+      "ok": true,
+      "detail": {
+        "ready": true,
+        "errs": [],
+        "extReqs": [],
+        "reqCount": 10
+      }
+    },
+    "C.mobile.390_scroll_and_click": {
+      "ok": true,
+      "detail": [
+        {
+          "view": "copy",
+          "scrollWidth": 390,
+          "visible": true
+        },
+        {
+          "view": "ppt",
+          "scrollWidth": 390,
+          "visible": true
+        },
+        {
+          "view": "delivery",
+          "scrollWidth": 390,
+          "visible": true
+        }
+      ]
+    }
+  },
+  "facts": {
+    "ppt_meta_info": "共 36 页·原生可编辑 PPTX",
+    "brief_summary": "平台博主粉丝年度大会盛典\n互联网平台/内容生态\n现场规模\n2000 人\n整体预算\n2000 万元\n活动时间\n2027 年 4 月中旬（推荐 2027-04-17）\n活动形式\n外围市集 + 年度主盛典 + 分区互动体验 + 传播直播 + 年度荣誉表彰",
+    "ppt_meta_count_dom": "共 36 页",
+    "matrix_linkage_sample": [
+      {
+        "code": "m1",
+        "beforeRefs": "P04、P05、P06",
+        "afterRefs": "P05、P06、P07",
+        "afterDeliv": "PPT 第 5–7 页创意定位与三方向比选 + 模块 m1 全文"
+      },
+      {
+        "code": "m5",
+        "beforeRefs": "P12、P15、P22、P23、P24、P25",
+        "afterRefs": "P13、P16、P23、P24、P25、P26",
+        "afterDeliv": "PPT 第 13、16、23–26 页动线、Rundown、奖项与物料 + 模块 m5 全文"
+      },
+      {
+        "code": "m8",
+        "beforeRefs": "P10、P11",
+        "afterRefs": "P11、P12",
+        "afterDeliv": "PPT 第 11–12 页城市评分与场馆空间落位 + 模块 m8 全文"
+      },
+      {
+        "code": "d3",
+        "beforeRefs": "P10、P11、P34",
+        "afterRefs": "P11、P12、P35",
+        "afterDeliv": "PPT 第 11–12、35 页城市场馆、住宿接待与组织接驳保障"
+      },
+      {
+        "code": "d8",
+        "beforeRefs": "P34",
+        "afterRefs": "P35",
+        "afterDeliv": "PPT 第 35 页组织架构与全周期项目排期"
+      },
+      {
+        "code": "e1",
+        "beforeRefs": "P04、P05、P24、P30",
+        "afterRefs": "P05、P06、P25、P31",
+        "afterDeliv": "PPT 全稿文字（重点见第 5–6、25、31 页）+ Markdown 全文（中文正文 ≥18,000 字）"
+      },
+      {
+        "code": "e3",
+        "beforeRefs": "P01、P03、P36",
+        "afterRefs": "P01、P04、P37",
+        "afterDeliv": "PPT 第 1、4、37 页封面、摘要与交付承诺 + 计时报告对照 3–5 天 → ≤2 小时"
+      }
+    ],
+    "browser_pptx_notes21": "将博主沙龙与 VIP 商务洽谈组合讲解：前者解决「情感连接与口碑沉淀」，后者解决「真金白银的商业签约」。沙龙区通过温暖的木质吸音材质与柔光灯带营造舒适对话感；VIP 洽谈区则保持商务私密性，配备隔音玻璃隔断、视频会议终端与独立无线网络，客户成功经理提前排期确保重要客户见面不扑空。",
+    "browser_pptx_notes34": "项目采用 PMO 矩阵式架构，跨阶段团队编制总和为 456 人（含活动日集中上岗的志愿者、场务与安保协作团队，非同时在场人数）。六大阶段严格围绕 2027-04-17 倒排：筹备期（2026-11-18 至 2027-01-17）、招商期（2027-03-03 收口）、预热期（至 T-3）、搭建期（活动前 3 天至前 1 天）、活动日（2027-04-17）与复盘期（T+1 至 T+30）。接待保障方面落实四级接待标准、高铁机场接驳、协议酒店与分级餐饮，全部纳入预算保障。"
+  },
+  "consoleErrors": {
+    "http": [],
+    "mobile": []
+  },
+  "fails": [],
+  "total": 19,
+  "passed": 19
+}
