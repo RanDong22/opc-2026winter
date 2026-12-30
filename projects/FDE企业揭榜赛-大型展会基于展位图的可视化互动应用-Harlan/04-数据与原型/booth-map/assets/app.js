@@ -747,6 +747,7 @@
   var drag = null;
   var pinch = null;
   var suppressClick = false;
+  var lastDownNo = null;
   var tooltipNo = null;
 
   function onPointerDown(e) {
@@ -755,9 +756,13 @@
     try { svg.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pointers.size === 1) {
+      var downTarget = e.target;
+      var downNo = downTarget && downTarget.classList && downTarget.classList.contains("booth")
+        ? downTarget.getAttribute("data-no") : null;
+      lastDownNo = downNo;
       drag = {
         id: e.pointerId, startX: e.clientX, startY: e.clientY,
-        vb0: { x: vb.x, y: vb.y, w: vb.w, h: vb.h }, moved: false
+        vb0: { x: vb.x, y: vb.y, w: vb.w, h: vb.h }, moved: false, downNo: downNo
       };
       pinch = null;
     } else if (pointers.size === 2) {
@@ -804,12 +809,16 @@
     }
   }
 
-  function onPointerEnd(e) {
+  // 注意：pointerdown 里对 svg 调用了 setPointerCapture，pointerup / click 的 target 会变成 <svg>，
+  // 所以「点中哪个展位」必须在 pointerdown 时记下来，pointerup 时若未拖拽再选中。
+  function onPointerEnd(e, canceled) {
     if (!pointers.has(e.pointerId)) return;
     pointers.delete(e.pointerId);
     if (pointers.size < 2) pinch = null;
     if (drag && drag.id === e.pointerId) {
-      if (drag.moved) suppressClick = true;
+      var ended = drag;
+      if (ended.moved) suppressClick = true;
+      else if (!canceled && ended.downNo) selectBooth(ended.downNo, { focus: false });
       drag = null;
     }
     if (pointers.size === 1) {
@@ -837,8 +846,9 @@
 
   function onSvgDblClick(e) {
     var t = e.target;
-    if (t && t.classList && t.classList.contains("booth")) {
-      var b = boothIndex[t.getAttribute("data-no")];
+    var no = t && t.classList && t.classList.contains("booth") ? t.getAttribute("data-no") : lastDownNo;
+    if (no) {
+      var b = boothIndex[no];
       if (b) { focusBooth(b, 420); return; }
     }
     zoomTo(vb.w / 1.8, svgPointFromClient(e.clientX, e.clientY));
@@ -1008,7 +1018,7 @@
     svg.addEventListener("pointerdown", onPointerDown);
     svg.addEventListener("pointermove", onPointerMove);
     svg.addEventListener("pointerup", onPointerEnd);
-    svg.addEventListener("pointercancel", onPointerEnd);
+    svg.addEventListener("pointercancel", function (e) { onPointerEnd(e, true); });
     svg.addEventListener("click", onSvgClick);
     svg.addEventListener("dblclick", onSvgDblClick);
     svg.addEventListener("mousemove", onSvgMouseMove);
