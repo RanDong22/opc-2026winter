@@ -1,0 +1,1812 @@
+{
+  "meta": {
+    "startedAt": "2026-12-30 22:38:52",
+    "finishedAt": "2026-12-30 22:39:04"
+  },
+  "checks": {
+    "Extra_official_notes_no_chezhu": {
+      "pass": false,
+      "officialP21notes": "将博主/车主沙龙与 VIP 商务洽谈组合讲解：前者解决「情感连接与口碑沉淀」，后者解决「真金白银的商业签约」。沙龙区通过温暖的木质吸音材质与柔光灯带营造舒适对话感；VIP 洽谈区则保持商务私密性，配备隔音玻璃隔断、视频会议终端与独立无线网络，客户成功经理提前排期确保重要客户见面不扑空。"
+    },
+    "AC16_pptx_official": {
+      "pass": false,
+      "file": "创策工场-星河盛典提案-v1.0.pptx",
+      "bytes": 3674282,
+      "slideWidthIn": 13.333,
+      "slideHeightIn": 7.5,
+      "slideCount": 36,
+      "tablePages": 15,
+      "minNonpicShapes": 11,
+      "minNonpicTextShapes": 7,
+      "lowNonpicPages": [],
+      "lowNonpicTextPages": [],
+      "maxSumPicAreaRatio": 0.416,
+      "fullPageImageOnlyPages": [],
+      "stretchPages": [],
+      "stretchDetails": [],
+      "badTokens": [],
+      "ellipsis": {
+        "ellipsis": 0,
+        "threeDots": 0
+      },
+      "crossIndTerms": {
+        "车主": [
+          {
+            "page": 21,
+            "inNotes": true,
+            "snippet": " 概念效果图 · 非实景照片）\n将博主/车主沙龙与 VIP 商务洽谈组合讲解：前者解决「情感连接与口"
+          }
+        ],
+        "试驾": [],
+        "经销商": []
+      },
+      "fonts": {
+        "totalRuns": 827,
+        "runsWithoutAnyTypeface": 0,
+        "fontNames": [
+          "Microsoft YaHei"
+        ]
+      }
+    },
+    "AC16_pptx_second": {
+      "pass": true,
+      "file": "创策工场-新车发布嘉年华提案-复跑样例.pptx",
+      "bytes": 3674724,
+      "slideWidthIn": 13.333,
+      "slideHeightIn": 7.5,
+      "slideCount": 36,
+      "tablePages": 15,
+      "minNonpicShapes": 11,
+      "minNonpicTextShapes": 7,
+      "lowNonpicPages": [],
+      "lowNonpicTextPages": [],
+      "maxSumPicAreaRatio": 0.416,
+      "fullPageImageOnlyPages": [],
+      "stretchPages": [],
+      "stretchDetails": [],
+      "badTokens": [],
+      "ellipsis": {
+        "ellipsis": 0,
+        "threeDots": 0
+      },
+      "crossIndTerms": {
+        "获奖博主专访": [],
+        "粉丝团": [],
+        "应援失控": [],
+        "博主差旅": [],
+        "分粉丝团批次入场": [],
+        "圈层应援": []
+      },
+      "fonts": {
+        "totalRuns": 827,
+        "runsWithoutAnyTypeface": 0,
+        "fontNames": [
+          "Microsoft YaHei"
+        ]
+      }
+    },
+    "AC17_pdf_official": {
+      "pass": true,
+      "file": "创策工场-星河盛典提案-v1.0.pdf",
+      "pages": 36,
+      "pageDimsPt": [
+        [
+          959.98,
+          540.0
+        ]
+      ],
+      "expectedPt": [
+        959.98,
+        540.0
+      ],
+      "ellipsisCount": 0,
+      "threeDotsCount": 0,
+      "outOfBoundsSpans": 0,
+      "outOfBoundsSample": [],
+      "blankPages": [],
+      "minCharsOnPage": 186,
+      "minCharsPageNo": 1,
+      "p22TimesSample": [
+        "19:00 ",
+        "19:00–19:12",
+        "19:12–19:20",
+        "19:20–19:34",
+        "19:34–19:46",
+        "19:46–20:02",
+        "20:02–20:14",
+        "20:14–20:28",
+        "20:28–20:42"
+      ],
+      "p22BadDash": [],
+      "p26Info": {
+        "chars": 801,
+        "hasTimeLike": [],
+        "sample": "06 演讲嘉宾建议\n演讲嘉宾建议与邀请风控\n拟邀方向示意，非已确认出席 · 每类均配备选与审核预案\n创策工场 · 活动营销 AI 提案流水线\n26 / 36\n拟邀方向示意，非已确认出席，严禁未签约即用真人姓\n名售票\n发言审核：T-20 提纲 → T-12 逐字稿与 PPT → \nT-3 封版终审\n版权管理：肖像授权书 + 音乐公播授权 + 外部引用\n图表清理\n类别\n画像与方向\n主题与时长\n邀请难度\n备选方案\n平台核心管理层与战略发布\n代表\n平台创始人/ 首席执行官/ 内容生态高级副总裁\n《星河共创》（25 分钟）\n中等偏上难度\n备选由平台内容生态副总裁或创作者运营总经理代\n为主旨发布\n头部标杆博主与年度获奖者\n代表\n剧情类头部博主代表/ 知识科普顶流创作者\n《从出租屋到聚光灯下》（20 分\n钟）\n高难度\n第一备选为同垂类粉丝 300 万级年度获奖博主\n成长型与垂直领域宝藏博主\n代表\n硬核数码拆解创作者代表/ 国风非遗手艺人博\n主/ 城市生活方式探店达人代表\n《小切口里的大世界》（18 分\n钟）\n中等难度\n同垂类沙龙备选嘉宾即时顶替\n行业研究专家与权威媒体主\n编\n互联网产业研究院院长/ 知名高校新闻传播学院教\n授/ 头部商业财经媒体总编辑（从业 12 年以上）\n《创作者经济的下一程》（20 分\n钟）\n中等偏上难度\n安排同机构高级研究员现场代讲\n品牌客户代表与商业化嘉宾\n年度首席冠名品"
+      },
+      "sheetPath": "D:\\xiaohuanxiong\\opc-2026winter\\.worktree\\fde-01-mvp\\projects\\FDE企业揭榜赛-创策工场-Harlan\\05-路演与交付\\qa-independent-r2\\qa-r2-pdf-official-9pages-sheet.png"
+    },
+    "AC17_pdf_second": {
+      "pass": true,
+      "file": "创策工场-新车发布嘉年华提案-复跑样例.pdf",
+      "pages": 36,
+      "pageDimsPt": [
+        [
+          959.98,
+          540.0
+        ]
+      ],
+      "expectedPt": [
+        959.98,
+        540.0
+      ],
+      "ellipsisCount": 0,
+      "threeDotsCount": 0,
+      "outOfBoundsSpans": 0,
+      "outOfBoundsSample": [],
+      "blankPages": [],
+      "minCharsOnPage": 190,
+      "minCharsPageNo": 1,
+      "p22TimesSample": [
+        "14:00 ",
+        "14:00–14:11",
+        "14:11–14:18",
+        "14:18–14:24",
+        "14:24–14:36",
+        "14:36–14:42",
+        "14:42–14:54",
+        "14:54–15:04",
+        "15:04–15:10"
+      ],
+      "p22BadDash": [],
+      "p26Info": {
+        "chars": 772,
+        "hasTimeLike": [],
+        "sample": "06 演讲嘉宾建议\n演讲嘉宾建议与邀请风控\n拟邀方向示意，非已确认出席 · 每类均配备选与审核预案\n创策工场 · 活动营销 AI 提案流水线\n26 / 36\n拟邀方向示意，非已确认出席，严禁未签约即用真人姓\n名售票\n发言审核：T-20 提纲 → T-12 逐字稿与 PPT → \nT-3 封版终审\n版权管理：肖像授权书 + 音乐公播授权 + 外部引用\n图表清理\n类别\n画像与方向\n主题与时长\n邀请难度\n备选方案\n汽车品牌高层与战略发布\n嘉宾\n头部自主新能源品牌掌门人/ 新势力汽车品牌\nCEO/ 合资品牌电动化转型负责人\n《驭光而行》（20 分钟）\n中等偏上难度\n备用方案由分管营销或用户运营的执行副总\n裁接棒\n三电与智能驾驶总工程师\n嘉宾\n电池安全研究院首席科学家/ 高阶智驾系统首席架\n构师/ 整车平台总工程师\n《把参数讲透》（25 分钟）\n中等难度\n启用同平台资深技术专家替补登台\n头部汽车垂直媒体与车评\n人\n新能源长测栏目主理人/ 底盘操控深度测评专家\n《真实用车 30 天》（20 分钟）\n中高难度\n备选 3 位同量级客观测评车评人按 \nT-30/T-15 顺位递补\n明星车主与社群领袖代表\n十年老车主公益救援发起人/ 自驾进藏家庭车主代\n表/ 女性都市通勤车主社群会长\n《一辆车，一群人的温度》（15 分钟）\n低等难度\n同城车主代表立即递补分享\n专业主持与跨界汽车文化\n嘉宾\n一线卫视汽车"
+      },
+      "sheetPath": "D:\\xiaohuanxiong\\opc-2026winter\\.worktree\\fde-01-mvp\\projects\\FDE企业揭榜赛-创策工场-Harlan\\05-路演与交付\\qa-independent-r2\\qa-r2-pdf-second-9pages-sheet.png"
+    },
+    "HTTP_all_exports_and_static_200": {
+      "pass": true,
+      "testedCount": 18,
+      "failures": [],
+      "linksOk": true,
+      "downloadLinks": {
+        "link-download-pdf": {
+          "tag": "<a id=\"link-download-pdf\" class=\"btn btn-secondary\" href=\"exports/创策工场-星河盛典提案-v1.0.pdf\" download>",
+          "href": "exports/创策工场-星河盛典提案-v1.0.pdf",
+          "http": {
+            "rel": "exports/创策工场-星河盛典提案-v1.0.pdf",
+            "status": 200,
+            "bytes": 4005531,
+            "diskBytes": 4005531
+          },
+          "existsOnDisk": true
+        },
+        "link-download-sample-pptx": {
+          "tag": "<a id=\"link-download-sample-pptx\" class=\"btn btn-secondary\" href=\"exports/创策工场-星河盛典提案-v1.0.pptx\" download>",
+          "href": "exports/创策工场-星河盛典提案-v1.0.pptx",
+          "http": {
+            "rel": "exports/创策工场-星河盛典提案-v1.0.pptx",
+            "status": 200,
+            "bytes": 3674282,
+            "diskBytes": 3674282
+          },
+          "existsOnDisk": true
+        }
+      }
+    },
+    "AC13_visuals_dimensions_and_meta": {
+      "pass": true,
+      "actualPngsInDir": [
+        "brand-booth.png",
+        "collateral-kit.png",
+        "creator-experience.png",
+        "fan-checkin.png",
+        "kv-main.png",
+        "market-overview.png",
+        "salon-meetup.png",
+        "stage-award.png",
+        "stage-overview.png",
+        "vip-lounge.png"
+      ],
+      "imgDims": {
+        "kv-main.png": {
+          "size": [
+            1600,
+            900
+          ],
+          "mode": "RGB",
+          "bytes": 1973154,
+          "exact1600x900": true
+        },
+        "stage-overview.png": {
+          "size": [
+            1600,
+            900
+          ],
+          "mode": "RGB",
+          "bytes": 1990671,
+          "exact1600x900": true
+        },
+        "stage-award.png": {
+          "size": [
+            1600,
+            900
+          ],
+          "mode": "RGB",
+          "bytes": 2303189,
+          "exact1600x900": true
+        },
+        "market-overview.png": {
+          "size": [
+            1600,
+            900
+          ],
+          "mode": "RGB",
+          "bytes": 2011676,
+          "exact1600x900": true
+        },
+        "brand-booth.png": {
+          "size": [
+            1600,
+            900
+          ],
+          "mode": "RGB",
+          "bytes": 1728876,
+          "exact1600x900": true
+        },
+        "fan-checkin.png": {
+          "size": [
+            1600,
+            900
+          ],
+          "mode": "RGB",
+          "bytes": 2061783,
+          "exact1600x900": true
+        },
+        "creator-experience.png": {
+          "size": [
+            1600,
+            900
+          ],
+          "mode": "RGB",
+          "bytes": 1976493,
+          "exact1600x900": true
+        },
+        "salon-meetup.png": {
+          "size": [
+            1600,
+            900
+          ],
+          "mode": "RGB",
+          "bytes": 1749933,
+          "exact1600x900": true
+        },
+        "vip-lounge.png": {
+          "size": [
+            1600,
+            900
+          ],
+          "mode": "RGB",
+          "bytes": 1819778,
+          "exact1600x900": true
+        },
+        "collateral-kit.png": {
+          "size": [
+            1600,
+            900
+          ],
+          "mode": "RGB",
+          "bytes": 1845671,
+          "exact1600x900": true
+        }
+      },
+      "metaCount": 10,
+      "metaIssues": [],
+      "metaScenes": [
+        "kv",
+        "stage",
+        "stage",
+        "market",
+        "market",
+        "zone",
+        "zone",
+        "zone",
+        "vip",
+        "material"
+      ],
+      "metaFiles": [
+        "assets/visuals/kv-main.png",
+        "assets/visuals/stage-overview.png",
+        "assets/visuals/stage-award.png",
+        "assets/visuals/market-overview.png",
+        "assets/visuals/brand-booth.png",
+        "assets/visuals/fan-checkin.png",
+        "assets/visuals/creator-experience.png",
+        "assets/visuals/salon-meetup.png",
+        "assets/visuals/vip-lounge.png",
+        "assets/visuals/collateral-kit.png"
+      ],
+      "sheet2x5": "D:\\xiaohuanxiong\\opc-2026winter\\.worktree\\fde-01-mvp\\projects\\FDE企业揭榜赛-创策工场-Harlan\\05-路演与交付\\qa-independent-r2\\qa-r2-visuals-2x5.png",
+      "watermarkSheet": "D:\\xiaohuanxiong\\opc-2026winter\\.worktree\\fde-01-mvp\\projects\\FDE企业揭榜赛-创策工场-Harlan\\05-路演与交付\\qa-independent-r2\\qa-r2-visuals-watermark-bottom55-fullwidth.png",
+      "watermarkZoomSheet": "D:\\xiaohuanxiong\\opc-2026winter\\.worktree\\fde-01-mvp\\projects\\FDE企业揭榜赛-创策工场-Harlan\\05-路演与交付\\qa-independent-r2\\qa-r2-visuals-watermark-right-and-center.png"
+    },
+    "AC23_docinfo_and_sha256": {
+      "pass": true,
+      "exists": true,
+      "hasFilename": true,
+      "hasExpectedSha256": true,
+      "actualDocxSha256": "05bc0db777e1d2415bb09e359df8849df8d522ae23fcb88945da03606c3ba6bf",
+      "shaMatchesExpected": true,
+      "has不可下载外发": true,
+      "hasSourceDesc": true,
+      "hasGitIgnoreNote": true
+    },
+    "AC24_git_and_no_docx_and_secrets": {
+      "pass": false,
+      "gitOk": false,
+      "git": {
+        "worktree": {
+          "cwd": "D:\\xiaohuanxiong\\opc-2026winter\\.worktree\\fde-01-mvp",
+          "branch": "feat/fde-01-mvp",
+          "checkIgnoreRc": 0,
+          "checkIgnoreOut": ".gitignore:73:**/官方输入材料/\tprojects/FDE企业揭榜赛-创策工场-Harlan/04-数据与原型/官方输入材料/测试场景-互联网平台博主粉丝年度大会盛典策划案需求.docx",
+          "checkIgnoreErr": "",
+          "lsFilesHits": [
+            "projects/FDE企业揭榜赛-展位管理中台-Harlan/01-需求理解与方案/04-官方输入材料说明.md"
+          ],
+          "lsFilesRc": 0,
+          "statusIgnoredOut": [
+            "!! projects/FDE企业揭榜赛-创策工场-Harlan/04-数据与原型/官方输入材料/"
+          ],
+          "statusIgnoredAllBangBang": true
+        },
+        "main": {
+          "cwd": "D:\\xiaohuanxiong\\opc-2026winter",
+          "branch": "main",
+          "checkIgnoreRc": 0,
+          "checkIgnoreOut": ".gitignore:73:**/官方输入材料/\tprojects/FDE企业揭榜赛-创策工场-Harlan/04-数据与原型/官方输入材料/测试场景-互联网平台博主粉丝年度大会盛典策划案需求.docx",
+          "checkIgnoreErr": "",
+          "lsFilesHits": [
+            "projects/FDE企业揭榜赛-展位管理中台-Harlan/01-需求理解与方案/04-官方输入材料说明.md"
+          ],
+          "lsFilesRc": 0,
+          "statusIgnoredOut": [],
+          "statusIgnoredAllBangBang": false
+        }
+      },
+      "docxInPitch": [],
+      "logoCandidates": [],
+      "scannedFileCount": 16,
+      "sensitiveHitsStrict": {
+        "phone_mobile": [],
+        "sk_key_shape": [],
+        "AKIA_key_shape": [],
+        "api_secret_word": [],
+        "Harlan": [],
+        "Scorpio-xu": []
+      },
+      "rawPrefixHitsForTransparency": {
+        "sk_prefix_raw": [],
+        "AKIA_raw": []
+      }
+    },
+    "AC23_taskbook_and_docinfo_preE2E": {
+      "pass": true,
+      "taskbookSixMarkers": {
+        "ch1_任务一": true,
+        "ch2_任务二": true,
+        "ch3_任务三": true,
+        "ch4_任务四": true,
+        "ch5_任务五": true,
+        "ch6_任务六": true
+      },
+      "taskbookHasMappingTable": true,
+      "taskbookH2": [
+        "## 1. 命题信息",
+        "## 2. 官网命题卡片任务书原文（六大章节，一字不改）",
+        "## 3. 官方测试场景文档全文要点与逐段原文（2026-12-30 下载核对）",
+        "## 4. 参赛手册最新规则与 FAQ 核实（2026-12-30）",
+        "## 5. 要求逐条对照总表（P / S / G / O / D / E / C）"
+      ],
+      "preE2ENonR2ScreenshotCount": 14,
+      "infoMd": {
+        "exists": true,
+        "hasFilename": true,
+        "hasExpectedSha256": true,
+        "actualDocxSha256": "05bc0db777e1d2415bb09e359df8849df8d522ae23fcb88945da03606c3ba6bf",
+        "shaMatchesExpected": true,
+        "has不可下载外发": true,
+        "hasSourceDesc": true,
+        "hasGitIgnoreNote": true
+      }
+    }
+  },
+  "details": {
+    "nodeExtra": {
+      "officialP21notes": "将博主/车主沙龙与 VIP 商务洽谈组合讲解：前者解决「情感连接与口碑沉淀」，后者解决「真金白银的商业签约」。沙龙区通过温暖的木质吸音材质与柔光灯带营造舒适对话感；VIP 洽谈区则保持商务私密性，配备隔音玻璃隔断、视频会议终端与独立无线网络，客户成功经理提前排期确保重要客户见面不扑空。",
+      "secondReviewPlanAnnual": [
+        {
+          "path": ".ipAssets[0]",
+          "snippet": "、字体应用规范、导视与展位模块化标准化图库，形成可每年复用的年度盛典视觉模板库，新一年度仅需更换主题字即可快速延展落地。"
+        },
+        {
+          "path": ".ipAssets[1]",
+          "snippet": "【内容机制沉淀】将活动现场验证成功的节目与互动机制标准化成《年度盛典内容运营手册》，包含分钟级 Rundown 模板、12 项奖项评选量化规则与评审"
+        }
+      ],
+      "secondAllAnnual": [
+        {
+          "path": ".reviewPlan.ipAssets[0]",
+          "snippet": "、字体应用规范、导视与展位模块化标准化图库，形成可每年复用的年度盛典视觉模板库，新一年度仅需更换主题字即可快速延展落地。"
+        },
+        {
+          "path": ".reviewPlan.ipAssets[1]",
+          "snippet": "【内容机制沉淀】将活动现场验证成功的节目与互动机制标准化成《年度盛典内容运营手册》，包含分钟级 Rundown 模板、12 项奖项评选量化规则与评审"
+        }
+      ],
+      "secondVisualNoteStar": [
+        {
+          "path": "[0].visualNote",
+          "snippet": "主视觉 KV：星河/主题主视觉概念图（AI 生成概念效果图 · 非实景照片）"
+        },
+        {
+          "path": "[5].table.rows[2][0]",
+          "snippet": "智电星河·城市漫游"
+        },
+        {
+          "path": "[26].table.rows[4][0]",
+          "snippet": "星河驭电·无人机编队光影秀"
+        }
+      ],
+      "spAutoDir": {
+        "id": "aurora-drive",
+        "name": "驭光而行·智启新程",
+        "slogan": "一束智电之光，照亮下一程出行想象"
+      },
+      "opAutoDir": {
+        "id": "galaxy",
+        "name": "星河共鸣计划",
+        "slogan": "每一束微光，都值得被星河看见"
+      },
+      "defaultBudgetExact": {
+        "sum": 2000,
+        "strictEq2000": true,
+        "pctSum": 100.00000000000001,
+        "pctStrictEq100": false
+      },
+      "exportJsonKeys": null
+    },
+    "pptx": {
+      "official": {
+        "file": "创策工场-星河盛典提案-v1.0.pptx",
+        "bytes": 3674282,
+        "slideWidthIn": 13.333,
+        "slideHeightIn": 7.5,
+        "slideCount": 36,
+        "tablePages": 15,
+        "minNonpicShapes": 11,
+        "minNonpicTextShapes": 7,
+        "lowNonpicPages": [],
+        "lowNonpicTextPages": [],
+        "maxSumPicAreaRatio": 0.416,
+        "fullPageImageOnlyPages": [],
+        "stretchPages": [],
+        "stretchDetails": [],
+        "badTokens": [],
+        "ellipsis": {
+          "ellipsis": 0,
+          "threeDots": 0
+        },
+        "crossIndTerms": {
+          "车主": [
+            {
+              "page": 21,
+              "inNotes": true,
+              "snippet": " 概念效果图 · 非实景照片）\n将博主/车主沙龙与 VIP 商务洽谈组合讲解：前者解决「情感连接与口"
+            }
+          ],
+          "试驾": [],
+          "经销商": []
+        },
+        "fonts": {
+          "totalRuns": 827,
+          "runsWithoutAnyTypeface": 0,
+          "fontNames": [
+            "Microsoft YaHei"
+          ]
+        },
+        "pages": [
+          {
+            "page": 1,
+            "nonpicShapes": 26,
+            "nonpicTextShapes": 14,
+            "tables": 0,
+            "pictures": 1,
+            "sumPicAreaRatio": 0.2233,
+            "maxSinglePicAreaRatio": 0.2233,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 123,
+            "firstText": "封面"
+          },
+          {
+            "page": 2,
+            "nonpicShapes": 38,
+            "nonpicTextShapes": 23,
+            "tables": 0,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 141,
+            "firstText": "目录"
+          },
+          {
+            "page": 3,
+            "nonpicShapes": 33,
+            "nonpicTextShapes": 16,
+            "tables": 0,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 142,
+            "firstText": "执行摘要"
+          },
+          {
+            "page": 4,
+            "nonpicShapes": 32,
+            "nonpicTextShapes": 17,
+            "tables": 0,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 191,
+            "firstText": "01 活动定位与创意"
+          },
+          {
+            "page": 5,
+            "nonpicShapes": 30,
+            "nonpicTextShapes": 13,
+            "tables": 0,
+            "pictures": 1,
+            "sumPicAreaRatio": 0.2304,
+            "maxSinglePicAreaRatio": 0.2304,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 191,
+            "firstText": "01 活动定位与创意"
+          },
+          {
+            "page": 6,
+            "nonpicShapes": 11,
+            "nonpicTextShapes": 7,
+            "tables": 1,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 157,
+            "firstText": "01 活动定位与创意"
+          },
+          {
+            "page": 7,
+            "nonpicShapes": 11,
+            "nonpicTextShapes": 7,
+            "tables": 1,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 143,
+            "firstText": "01 活动定位与创意"
+          },
+          {
+            "page": 8,
+            "nonpicShapes": 17,
+            "nonpicTextShapes": 10,
+            "tables": 1,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 137,
+            "firstText": "01 活动定位与创意"
+          },
+          {
+            "page": 9,
+            "nonpicShapes": 32,
+            "nonpicTextShapes": 17,
+            "tables": 0,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 192,
+            "firstText": "01 活动定位与创意"
+          },
+          {
+            "page": 10,
+            "nonpicShapes": 13,
+            "nonpicTextShapes": 8,
+            "tables": 1,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 161,
+            "firstText": "08 城市及场馆推荐"
+          },
+          {
+            "page": 11,
+            "nonpicShapes": 32,
+            "nonpicTextShapes": 17,
+            "tables": 0,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 191,
+            "firstText": "08 城市及场馆推荐"
+          },
+          {
+            "page": 12,
+            "nonpicShapes": 32,
+            "nonpicTextShapes": 17,
+            "tables": 0,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 155,
+            "firstText": "05 活动形式及内容"
+          },
+          {
+            "page": 13,
+            "nonpicShapes": 21,
+            "nonpicTextShapes": 10,
+            "tables": 0,
+            "pictures": 1,
+            "sumPicAreaRatio": 0.416,
+            "maxSinglePicAreaRatio": 0.416,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 141,
+            "firstText": "05 活动形式及内容"
+          },
+          {
+            "page": 14,
+            "nonpicShapes": 24,
+            "nonpicTextShapes": 11,
+            "tables": 0,
+            "pictures": 1,
+            "sumPicAreaRatio": 0.416,
+            "maxSinglePicAreaRatio": 0.416,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 134,
+            "firstText": "05 活动形式及内容"
+          },
+          {
+            "page": 15,
+            "nonpicShapes": 27,
+            "nonpicTextShapes": 12,
+            "tables": 0,
+            "pictures": 1,
+            "sumPicAreaRatio": 0.2304,
+            "maxSinglePicAreaRatio": 0.2304,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 140,
+            "firstText": "05 活动形式及内容"
+          },
+          {
+            "page": 16,
+            "nonpicShapes": 11,
+            "nonpicTextShapes": 7,
+            "tables": 1,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 845,
+            "firstText": "05 活动形式及内容"
+          },
+          {
+            "page": 17,
+            "nonpicShapes": 11,
+            "nonpicTextShapes": 7,
+            "tables": 1,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 1123,
+            "firstText": "05 活动形式及内容"
+          },
+          {
+            "page": 18,
+            "nonpicShapes": 27,
+            "nonpicTextShapes": 12,
+            "tables": 0,
+            "pictures": 1,
+            "sumPicAreaRatio": 0.2304,
+            "maxSinglePicAreaRatio": 0.2304,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 135,
+            "firstText": "05 活动形式及内容"
+          },
+          {
+            "page": 19,
+            "nonpicShapes": 27,
+            "nonpicTextShapes": 12,
+            "tables": 0,
+            "pictures": 1,
+            "sumPicAreaRatio": 0.2304,
+            "maxSinglePicAreaRatio": 0.2304,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 126,
+            "firstText": "05 活动形式及内容"
+          },
+          {
+            "page": 20,
+            "nonpicShapes": 27,
+            "nonpicTextShapes": 12,
+            "tables": 0,
+            "pictures": 1,
+            "sumPicAreaRatio": 0.2304,
+            "maxSinglePicAreaRatio": 0.2304,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 132,
+            "firstText": "05 活动形式及内容"
+          },
+          {
+            "page": 21,
+            "nonpicShapes": 27,
+            "nonpicTextShapes": 12,
+            "tables": 0,
+            "pictures": 1,
+            "sumPicAreaRatio": 0.2304,
+            "maxSinglePicAreaRatio": 0.2304,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 143,
+            "firstText": "05 活动形式及内容"
+          },
+          {
+            "page": 22,
+            "nonpicShapes": 11,
+            "nonpicTextShapes": 7,
+            "tables": 1,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 144,
+            "firstText": "05 活动形式及内容"
+          },
+          {
+            "page": 23,
+            "nonpicShapes": 11,
+            "nonpicTextShapes": 7,
+            "tables": 1,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 154,
+            "firstText": "05 活动形式及内容"
+          },
+          {
+            "page": 24,
+            "nonpicShapes": 15,
+            "nonpicTextShapes": 9,
+            "tables": 1,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 261,
+            "firstText": "05 活动形式及内容"
+          },
+          {
+            "page": 25,
+            "nonpicShapes": 27,
+            "nonpicTextShapes": 12,
+            "tables": 0,
+            "pictures": 1,
+            "sumPicAreaRatio": 0.2304,
+            "maxSinglePicAreaRatio": 0.2304,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 137,
+            "firstText": "05 活动形式及内容"
+          },
+          {
+            "page": 26,
+            "nonpicShapes": 15,
+            "nonpicTextShapes": 9,
+            "tables": 1,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 230,
+            "firstText": "06 演讲嘉宾建议"
+          },
+          {
+            "page": 27,
+            "nonpicShapes": 11,
+            "nonpicTextShapes": 7,
+            "tables": 1,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 621,
+            "firstText": "07 表演形式建议"
+          },
+          {
+            "page": 28,
+            "nonpicShapes": 32,
+            "nonpicTextShapes": 17,
+            "tables": 0,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 190,
+            "firstText": "02 前期招募方案"
+          },
+          {
+            "page": 29,
+            "nonpicShapes": 32,
+            "nonpicTextShapes": 17,
+            "tables": 0,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 130,
+            "firstText": "02 前期招募方案"
+          },
+          {
+            "page": 30,
+            "nonpicShapes": 11,
+            "nonpicTextShapes": 7,
+            "tables": 1,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 333,
+            "firstText": "03 传播推广方案"
+          },
+          {
+            "page": 31,
+            "nonpicShapes": 39,
+            "nonpicTextShapes": 18,
+            "tables": 0,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 144,
+            "firstText": "03 传播推广方案"
+          },
+          {
+            "page": 32,
+            "nonpicShapes": 13,
+            "nonpicTextShapes": 8,
+            "tables": 1,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 154,
+            "firstText": "04 招商赞助方案"
+          },
+          {
+            "page": 33,
+            "nonpicShapes": 32,
+            "nonpicTextShapes": 17,
+            "tables": 0,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 191,
+            "firstText": "04 招商赞助方案"
+          },
+          {
+            "page": 34,
+            "nonpicShapes": 32,
+            "nonpicTextShapes": 17,
+            "tables": 0,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 191,
+            "firstText": "执行保障 · 组织与排期"
+          },
+          {
+            "page": 35,
+            "nonpicShapes": 15,
+            "nonpicTextShapes": 9,
+            "tables": 1,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 191,
+            "firstText": "执行保障 · 预算方案"
+          },
+          {
+            "page": 36,
+            "nonpicShapes": 15,
+            "nonpicTextShapes": 9,
+            "tables": 1,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 191,
+            "firstText": "执行保障 · 风险与交付"
+          }
+        ]
+      },
+      "second": {
+        "file": "创策工场-新车发布嘉年华提案-复跑样例.pptx",
+        "bytes": 3674724,
+        "slideWidthIn": 13.333,
+        "slideHeightIn": 7.5,
+        "slideCount": 36,
+        "tablePages": 15,
+        "minNonpicShapes": 11,
+        "minNonpicTextShapes": 7,
+        "lowNonpicPages": [],
+        "lowNonpicTextPages": [],
+        "maxSumPicAreaRatio": 0.416,
+        "fullPageImageOnlyPages": [],
+        "stretchPages": [],
+        "stretchDetails": [],
+        "badTokens": [],
+        "ellipsis": {
+          "ellipsis": 0,
+          "threeDots": 0
+        },
+        "crossIndTerms": {
+          "获奖博主专访": [],
+          "粉丝团": [],
+          "应援失控": [],
+          "博主差旅": [],
+          "分粉丝团批次入场": [],
+          "圈层应援": []
+        },
+        "fonts": {
+          "totalRuns": 827,
+          "runsWithoutAnyTypeface": 0,
+          "fontNames": [
+            "Microsoft YaHei"
+          ]
+        },
+        "pages": [
+          {
+            "page": 1,
+            "nonpicShapes": 26,
+            "nonpicTextShapes": 14,
+            "tables": 0,
+            "pictures": 1,
+            "sumPicAreaRatio": 0.2233,
+            "maxSinglePicAreaRatio": 0.2233,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 126,
+            "firstText": "封面"
+          },
+          {
+            "page": 2,
+            "nonpicShapes": 38,
+            "nonpicTextShapes": 23,
+            "tables": 0,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 141,
+            "firstText": "目录"
+          },
+          {
+            "page": 3,
+            "nonpicShapes": 33,
+            "nonpicTextShapes": 16,
+            "tables": 0,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 140,
+            "firstText": "执行摘要"
+          },
+          {
+            "page": 4,
+            "nonpicShapes": 32,
+            "nonpicTextShapes": 17,
+            "tables": 0,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 191,
+            "firstText": "01 活动定位与创意"
+          },
+          {
+            "page": 5,
+            "nonpicShapes": 30,
+            "nonpicTextShapes": 13,
+            "tables": 0,
+            "pictures": 1,
+            "sumPicAreaRatio": 0.2304,
+            "maxSinglePicAreaRatio": 0.2304,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 191,
+            "firstText": "01 活动定位与创意"
+          },
+          {
+            "page": 6,
+            "nonpicShapes": 11,
+            "nonpicTextShapes": 7,
+            "tables": 1,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 172,
+            "firstText": "01 活动定位与创意"
+          },
+          {
+            "page": 7,
+            "nonpicShapes": 11,
+            "nonpicTextShapes": 7,
+            "tables": 1,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 143,
+            "firstText": "01 活动定位与创意"
+          },
+          {
+            "page": 8,
+            "nonpicShapes": 17,
+            "nonpicTextShapes": 10,
+            "tables": 1,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 137,
+            "firstText": "01 活动定位与创意"
+          },
+          {
+            "page": 9,
+            "nonpicShapes": 32,
+            "nonpicTextShapes": 17,
+            "tables": 0,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 183,
+            "firstText": "01 活动定位与创意"
+          },
+          {
+            "page": 10,
+            "nonpicShapes": 13,
+            "nonpicTextShapes": 8,
+            "tables": 1,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 163,
+            "firstText": "08 城市及场馆推荐"
+          },
+          {
+            "page": 11,
+            "nonpicShapes": 32,
+            "nonpicTextShapes": 17,
+            "tables": 0,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 191,
+            "firstText": "08 城市及场馆推荐"
+          },
+          {
+            "page": 12,
+            "nonpicShapes": 32,
+            "nonpicTextShapes": 17,
+            "tables": 0,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 155,
+            "firstText": "05 活动形式及内容"
+          },
+          {
+            "page": 13,
+            "nonpicShapes": 21,
+            "nonpicTextShapes": 10,
+            "tables": 0,
+            "pictures": 1,
+            "sumPicAreaRatio": 0.416,
+            "maxSinglePicAreaRatio": 0.416,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 140,
+            "firstText": "05 活动形式及内容"
+          },
+          {
+            "page": 14,
+            "nonpicShapes": 24,
+            "nonpicTextShapes": 11,
+            "tables": 0,
+            "pictures": 1,
+            "sumPicAreaRatio": 0.416,
+            "maxSinglePicAreaRatio": 0.416,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 134,
+            "firstText": "05 活动形式及内容"
+          },
+          {
+            "page": 15,
+            "nonpicShapes": 27,
+            "nonpicTextShapes": 12,
+            "tables": 0,
+            "pictures": 1,
+            "sumPicAreaRatio": 0.2304,
+            "maxSinglePicAreaRatio": 0.2304,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 140,
+            "firstText": "05 活动形式及内容"
+          },
+          {
+            "page": 16,
+            "nonpicShapes": 11,
+            "nonpicTextShapes": 7,
+            "tables": 1,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 1027,
+            "firstText": "05 活动形式及内容"
+          },
+          {
+            "page": 17,
+            "nonpicShapes": 11,
+            "nonpicTextShapes": 7,
+            "tables": 1,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 1134,
+            "firstText": "05 活动形式及内容"
+          },
+          {
+            "page": 18,
+            "nonpicShapes": 27,
+            "nonpicTextShapes": 12,
+            "tables": 0,
+            "pictures": 1,
+            "sumPicAreaRatio": 0.2304,
+            "maxSinglePicAreaRatio": 0.2304,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 135,
+            "firstText": "05 活动形式及内容"
+          },
+          {
+            "page": 19,
+            "nonpicShapes": 27,
+            "nonpicTextShapes": 12,
+            "tables": 0,
+            "pictures": 1,
+            "sumPicAreaRatio": 0.2304,
+            "maxSinglePicAreaRatio": 0.2304,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 168,
+            "firstText": "05 活动形式及内容"
+          },
+          {
+            "page": 20,
+            "nonpicShapes": 27,
+            "nonpicTextShapes": 12,
+            "tables": 0,
+            "pictures": 1,
+            "sumPicAreaRatio": 0.2304,
+            "maxSinglePicAreaRatio": 0.2304,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 132,
+            "firstText": "05 活动形式及内容"
+          },
+          {
+            "page": 21,
+            "nonpicShapes": 27,
+            "nonpicTextShapes": 12,
+            "tables": 0,
+            "pictures": 1,
+            "sumPicAreaRatio": 0.2304,
+            "maxSinglePicAreaRatio": 0.2304,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 143,
+            "firstText": "05 活动形式及内容"
+          },
+          {
+            "page": 22,
+            "nonpicShapes": 11,
+            "nonpicTextShapes": 7,
+            "tables": 1,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 144,
+            "firstText": "05 活动形式及内容"
+          },
+          {
+            "page": 23,
+            "nonpicShapes": 11,
+            "nonpicTextShapes": 7,
+            "tables": 1,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 154,
+            "firstText": "05 活动形式及内容"
+          },
+          {
+            "page": 24,
+            "nonpicShapes": 15,
+            "nonpicTextShapes": 9,
+            "tables": 1,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 260,
+            "firstText": "05 活动形式及内容"
+          },
+          {
+            "page": 25,
+            "nonpicShapes": 27,
+            "nonpicTextShapes": 12,
+            "tables": 0,
+            "pictures": 1,
+            "sumPicAreaRatio": 0.2304,
+            "maxSinglePicAreaRatio": 0.2304,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 140,
+            "firstText": "05 活动形式及内容"
+          },
+          {
+            "page": 26,
+            "nonpicShapes": 15,
+            "nonpicTextShapes": 9,
+            "tables": 1,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 155,
+            "firstText": "06 演讲嘉宾建议"
+          },
+          {
+            "page": 27,
+            "nonpicShapes": 11,
+            "nonpicTextShapes": 7,
+            "tables": 1,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 746,
+            "firstText": "07 表演形式建议"
+          },
+          {
+            "page": 28,
+            "nonpicShapes": 32,
+            "nonpicTextShapes": 17,
+            "tables": 0,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 189,
+            "firstText": "02 前期招募方案"
+          },
+          {
+            "page": 29,
+            "nonpicShapes": 32,
+            "nonpicTextShapes": 17,
+            "tables": 0,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 131,
+            "firstText": "02 前期招募方案"
+          },
+          {
+            "page": 30,
+            "nonpicShapes": 11,
+            "nonpicTextShapes": 7,
+            "tables": 1,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 191,
+            "firstText": "03 传播推广方案"
+          },
+          {
+            "page": 31,
+            "nonpicShapes": 39,
+            "nonpicTextShapes": 18,
+            "tables": 0,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 144,
+            "firstText": "03 传播推广方案"
+          },
+          {
+            "page": 32,
+            "nonpicShapes": 13,
+            "nonpicTextShapes": 8,
+            "tables": 1,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 152,
+            "firstText": "04 招商赞助方案"
+          },
+          {
+            "page": 33,
+            "nonpicShapes": 32,
+            "nonpicTextShapes": 17,
+            "tables": 0,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 191,
+            "firstText": "04 招商赞助方案"
+          },
+          {
+            "page": 34,
+            "nonpicShapes": 32,
+            "nonpicTextShapes": 17,
+            "tables": 0,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 191,
+            "firstText": "执行保障 · 组织与排期"
+          },
+          {
+            "page": 35,
+            "nonpicShapes": 15,
+            "nonpicTextShapes": 9,
+            "tables": 1,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 191,
+            "firstText": "执行保障 · 预算方案"
+          },
+          {
+            "page": 36,
+            "nonpicShapes": 15,
+            "nonpicTextShapes": 9,
+            "tables": 1,
+            "pictures": 0,
+            "sumPicAreaRatio": 0.0,
+            "maxSinglePicAreaRatio": 0,
+            "stretchCount": 0,
+            "stretchSample": [],
+            "notesLen": 191,
+            "firstText": "执行保障 · 风险与交付"
+          }
+        ]
+      }
+    },
+    "pdf": {
+      "official": {
+        "file": "创策工场-星河盛典提案-v1.0.pdf",
+        "pages": 36,
+        "pageDimsPt": [
+          [
+            959.98,
+            540.0
+          ]
+        ],
+        "expectedPt": [
+          959.98,
+          540.0
+        ],
+        "ellipsisCount": 0,
+        "threeDotsCount": 0,
+        "outOfBoundsSpans": 0,
+        "outOfBoundsSample": [],
+        "blankPages": [],
+        "minCharsOnPage": 186,
+        "minCharsPageNo": 1,
+        "p22TimesSample": [
+          "19:00 ",
+          "19:00–19:12",
+          "19:12–19:20",
+          "19:20–19:34",
+          "19:34–19:46",
+          "19:46–20:02",
+          "20:02–20:14",
+          "20:14–20:28",
+          "20:28–20:42"
+        ],
+        "p22BadDash": [],
+        "p26Info": {
+          "chars": 801,
+          "hasTimeLike": [],
+          "sample": "06 演讲嘉宾建议\n演讲嘉宾建议与邀请风控\n拟邀方向示意，非已确认出席 · 每类均配备选与审核预案\n创策工场 · 活动营销 AI 提案流水线\n26 / 36\n拟邀方向示意，非已确认出席，严禁未签约即用真人姓\n名售票\n发言审核：T-20 提纲 → T-12 逐字稿与 PPT → \nT-3 封版终审\n版权管理：肖像授权书 + 音乐公播授权 + 外部引用\n图表清理\n类别\n画像与方向\n主题与时长\n邀请难度\n备选方案\n平台核心管理层与战略发布\n代表\n平台创始人/ 首席执行官/ 内容生态高级副总裁\n《星河共创》（25 分钟）\n中等偏上难度\n备选由平台内容生态副总裁或创作者运营总经理代\n为主旨发布\n头部标杆博主与年度获奖者\n代表\n剧情类头部博主代表/ 知识科普顶流创作者\n《从出租屋到聚光灯下》（20 分\n钟）\n高难度\n第一备选为同垂类粉丝 300 万级年度获奖博主\n成长型与垂直领域宝藏博主\n代表\n硬核数码拆解创作者代表/ 国风非遗手艺人博\n主/ 城市生活方式探店达人代表\n《小切口里的大世界》（18 分\n钟）\n中等难度\n同垂类沙龙备选嘉宾即时顶替\n行业研究专家与权威媒体主\n编\n互联网产业研究院院长/ 知名高校新闻传播学院教\n授/ 头部商业财经媒体总编辑（从业 12 年以上）\n《创作者经济的下一程》（20 分\n钟）\n中等偏上难度\n安排同机构高级研究员现场代讲\n品牌客户代表与商业化嘉宾\n年度首席冠名品"
+        },
+        "sheetPath": "D:\\xiaohuanxiong\\opc-2026winter\\.worktree\\fde-01-mvp\\projects\\FDE企业揭榜赛-创策工场-Harlan\\05-路演与交付\\qa-independent-r2\\qa-r2-pdf-official-9pages-sheet.png",
+        "overviewSheets": [
+          "D:\\xiaohuanxiong\\opc-2026winter\\.worktree\\fde-01-mvp\\projects\\FDE企业揭榜赛-创策工场-Harlan\\05-路演与交付\\qa-independent-r2\\qa-r2-pdf-official-overview-part1.png",
+          "D:\\xiaohuanxiong\\opc-2026winter\\.worktree\\fde-01-mvp\\projects\\FDE企业揭榜赛-创策工场-Harlan\\05-路演与交付\\qa-independent-r2\\qa-r2-pdf-official-overview-part2.png"
+        ]
+      },
+      "second": {
+        "file": "创策工场-新车发布嘉年华提案-复跑样例.pdf",
+        "pages": 36,
+        "pageDimsPt": [
+          [
+            959.98,
+            540.0
+          ]
+        ],
+        "expectedPt": [
+          959.98,
+          540.0
+        ],
+        "ellipsisCount": 0,
+        "threeDotsCount": 0,
+        "outOfBoundsSpans": 0,
+        "outOfBoundsSample": [],
+        "blankPages": [],
+        "minCharsOnPage": 190,
+        "minCharsPageNo": 1,
+        "p22TimesSample": [
+          "14:00 ",
+          "14:00–14:11",
+          "14:11–14:18",
+          "14:18–14:24",
+          "14:24–14:36",
+          "14:36–14:42",
+          "14:42–14:54",
+          "14:54–15:04",
+          "15:04–15:10"
+        ],
+        "p22BadDash": [],
+        "p26Info": {
+          "chars": 772,
+          "hasTimeLike": [],
+          "sample": "06 演讲嘉宾建议\n演讲嘉宾建议与邀请风控\n拟邀方向示意，非已确认出席 · 每类均配备选与审核预案\n创策工场 · 活动营销 AI 提案流水线\n26 / 36\n拟邀方向示意，非已确认出席，严禁未签约即用真人姓\n名售票\n发言审核：T-20 提纲 → T-12 逐字稿与 PPT → \nT-3 封版终审\n版权管理：肖像授权书 + 音乐公播授权 + 外部引用\n图表清理\n类别\n画像与方向\n主题与时长\n邀请难度\n备选方案\n汽车品牌高层与战略发布\n嘉宾\n头部自主新能源品牌掌门人/ 新势力汽车品牌\nCEO/ 合资品牌电动化转型负责人\n《驭光而行》（20 分钟）\n中等偏上难度\n备用方案由分管营销或用户运营的执行副总\n裁接棒\n三电与智能驾驶总工程师\n嘉宾\n电池安全研究院首席科学家/ 高阶智驾系统首席架\n构师/ 整车平台总工程师\n《把参数讲透》（25 分钟）\n中等难度\n启用同平台资深技术专家替补登台\n头部汽车垂直媒体与车评\n人\n新能源长测栏目主理人/ 底盘操控深度测评专家\n《真实用车 30 天》（20 分钟）\n中高难度\n备选 3 位同量级客观测评车评人按 \nT-30/T-15 顺位递补\n明星车主与社群领袖代表\n十年老车主公益救援发起人/ 自驾进藏家庭车主代\n表/ 女性都市通勤车主社群会长\n《一辆车，一群人的温度》（15 分钟）\n低等难度\n同城车主代表立即递补分享\n专业主持与跨界汽车文化\n嘉宾\n一线卫视汽车"
+        },
+        "sheetPath": "D:\\xiaohuanxiong\\opc-2026winter\\.worktree\\fde-01-mvp\\projects\\FDE企业揭榜赛-创策工场-Harlan\\05-路演与交付\\qa-independent-r2\\qa-r2-pdf-second-9pages-sheet.png",
+        "overviewSheets": [
+          "D:\\xiaohuanxiong\\opc-2026winter\\.worktree\\fde-01-mvp\\projects\\FDE企业揭榜赛-创策工场-Harlan\\05-路演与交付\\qa-independent-r2\\qa-r2-pdf-second-overview-part1.png",
+          "D:\\xiaohuanxiong\\opc-2026winter\\.worktree\\fde-01-mvp\\projects\\FDE企业揭榜赛-创策工场-Harlan\\05-路演与交付\\qa-independent-r2\\qa-r2-pdf-second-overview-part2.png"
+        ]
+      }
+    },
+    "downloadLinks": {
+      "link-download-pdf": {
+        "tag": "<a id=\"link-download-pdf\" class=\"btn btn-secondary\" href=\"exports/创策工场-星河盛典提案-v1.0.pdf\" download>",
+        "href": "exports/创策工场-星河盛典提案-v1.0.pdf",
+        "http": {
+          "rel": "exports/创策工场-星河盛典提案-v1.0.pdf",
+          "status": 200,
+          "bytes": 4005531,
+          "diskBytes": 4005531
+        },
+        "existsOnDisk": true
+      },
+      "link-download-sample-pptx": {
+        "tag": "<a id=\"link-download-sample-pptx\" class=\"btn btn-secondary\" href=\"exports/创策工场-星河盛典提案-v1.0.pptx\" download>",
+        "href": "exports/创策工场-星河盛典提案-v1.0.pptx",
+        "http": {
+          "rel": "exports/创策工场-星河盛典提案-v1.0.pptx",
+          "status": 200,
+          "bytes": 3674282,
+          "diskBytes": 3674282
+        },
+        "existsOnDisk": true
+      }
+    },
+    "http": {
+      "port": 54607,
+      "count": 18,
+      "failures": [],
+      "results": [
+        {
+          "rel": "exports/创策工场-星河盛典提案-v1.0.pptx",
+          "status": 200,
+          "bytes": 3674282,
+          "diskBytes": 3674282
+        },
+        {
+          "rel": "exports/创策工场-星河盛典提案-v1.0.pdf",
+          "status": 200,
+          "bytes": 4005531,
+          "diskBytes": 4005531
+        },
+        {
+          "rel": "exports/创策工场-新车发布嘉年华提案-复跑样例.pptx",
+          "status": 200,
+          "bytes": 3674724,
+          "diskBytes": 3674724
+        },
+        {
+          "rel": "exports/创策工场-新车发布嘉年华提案-复跑样例.pdf",
+          "status": 200,
+          "bytes": 4039695,
+          "diskBytes": 4039695
+        },
+        {
+          "rel": "exports/创策工场-星河盛典提案-文案全文.md",
+          "status": 200,
+          "bytes": 363404,
+          "diskBytes": 363404
+        },
+        {
+          "rel": "exports/创策工场-新车发布嘉年华提案-文案全文.md",
+          "status": 200,
+          "bytes": 345964,
+          "diskBytes": 345964
+        },
+        {
+          "rel": "exports/创策工场-星河盛典项目交接-v1.0.json",
+          "status": 200,
+          "bytes": 95083,
+          "diskBytes": 95083
+        },
+        {
+          "rel": "exports/创策工场-新车发布嘉年华项目交接.json",
+          "status": 200,
+          "bytes": 87365,
+          "diskBytes": 87365
+        },
+        {
+          "rel": "assets/app.css",
+          "status": 200,
+          "bytes": 50142,
+          "diskBytes": 50142
+        },
+        {
+          "rel": "assets/app.js",
+          "status": 200,
+          "bytes": 139748,
+          "diskBytes": 139748
+        },
+        {
+          "rel": "assets/core.js",
+          "status": 200,
+          "bytes": 131818,
+          "diskBytes": 131818
+        },
+        {
+          "rel": "assets/pipeline.js",
+          "status": 200,
+          "bytes": 528946,
+          "diskBytes": 528946
+        },
+        {
+          "rel": "assets/ppt-builder.js",
+          "status": 200,
+          "bytes": 49061,
+          "diskBytes": 49061
+        },
+        {
+          "rel": "data/briefs.js",
+          "status": 200,
+          "bytes": 24173,
+          "diskBytes": 24173
+        },
+        {
+          "rel": "exports/创策工场-星河盛典提案-v1.0.pdf",
+          "status": 200,
+          "bytes": 4005531,
+          "diskBytes": 4005531
+        },
+        {
+          "rel": "exports/创策工场-星河盛典提案-v1.0.pptx",
+          "status": 200,
+          "bytes": 3674282,
+          "diskBytes": 3674282
+        },
+        {
+          "rel": "vendor/fflate.umd.js",
+          "status": 200,
+          "bytes": 32665,
+          "diskBytes": 32665
+        },
+        {
+          "rel": "vendor/pptxgen.bundle.js",
+          "status": 200,
+          "bytes": 460889,
+          "diskBytes": 460889
+        }
+      ],
+      "serverTerminated": true
+    },
+    "taskbook": {
+      "exists": true,
+      "len": 8505,
+      "h2": [
+        "## 1. 命题信息",
+        "## 2. 官网命题卡片任务书原文（六大章节，一字不改）",
+        "## 3. 官方测试场景文档全文要点与逐段原文（2026-12-30 下载核对）",
+        "## 4. 参赛手册最新规则与 FAQ 核实（2026-12-30）",
+        "## 5. 要求逐条对照总表（P / S / G / O / D / E / C）"
+      ],
+      "headingsSample": [
+        "# 命题与任务书（官方依据原文汇编）",
+        "## 1. 命题信息",
+        "## 2. 官网命题卡片任务书原文（六大章节，一字不改）",
+        "## 3. 官方测试场景文档全文要点与逐段原文（2026-12-30 下载核对）",
+        "### 3.1 一、项目背景与目标",
+        "### 3.2 二、基础信息",
+        "### 3.3 三、参与受众及人员结构",
+        "### 3.4 四、活动整体形式",
+        "### 3.5 五、策划案需包含的核心模块（模块 1–9 原文）",
+        "### 3.6 六～九（团队、预算、风险、交付物要求原文）",
+        "## 4. 参赛手册最新规则与 FAQ 核实（2026-12-30）",
+        "## 5. 要求逐条对照总表（P / S / G / O / D / E / C）"
+      ],
+      "tablePipeLines": 40,
+      "sixChapterMarkers": {
+        "ch1_任务一": true,
+        "ch2_任务二": true,
+        "ch3_任务三": true,
+        "ch4_任务四": true,
+        "ch5_任务五": true,
+        "ch6_任务六": true
+      },
+      "hasMappingTable": true
+    },
+    "screenshotsBeforeE2E": {
+      "totalImageFiles": 32,
+      "nonQAR2Count": 14,
+      "nonQAR2Names": [
+        "qa-01-overview-desktop.png",
+        "qa-02-copy-desktop.png",
+        "qa-03-visual-desktop.png",
+        "qa-04-ppt-desktop.png",
+        "qa-05-delivery-desktop.png",
+        "qa-06-gate-role-desktop.png",
+        "qa-07-mobile-overview.png",
+        "qa-08-mobile-visual.png",
+        "qa-09-mobile-gate.png",
+        "qa-10-second-brief-ppt.png",
+        "qa-11-visual-selected-desktop.png",
+        "qa-12-copy-desktop.png",
+        "qa-15-mobile-delivery.png",
+        "watermark-grid.png"
+      ],
+      "qaPrefixedCount": 13
+    },
+    "git": {
+      "worktree": {
+        "cwd": "D:\\xiaohuanxiong\\opc-2026winter\\.worktree\\fde-01-mvp",
+        "branch": "feat/fde-01-mvp",
+        "checkIgnoreRc": 0,
+        "checkIgnoreOut": ".gitignore:73:**/官方输入材料/\tprojects/FDE企业揭榜赛-创策工场-Harlan/04-数据与原型/官方输入材料/测试场景-互联网平台博主粉丝年度大会盛典策划案需求.docx",
+        "checkIgnoreErr": "",
+        "lsFilesHits": [
+          "projects/FDE企业揭榜赛-展位管理中台-Harlan/01-需求理解与方案/04-官方输入材料说明.md"
+        ],
+        "lsFilesRc": 0,
+        "statusIgnoredOut": [
+          "!! projects/FDE企业揭榜赛-创策工场-Harlan/04-数据与原型/官方输入材料/"
+        ],
+        "statusIgnoredAllBangBang": true
+      },
+      "main": {
+        "cwd": "D:\\xiaohuanxiong\\opc-2026winter",
+        "branch": "main",
+        "checkIgnoreRc": 0,
+        "checkIgnoreOut": ".gitignore:73:**/官方输入材料/\tprojects/FDE企业揭榜赛-创策工场-Harlan/04-数据与原型/官方输入材料/测试场景-互联网平台博主粉丝年度大会盛典策划案需求.docx",
+        "checkIgnoreErr": "",
+        "lsFilesHits": [
+          "projects/FDE企业揭榜赛-展位管理中台-Harlan/01-需求理解与方案/04-官方输入材料说明.md"
+        ],
+        "lsFilesRc": 0,
+        "statusIgnoredOut": [],
+        "statusIgnoredAllBangBang": false
+      }
+    }
+  }
+}

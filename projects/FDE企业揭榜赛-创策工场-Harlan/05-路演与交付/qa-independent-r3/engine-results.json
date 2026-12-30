@@ -1,0 +1,503 @@
+{
+  "generatedAt": "2026-12-30T15:15:54.371Z",
+  "checks": {
+    "parseBrief.official": {
+      "ok": true,
+      "detail": {
+        "people": 2000,
+        "budget": 2000,
+        "groups": [
+          1000,
+          500,
+          200,
+          300
+        ]
+      }
+    },
+    "parseBrief.second": {
+      "ok": true,
+      "detail": {
+        "people": 800,
+        "budget": 800,
+        "groups": [
+          360,
+          220,
+          120,
+          100
+        ]
+      }
+    },
+    "parseBrief.empty": {
+      "ok": true,
+      "detail": "no throw"
+    },
+    "parseBrief.short": {
+      "ok": true,
+      "detail": {
+        "people": 500,
+        "budget": 100
+      }
+    },
+    "parseBrief.long10000": {
+      "ok": true,
+      "detail": "no throw"
+    },
+    "docx.parseBrief": {
+      "ok": true,
+      "detail": {
+        "chars": 3823,
+        "people": 2000,
+        "budget": 2000,
+        "groups": [
+          1000,
+          500,
+          200,
+          300
+        ],
+        "sum": 2000
+      }
+    },
+    "slides.count335": {
+      "ok": true,
+      "detail": {
+        "official": 36,
+        "second": 36
+      }
+    },
+    "official.proposal.no_智能座舱": {
+      "ok": true,
+      "detail": 0
+    },
+    "official.slides.no_智能座舱": {
+      "ok": true,
+      "detail": 0
+    },
+    "official.proposal.no_车主": {
+      "ok": true,
+      "detail": 0
+    },
+    "official.slides.no_车主": {
+      "ok": true,
+      "detail": 0
+    },
+    "official.proposal.no_试驾": {
+      "ok": true,
+      "detail": 0
+    },
+    "official.slides.no_试驾": {
+      "ok": true,
+      "detail": 0
+    },
+    "second.slides.no_博主": {
+      "ok": true,
+      "detail": 0
+    },
+    "second.modules.no_博主": {
+      "ok": true,
+      "detail": 0
+    },
+    "second.proposal.no_年度盛典": {
+      "ok": true,
+      "detail": {
+        "scrubbed": 0,
+        "full": 0
+      }
+    },
+    "second.slides.no_年度盛典": {
+      "ok": true,
+      "detail": {
+        "scrubbed": 0,
+        "full": 0
+      }
+    },
+    "second.proposal.no_粉丝团": {
+      "ok": true,
+      "detail": {
+        "scrubbed": 0,
+        "full": 0
+      }
+    },
+    "second.slides.no_粉丝团": {
+      "ok": true,
+      "detail": {
+        "scrubbed": 0,
+        "full": 0
+      }
+    },
+    "second.proposal.no_应援": {
+      "ok": true,
+      "detail": {
+        "scrubbed": 0,
+        "full": 0
+      }
+    },
+    "second.slides.no_应援": {
+      "ok": true,
+      "detail": {
+        "scrubbed": 0,
+        "full": 0
+      }
+    },
+    "artifact.「「": {
+      "ok": true,
+      "detail": {
+        "offP": 0,
+        "offS": 0,
+        "secP": 0,
+        "secS": 0
+      }
+    },
+    "artifact.getUser": {
+      "ok": true,
+      "detail": {
+        "offP": 0,
+        "offS": 0,
+        "secP": 0,
+        "secS": 0
+      }
+    },
+    "artifact.。。": {
+      "ok": true,
+      "detail": {
+        "offP": 0,
+        "offS": 0,
+        "secP": 0,
+        "secS": 0
+      }
+    },
+    "artifact.。；": {
+      "ok": true,
+      "detail": {
+        "offP": 0,
+        "offS": 0,
+        "secP": 0,
+        "secS": 0
+      }
+    },
+    "artifact.…": {
+      "ok": true,
+      "detail": {
+        "offP": 0,
+        "offS": 0,
+        "secP": 0,
+        "secS": 0
+      }
+    },
+    "artifact.dietary": {
+      "ok": true,
+      "detail": {
+        "offP": 0,
+        "offS": 0,
+        "secP": 0,
+        "secS": 0
+      }
+    },
+    "artifact.campaigns": {
+      "ok": true,
+      "detail": {
+        "offP": 0,
+        "offS": 0,
+        "secP": 0,
+        "secS": 0
+      }
+    },
+    "artifact.峰值峰值": {
+      "ok": true,
+      "detail": {
+        "offP": 0,
+        "offS": 0,
+        "secP": 0,
+        "secS": 0
+      }
+    },
+    "artifact.像素像素": {
+      "ok": true,
+      "detail": {
+        "offP": 0,
+        "offS": 0,
+        "secP": 0,
+        "secS": 0
+      }
+    },
+    "slides20.notes.official.han_sha_long": {
+      "ok": true,
+      "detail": "将博主沙龙与 VIP 商务洽谈组合讲解：前者解决「情感连接与口碑沉淀」，后者解决「真金白银的商业签约」。沙龙区通过温暖的"
+    },
+    "slides20.notes.second.che_zhu_long": {
+      "ok": true,
+      "detail": "将车主沙龙与 VIP 商务洽谈组合讲解：前者解决「情感连接与口碑沉淀」，后者解决「真金白银的商业签约」。沙龙区通过温暖的"
+    },
+    "slides33.notes.official": {
+      "ok": true,
+      "detail": {
+        "len": 238,
+        "tail": " 至 T+30）。接待保障方面落实四级接待标准、高铁机场接驳、协议酒店与分级餐饮，全部纳入预算保障。",
+        "balance": {
+          "round": [
+            7,
+            7
+          ],
+          "corner": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "slides33.notes.second": {
+      "ok": true,
+      "detail": {
+        "len": 238,
+        "tail": " 至 T+30）。接待保障方面落实四级接待标准、高铁机场接驳、协议酒店与分级餐饮，全部纳入预算保障。",
+        "balance": {
+          "round": [
+            7,
+            7
+          ],
+          "corner": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "tables.all_rows_le_7": {
+      "ok": true,
+      "detail": {
+        "maxRows": 7,
+        "violations": []
+      }
+    },
+    "slides21.title.1-7": {
+      "ok": true,
+      "detail": "主盛典分钟级 Rundown（上：第 1–7 环节）"
+    },
+    "slides22.title.8-16": {
+      "ok": true,
+      "detail": "主盛典分钟级 Rundown（下：第 8–16 环节）"
+    },
+    "slides22.bullets.2148_or_2156": {
+      "ok": true,
+      "detail": "[\"第 8–14 环节合计 80 分钟，全场合计严格 180 分钟\",\"21:48 品牌挚友共创秀 · 21:56 压轴彩蛋（详见备注）\"]"
+    },
+    "rundown16.covered.official": {
+      "ok": true,
+      "detail": {
+        "total": 16,
+        "inTable": 15,
+        "coveredByBulletsOrNotes": 1,
+        "missing": []
+      }
+    },
+    "rundown16.covered.second": {
+      "ok": true,
+      "detail": {
+        "total": 16,
+        "inTable": 15,
+        "coveredByBulletsOrNotes": 1,
+        "missing": []
+      }
+    },
+    "matrix.rows.official": {
+      "ok": true,
+      "detail": 22
+    },
+    "matrix.refs_in_range.official": {
+      "ok": true,
+      "detail": []
+    },
+    "matrix.deliverable_matches_refs.official": {
+      "ok": true,
+      "detail": []
+    },
+    "matrix.rows.second": {
+      "ok": true,
+      "detail": 22
+    },
+    "matrix.refs_in_range.second": {
+      "ok": true,
+      "detail": []
+    },
+    "matrix.deliverable_matches_refs.second": {
+      "ok": true,
+      "detail": []
+    },
+    "rubric.official100": {
+      "ok": true,
+      "detail": {
+        "score": 100,
+        "grade": "A+ 标杆级提案",
+        "max": 100
+      }
+    },
+    "directions.official3": {
+      "ok": true,
+      "detail": [
+        "星河共鸣计划",
+        "热浪共创季",
+        "次元破壁者联盟"
+      ]
+    },
+    "cities.official.desc": {
+      "ok": true,
+      "detail": [
+        "上海/上海世博展览馆/90.54",
+        "杭州/杭州大会展中心/90.1",
+        "成都/中国西部国际博览城/90.06"
+      ]
+    },
+    "cities.second.desc": {
+      "ok": true,
+      "detail": [
+        "上海/上海新国际博览中心/91.28",
+        "广州/广交会展馆（琶洲展馆）/91.24",
+        "成都/成都世纪城新国际会展中心/90.84"
+      ]
+    },
+    "cities.weighted_within_0.05": {
+      "ok": true,
+      "detail": []
+    },
+    "m8.official.venue_names": {
+      "ok": true,
+      "detail": null
+    },
+    "m8.second.dynamic": {
+      "ok": true,
+      "detail": {
+        "hasTop": true,
+        "hz": -1,
+        "sh": -1
+      }
+    },
+    "second.slides.no_old_venues": {
+      "ok": true,
+      "detail": {
+        "hz": 0,
+        "sh": 0
+      }
+    },
+    "rebalance.8groups": {
+      "ok": true,
+      "detail": [
+        {
+          "total": 2000,
+          "rows": [
+            300.7
+          ],
+          "sum": 2000,
+          "pctSum": 100,
+          "ok": true
+        },
+        {
+          "total": 1888,
+          "rows": [],
+          "sum": 1888,
+          "pctSum": 100,
+          "ok": true
+        },
+        {
+          "total": 2000,
+          "rows": [
+            0,
+            0
+          ],
+          "sum": 2000,
+          "pctSum": 100,
+          "ok": true
+        },
+        {
+          "total": 2000,
+          "rows": [
+            1.1,
+            2.2,
+            3.3
+          ],
+          "sum": 2000,
+          "pctSum": 100,
+          "ok": true
+        },
+        {
+          "total": 2000,
+          "rows": [
+            999.9,
+            0.1
+          ],
+          "sum": 2000,
+          "pctSum": 100,
+          "ok": true
+        },
+        {
+          "total": 800,
+          "rows": [
+            77.7
+          ],
+          "sum": 800,
+          "pctSum": 100,
+          "ok": true
+        },
+        {
+          "total": 2000,
+          "rows": [
+            -5
+          ],
+          "sum": 2000,
+          "pctSum": 100,
+          "ok": true
+        },
+        {
+          "total": 2000,
+          "rows": [
+            300.7,
+            42.3
+          ],
+          "sum": 2000,
+          "pctSum": 100,
+          "ok": true
+        }
+      ]
+    },
+    "rundown.validate_all": {
+      "ok": true,
+      "detail": [
+        {
+          "tag": "official",
+          "ok": true,
+          "items": 16,
+          "total": 180,
+          "sumMinutes": 180
+        },
+        {
+          "tag": "second",
+          "ok": true,
+          "items": 16,
+          "total": 160,
+          "sumMinutes": 160
+        }
+      ]
+    }
+  },
+  "slideCounts": {
+    "official": 36,
+    "second": 36
+  },
+  "secondProposalWordCounts": {
+    "博主": {
+      "scrubbed": 0,
+      "full": 0
+    }
+  },
+  "slides33notes_official": "项目采用 PMO 矩阵式架构，跨阶段团队编制总和为 456 人（含活动日集中上岗的志愿者、场务与安保协作团队，非同时在场人数）。六大阶段严格围绕 2027-04-17 倒排：筹备期（2026-11-18 至 2027-01-17）、招商期（2027-03-03 收口）、预热期（至 T-3）、搭建期（活动前 3 天至前 1 天）、活动日（2027-04-17）与复盘期（T+1 至 T+30）。接待保障方面落实四级接待标准、高铁机场接驳、协议酒店与分级餐饮，全部纳入预算保障。",
+  "slides33notes_second": "项目采用 PMO 矩阵式架构，跨阶段团队编制总和为 330 人（含活动日集中上岗的志愿者、场务与安保协作团队，非同时在场人数）。六大阶段严格围绕 2027-05-15 倒排：筹备期（2026-12-16 至 2027-02-14）、招商期（2027-03-31 收口）、预热期（至 T-3）、搭建期（活动前 3 天至前 1 天）、活动日（2027-05-15）与复盘期（T+1 至 T+30）。接待保障方面落实四级接待标准、高铁机场接驳、协议酒店与分级餐饮，全部纳入预算保障。",
+  "rubricSecond": {
+    "score": 100,
+    "grade": "A+ 标杆级提案"
+  },
+  "slide10": {
+    "official": "候选城市与场馆加权评分对比",
+    "second": "候选城市与场馆加权评分对比"
+  },
+  "failCount": 0,
+  "passed": 56,
+  "total": 56
+}

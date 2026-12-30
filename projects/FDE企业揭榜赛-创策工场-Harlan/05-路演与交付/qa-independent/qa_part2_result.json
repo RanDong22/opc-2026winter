@@ -1,0 +1,300 @@
+{
+  "generatedAt": "2026-12-30",
+  "passed": 10,
+  "total": 10,
+  "results": [
+    {
+      "id": "AC-16a1",
+      "desc": "预生成官方 PPTX：16:9、page count=36、每页原生文本/形状 ≥3、原生表格页 ≥8、无整页大图",
+      "pass": true,
+      "detail": {
+        "slides": 36,
+        "slideW_in": 13.333,
+        "slideH_in": 7.5,
+        "tablesPages": 15,
+        "tablesTotal": 15,
+        "slidesNativeLT3": [],
+        "fullScreenPicSlides": [],
+        "minNative": 9,
+        "firstSlide": {
+          "slide": 1,
+          "textShapes": 14,
+          "tables": 0,
+          "shapes": 11,
+          "pics": 1,
+          "nativeTotal": 25,
+          "title": "封面"
+        }
+      }
+    },
+    {
+      "id": "AC-16a2",
+      "desc": "预生成官方 PPTX：无 undefined/[object Object]/NaN/占位符；全部文本 run 指定了中文字体",
+      "pass": true,
+      "detail": {
+        "badTokens": [],
+        "fontMissingRuns": 0,
+        "totalRuns": 416
+      }
+    },
+    {
+      "id": "AC-16a3",
+      "desc": "预生成官方 PPTX：嵌入图片宽高比与裁剪源一致（无拉伸变形）",
+      "pass": true,
+      "detail": {
+        "aspectBadCount": 0,
+        "aspectBad": []
+      }
+    },
+    {
+      "id": "AC-16b",
+      "desc": "浏览器 window.__PF_TEST__.buildPptxBase64() 真实导出 PPTX 读回：页数=36、每页原生≥3、表格页 15≥8、无整页大图、无占位/NaN、无图片变形",
+      "pass": true,
+      "detail": {
+        "slides": 36,
+        "tablesPages": 15,
+        "tablesTotal": 15,
+        "slidesNativeLT3": [],
+        "fullScreenPicSlides": [],
+        "badTokens": [],
+        "aspectBadCount": 0,
+        "aspectBad": [],
+        "minNative": 9,
+        "fontMissingRuns": 0,
+        "sizeKB": 3584.2
+      }
+    },
+    {
+      "id": "AC-16c",
+      "desc": "浏览器导出与预生成官方 PPTX 页数一致（浏览器=36 vs 预生成=36）",
+      "pass": true,
+      "detail": {
+        "browser": 36,
+        "prebuilt": 36
+      }
+    },
+    {
+      "id": "AC-16d",
+      "desc": "第二 Brief 预生成 PPTX：页数=36、每页原生≥3、表格页 15、无整页大图、无占位、无变形",
+      "pass": true,
+      "detail": {
+        "slides": 36,
+        "tablesPages": 15,
+        "slidesNativeLT3": [],
+        "fullScreenPicSlides": [],
+        "badTokens": [],
+        "aspectBadCount": 0,
+        "aspectBad": []
+      }
+    },
+    {
+      "id": "AC-17a",
+      "desc": "exports 两份 PDF 存在，页数与各自 PPTX 一致（官方 36=36，第二 36=36）",
+      "pass": true,
+      "detail": {
+        "pdfOfficial": {
+          "pages": 36,
+          "size": [
+            960.0,
+            540.0
+          ],
+          "totalTextChars": 13338,
+          "minTextPage": 172
+        },
+        "pdfSecond": {
+          "pages": 36,
+          "totalTextChars": 13321,
+          "minTextPage": 174
+        },
+        "pptxOfficial": 36,
+        "pptxSecond": 36
+      }
+    },
+    {
+      "id": "AC-17b",
+      "desc": "PDF 文本 span bbox 无越界、无真实文本重叠、无空白页（官方 36 页；span 级重叠阈值 30%）",
+      "pass": true,
+      "detail": {
+        "outOfBounds": [],
+        "outOfBoundsCount": 0,
+        "overlaps": [],
+        "overlapCount": 0,
+        "ellipsisCount": 34,
+        "ellipsis": [
+          {
+            "page": 3,
+            "text": "2000 人（4…"
+          },
+          {
+            "page": 3,
+            "text": "上海/ 杭州/…"
+          },
+          {
+            "page": 3,
+            "text": "180 分钟（19…"
+          },
+          {
+            "page": 7,
+            "text": "开放 →…"
+          },
+          {
+            "page": 7,
+            "text": "签到 → 16…"
+          },
+          {
+            "page": 7,
+            "text": "开放 → 17…"
+          },
+          {
+            "page": 22,
+            "text": "19:00–19:…"
+          },
+          {
+            "page": 22,
+            "text": "19:12–19:…"
+          },
+          {
+            "page": 22,
+            "text": "19:20–19:…"
+          },
+          {
+            "page": 22,
+            "text": "19:34–19:…"
+          },
+          {
+            "page": 22,
+            "text": "19:46–20:…"
+          },
+          {
+            "page": 22,
+            "text": "20:02–20:…"
+          },
+          {
+            "page": 22,
+            "text": "20:14–20:…"
+          },
+          {
+            "page": 23,
+            "text": "20:42–20:…"
+          },
+          {
+            "page": 23,
+            "text": "20:54–21:…"
+          },
+          {
+            "page": 23,
+            "text": "21:08–21:…"
+          },
+          {
+            "page": 23,
+            "text": "21:20–21:…"
+          },
+          {
+            "page": 23,
+            "text": "21:30–21:…"
+          },
+          {
+            "page": 23,
+            "text": "21:40–21:…"
+          },
+          {
+            "page": 23,
+            "text": "21:48–21:…"
+          }
+        ],
+        "emptyPages": [],
+        "pageTextLenMin": 172,
+        "pageTextLenMax": 707
+      }
+    },
+    {
+      "id": "AC-17c",
+      "desc": "index.html 含 #link-download-pdf 与 #link-download-sample-pptx 且 href 指向真实存在的文件",
+      "pass": true,
+      "detail": {
+        "links": [
+          "link-download-sample-pptx",
+          "link-download-pdf"
+        ],
+        "hrefs": {
+          "link-download-sample-pptx": "exports/创策工场-星河盛典提案-v1.0.pptx",
+          "link-download-pdf": "exports/创策工场-星河盛典提案-v1.0.pdf"
+        },
+        "exists": {
+          "link-download-sample-pptx": true,
+          "link-download-pdf": true
+        }
+      }
+    },
+    {
+      "id": "AC-17d",
+      "desc": "渲染输出：官方 PDF 全页 PNG 36 张、九宫格总览 4 张、关键页原尺寸 11 张",
+      "pass": true,
+      "detail": {
+        "grids": [
+          "D:\\xiaohuanxiong\\opc-2026winter\\.worktree\\fde-01-mvp\\projects\\FDE企业揭榜赛-创策工场-Harlan\\05-路演与交付\\qa-independent\\render\\grid_official_grid1.png",
+          "D:\\xiaohuanxiong\\opc-2026winter\\.worktree\\fde-01-mvp\\projects\\FDE企业揭榜赛-创策工场-Harlan\\05-路演与交付\\qa-independent\\render\\grid_official_grid2.png",
+          "D:\\xiaohuanxiong\\opc-2026winter\\.worktree\\fde-01-mvp\\projects\\FDE企业揭榜赛-创策工场-Harlan\\05-路演与交付\\qa-independent\\render\\grid_official_grid3.png",
+          "D:\\xiaohuanxiong\\opc-2026winter\\.worktree\\fde-01-mvp\\projects\\FDE企业揭榜赛-创策工场-Harlan\\05-路演与交付\\qa-independent\\render\\grid_official_grid4.png"
+        ],
+        "keyPages": [
+          {
+            "n": 1,
+            "title": "封面",
+            "file": "D:\\xiaohuanxiong\\opc-2026winter\\.worktree\\fde-01-mvp\\projects\\FDE企业揭榜赛-创策工场-Harlan\\05-路演与交付\\qa-independent\\render\\key_p01.png"
+          },
+          {
+            "n": 2,
+            "title": "目录",
+            "file": "D:\\xiaohuanxiong\\opc-2026winter\\.worktree\\fde-01-mvp\\projects\\FDE企业揭榜赛-创策工场-Harlan\\05-路演与交付\\qa-independent\\render\\key_p02.png"
+          },
+          {
+            "n": 5,
+            "title": "01 活动定位与创意",
+            "file": "D:\\xiaohuanxiong\\opc-2026winter\\.worktree\\fde-01-mvp\\projects\\FDE企业揭榜赛-创策工场-Harlan\\05-路演与交付\\qa-independent\\render\\key_p05.png"
+          },
+          {
+            "n": 6,
+            "title": "01 活动定位与创意",
+            "file": "D:\\xiaohuanxiong\\opc-2026winter\\.worktree\\fde-01-mvp\\projects\\FDE企业揭榜赛-创策工场-Harlan\\05-路演与交付\\qa-independent\\render\\key_p06.png"
+          },
+          {
+            "n": 10,
+            "title": "08 城市及场馆推荐",
+            "file": "D:\\xiaohuanxiong\\opc-2026winter\\.worktree\\fde-01-mvp\\projects\\FDE企业揭榜赛-创策工场-Harlan\\05-路演与交付\\qa-independent\\render\\key_p10.png"
+          },
+          {
+            "n": 15,
+            "title": "05 活动形式及内容",
+            "file": "D:\\xiaohuanxiong\\opc-2026winter\\.worktree\\fde-01-mvp\\projects\\FDE企业揭榜赛-创策工场-Harlan\\05-路演与交付\\qa-independent\\render\\key_p15.png"
+          },
+          {
+            "n": 17,
+            "title": "05 活动形式及内容",
+            "file": "D:\\xiaohuanxiong\\opc-2026winter\\.worktree\\fde-01-mvp\\projects\\FDE企业揭榜赛-创策工场-Harlan\\05-路演与交付\\qa-independent\\render\\key_p17.png"
+          },
+          {
+            "n": 22,
+            "title": "05 活动形式及内容",
+            "file": "D:\\xiaohuanxiong\\opc-2026winter\\.worktree\\fde-01-mvp\\projects\\FDE企业揭榜赛-创策工场-Harlan\\05-路演与交付\\qa-independent\\render\\key_p22.png"
+          },
+          {
+            "n": 32,
+            "title": "04 招商赞助方案",
+            "file": "D:\\xiaohuanxiong\\opc-2026winter\\.worktree\\fde-01-mvp\\projects\\FDE企业揭榜赛-创策工场-Harlan\\05-路演与交付\\qa-independent\\render\\key_p32.png"
+          },
+          {
+            "n": 35,
+            "title": "执行保障 · 预算方案",
+            "file": "D:\\xiaohuanxiong\\opc-2026winter\\.worktree\\fde-01-mvp\\projects\\FDE企业揭榜赛-创策工场-Harlan\\05-路演与交付\\qa-independent\\render\\key_p35.png"
+          },
+          {
+            "n": 36,
+            "title": "执行保障 · 风险与交付",
+            "file": "D:\\xiaohuanxiong\\opc-2026winter\\.worktree\\fde-01-mvp\\projects\\FDE企业揭榜赛-创策工场-Harlan\\05-路演与交付\\qa-independent\\render\\key_p36.png"
+          }
+        ]
+      }
+    }
+  ]
+}

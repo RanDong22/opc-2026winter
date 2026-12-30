@@ -1,0 +1,326 @@
+{
+  "checks": {
+    "pdf.count2": {
+      "ok": true,
+      "detail": [
+        "创策工场-新车发布嘉年华提案-复跑样例.pdf",
+        "创策工场-星河盛典提案-v1.0.pdf"
+      ]
+    },
+    "pdf.pages36.创策工场-新车发布嘉年华提案-复跑样例": {
+      "ok": true,
+      "detail": 36
+    },
+    "pdf.no_ellipsis.创策工场-新车发布嘉年华提案-复跑样例": {
+      "ok": true,
+      "detail": 0
+    },
+    "pdf.no_span_oob.创策工场-新车发布嘉年华提案-复跑样例": {
+      "ok": true,
+      "detail": 0
+    },
+    "pdf.no_blank.创策工场-新车发布嘉年华提案-复跑样例": {
+      "ok": true,
+      "detail": {
+        "blank": 0,
+        "minChars": 190
+      }
+    },
+    "pdf.p22_has_time.创策工场-新车发布嘉年华提案-复跑样例": {
+      "ok": true,
+      "detail": null
+    },
+    "pdf.p22_no_bad_dash.创策工场-新车发布嘉年华提案-复跑样例": {
+      "ok": true,
+      "detail": null
+    },
+    "pdf.p23_has_end.创策工场-新车发布嘉年华提案-复跑样例": {
+      "ok": true,
+      "detail": null
+    },
+    "pdf.pages36.创策工场-星河盛典提案-v1.0": {
+      "ok": true,
+      "detail": 36
+    },
+    "pdf.no_ellipsis.创策工场-星河盛典提案-v1.0": {
+      "ok": true,
+      "detail": 0
+    },
+    "pdf.no_span_oob.创策工场-星河盛典提案-v1.0": {
+      "ok": true,
+      "detail": 0
+    },
+    "pdf.no_blank.创策工场-星河盛典提案-v1.0": {
+      "ok": true,
+      "detail": {
+        "blank": 0,
+        "minChars": 186
+      }
+    },
+    "pdf.p22_has_time.创策工场-星河盛典提案-v1.0": {
+      "ok": true,
+      "detail": null
+    },
+    "pdf.p22_no_bad_dash.创策工场-星河盛典提案-v1.0": {
+      "ok": true,
+      "detail": null
+    },
+    "pdf.p23_has_end.创策工场-星河盛典提案-v1.0": {
+      "ok": true,
+      "detail": null
+    },
+    "pptx.count2": {
+      "ok": true,
+      "detail": [
+        "创策工场-新车发布嘉年华提案-复跑样例.pptx",
+        "创策工场-星河盛典提案-v1.0.pptx"
+      ]
+    },
+    "pptx.pages36.创策工场-新车发布嘉年华提案-复跑样例": {
+      "ok": true,
+      "detail": 36
+    },
+    "pptx.dims.创策工场-新车发布嘉年华提案-复跑样例": {
+      "ok": true,
+      "detail": [
+        13.33299978127734,
+        7.5
+      ]
+    },
+    "pptx.table_pages>=8.创策工场-新车发布嘉年华提案-复跑样例": {
+      "ok": true,
+      "detail": 15
+    },
+    "pptx.no_full_image_page.创策工场-新车发布嘉年华提案-复跑样例": {
+      "ok": true,
+      "detail": {
+        "fullImg": [],
+        "maxImgRatio": 0.416,
+        "lowNative": []
+      }
+    },
+    "pptx.no_garbage.创策工场-新车发布嘉年华提案-复跑样例": {
+      "ok": true,
+      "detail": 0
+    },
+    "pptx.pages36.创策工场-星河盛典提案-v1.0": {
+      "ok": true,
+      "detail": 36
+    },
+    "pptx.dims.创策工场-星河盛典提案-v1.0": {
+      "ok": true,
+      "detail": [
+        13.33299978127734,
+        7.5
+      ]
+    },
+    "pptx.table_pages>=8.创策工场-星河盛典提案-v1.0": {
+      "ok": true,
+      "detail": 15
+    },
+    "pptx.no_full_image_page.创策工场-星河盛典提案-v1.0": {
+      "ok": true,
+      "detail": {
+        "fullImg": [],
+        "maxImgRatio": 0.416,
+        "lowNative": []
+      }
+    },
+    "pptx.no_garbage.创策工场-星河盛典提案-v1.0": {
+      "ok": true,
+      "detail": 0
+    },
+    "json.has_proposal.创策工场-星河盛典项目交接-v1.0.json": {
+      "ok": true,
+      "detail": {
+        "topKeys": [
+          "appVersion",
+          "exportedAt",
+          "briefText",
+          "brief",
+          "proposal",
+          "directionId",
+          "role",
+          "budgetItems",
+          "slides",
+          "gates",
+          "revisions"
+        ]
+      }
+    },
+    "json.modules9.创策工场-星河盛典项目交接-v1.0.json": {
+      "ok": true,
+      "detail": 9
+    },
+    "json.slides36.创策工场-星河盛典项目交接-v1.0.json": {
+      "ok": true,
+      "detail": 36
+    },
+    "json.has_proposal.创策工场-新车发布嘉年华项目交接.json": {
+      "ok": true,
+      "detail": {
+        "topKeys": [
+          "appVersion",
+          "exportedAt",
+          "briefText",
+          "brief",
+          "proposal",
+          "directionId",
+          "role",
+          "budgetItems",
+          "slides",
+          "gates",
+          "revisions"
+        ]
+      }
+    },
+    "json.modules9.创策工场-新车发布嘉年华项目交接.json": {
+      "ok": true,
+      "detail": 9
+    },
+    "json.slides36.创策工场-新车发布嘉年华项目交接.json": {
+      "ok": true,
+      "detail": 36
+    },
+    "visuals.count10": {
+      "ok": true,
+      "detail": [
+        "brand-booth.png",
+        "collateral-kit.png",
+        "creator-experience.png",
+        "fan-checkin.png",
+        "kv-main.png",
+        "market-overview.png",
+        "salon-meetup.png",
+        "stage-award.png",
+        "stage-overview.png",
+        "vip-lounge.png"
+      ]
+    },
+    "visuals.all_1600x900": {
+      "ok": true,
+      "detail": {
+        "brand-booth.png": [
+          1600,
+          900
+        ],
+        "collateral-kit.png": [
+          1600,
+          900
+        ],
+        "creator-experience.png": [
+          1600,
+          900
+        ],
+        "fan-checkin.png": [
+          1600,
+          900
+        ],
+        "kv-main.png": [
+          1600,
+          900
+        ],
+        "market-overview.png": [
+          1600,
+          900
+        ],
+        "salon-meetup.png": [
+          1600,
+          900
+        ],
+        "stage-award.png": [
+          1600,
+          900
+        ],
+        "stage-overview.png": [
+          1600,
+          900
+        ],
+        "vip-lounge.png": [
+          1600,
+          900
+        ]
+      }
+    },
+    "visuals.watermark_strip_identical": {
+      "ok": true,
+      "detail": [
+        "None",
+        "None",
+        "None",
+        "None",
+        "None",
+        "None",
+        "None",
+        "None",
+        "None"
+      ]
+    },
+    "index.static_36": {
+      "ok": true,
+      "detail": true
+    },
+    "docx.sha256": {
+      "ok": true,
+      "detail": "05bc0db777e1d2415bb09e359df8849df8d522ae23fcb88945da03606c3ba6bf"
+    },
+    "shots.r3_ge3": {
+      "ok": true,
+      "detail": 6
+    }
+  },
+  "facts": {
+    "pdfs": [
+      "创策工场-新车发布嘉年华提案-复跑样例.pdf",
+      "创策工场-星河盛典提案-v1.0.pdf"
+    ],
+    "pdf_创策工场-新车发布嘉年华提案-复跑样例": {
+      "pages": 36,
+      "ellipsis": 0,
+      "oob": 0,
+      "minChars": 190
+    },
+    "pdf_创策工场-星河盛典提案-v1.0": {
+      "pages": 36,
+      "ellipsis": 0,
+      "oob": 0,
+      "minChars": 186
+    },
+    "pptxs": [
+      "创策工场-新车发布嘉年华提案-复跑样例.pptx",
+      "创策工场-星河盛典提案-v1.0.pptx"
+    ],
+    "pptx_创策工场-新车发布嘉年华提案-复跑样例": {
+      "pages": 36,
+      "tablePages": 15,
+      "maxImgRatio": 0.416
+    },
+    "pptx_创策工场-星河盛典提案-v1.0": {
+      "pages": 36,
+      "tablePages": 15,
+      "maxImgRatio": 0.416
+    },
+    "json_创策工场-星河盛典项目交接-v1.0.json": {
+      "topKeys": 11,
+      "modules": 9,
+      "slides": 36
+    },
+    "json_创策工场-新车发布嘉年华项目交接.json": {
+      "topKeys": 11,
+      "modules": 9,
+      "slides": 36
+    },
+    "rendered": [
+      "qa-r3-pdf-official-p22.png",
+      "qa-r3-pdf-official-p23.png",
+      "qa-r3-pdf-official-p34.png"
+    ],
+    "ppt_meta_count_static": "共 36 页",
+    "official_docx_sha256": "05bc0db777e1d2415bb09e359df8849df8d522ae23fcb88945da03606c3ba6bf",
+    "shots_total": 53,
+    "shots_r3": 6
+  },
+  "fails": [],
+  "total": 38,
+  "passed": 38
+}
