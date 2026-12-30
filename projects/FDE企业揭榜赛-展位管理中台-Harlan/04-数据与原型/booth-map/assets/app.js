@@ -4,15 +4,15 @@
 
   var DATA = window.__DEMO_DATA__;
   var Core = window.BoothCore;
+  var Store = window.BoothStore;
   var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
 
-  if (!DATA || !Core) {
-    document.body.innerHTML = '<p style="padding:24px">数据加载失败：请确认 data/demo-data.js 与 assets/core.js 存在。</p>';
+  if (!DATA || !Core || !Store) {
+    document.body.innerHTML = '<p style="padding:24px">数据加载失败：请确认 data/demo-data.js 与 assets/core.js、assets/store.js 存在。</p>';
     return;
   }
 
   var SVG_NS = "http://www.w3.org/2000/svg";
-  var LOCAL_KEY = "boothmap.localVisits.v1";
   var HALL_GAP = 24;
   var HALL_W = DATA.halls[0].w;
   var HALL_H = DATA.halls[0].h;
@@ -40,6 +40,10 @@
   DATA.halls.forEach(function (h) { boothsByHall[h.id] = []; });
   DATA.booths.forEach(function (b) { boothsByHall[b.hall].push(b); });
 
+  // ---------- 数据仓库（localStorage：异常 issues + 拜访意向 visits） ----------
+  var issueRepo = Store.createIssueRepository({ seed: DATA.issues || [] });
+  var visitRepo = Store.createVisitRepository({ seed: DATA.visits || [] });
+
   // ---------- 状态 ----------
   var state = {
     view: "map",
@@ -48,8 +52,10 @@
     filters: { country: new Set(), industry: new Set(), zoneCategory: new Set() },
     selected: null,
     boardHall: "all",
+    issueStatus: "全部",
     groupStatus: "全部",
     selectedGroup: null,
+    issues: [],
     localVisits: [],
     visits: []
   };
@@ -84,16 +90,13 @@
     return "bad";
   }
 
-  function loadLocalVisits() {
-    try {
-      var raw = window.localStorage.getItem(LOCAL_KEY);
-      var arr = raw ? JSON.parse(raw) : [];
-      return Array.isArray(arr) ? arr : [];
-    } catch (e) { return []; }
+  function reloadVisits() {
+    state.localVisits = visitRepo.local();
+    state.visits = visitRepo.list();
   }
 
-  function saveLocalVisits() {
-    try { window.localStorage.setItem(LOCAL_KEY, JSON.stringify(state.localVisits)); } catch (e) { /* ignore */ }
+  function reloadIssues() {
+    state.issues = issueRepo.list();
   }
 
   function copyText(text) {
@@ -224,6 +227,21 @@
     applyViewBox();
   }
 
+  function isNarrow() {
+    return window.matchMedia ? window.matchMedia("(max-width: 980px)").matches : window.innerWidth <= 980;
+  }
+
+  // M-03：移动端首屏默认放大 2.4 倍（以当前馆中心为焦点），避免整馆缩成细条
+  function applyMobileInitialZoom() {
+    if (!isNarrow() || state.hall === "all") return;
+    var k = 2.4;
+    var w = fitVB.w / k;
+    var h = fitVB.h / k;
+    vb = { x: fitVB.x + (fitVB.w - w) / 2, y: fitVB.y + (fitVB.h - h) / 2, w: w, h: h };
+    clampVB();
+    applyViewBox();
+  }
+
   function renderHallTabs() {
     var html = DATA.halls.map(function (h) {
       return '<button type="button" class="hall-tab' + (state.hall === h.id ? " is-active" : "") +
@@ -249,7 +267,8 @@
     });
     fitVB = isAll ? { x: 0, y: 0, w: HALL_W, h: ALL_H } : { x: 0, y: 0, w: HALL_W, h: HALL_H };
     vb = { x: fitVB.x, y: fitVB.y, w: fitVB.w, h: fitVB.h };
-    applyViewBox();
+    if (isNarrow() && !isAll) applyMobileInitialZoom();
+    else applyViewBox();
     renderHallTabs();
   }
 
@@ -294,9 +313,24 @@
     $("match-count").textContent = active
       ? "匹配 " + matchSet.size + " / " + DATA.booths.length + " 个展位"
       : "共 " + DATA.booths.length + " 个展位";
+    var activeCount = state.filters.country.size + state.filters.industry.size + state.filters.zoneCategory.size;
+    var countEl = $("filter-count");
+    if (countEl) { countEl.hidden = activeCount === 0; countEl.textContent = activeCount; }
+    var doneBtn = $("filter-done");
+    if (doneBtn) doneBtn.textContent = active ? "查看结果（匹配 " + matchSet.size + "）" : "查看结果（全部 " + DATA.booths.length + "）";
     renderFilters();
     applyBoothStyles();
   }
+
+  function setFiltersOpen(open) {
+    document.body.classList.toggle("filters-open", !!open);
+    var backdrop = $("filter-backdrop");
+    if (backdrop) backdrop.hidden = !open;
+    var trigger = $("open-filters");
+    if (trigger) trigger.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function closeFilters() { setFiltersOpen(false); }
 
   function applyBoothStyles() {
     var t = (window.performance && performance.now) ? performance.now() : 0;
@@ -349,6 +383,73 @@
       '</li>';
   }
 
+  function severityClass(s) {
+    if (s === "高") return "high";
+    if (s === "中") return "mid";
+    return "low";
+  }
+
+  function issueStatusClass(s) {
+    if (s === "待处理") return "pending";
+    if (s === "处理中") return "progress";
+    return "closed";
+  }
+
+  function issueBadges(it) {
+    return '<span class="badge sev-' + severityClass(it.severity) + '">' + escapeHtml(it.severity || "低") + '</span>' +
+      '<span class="badge issue-st-' + issueStatusClass(it.status) + '">' + escapeHtml(it.status || "待处理") + '</span>';
+  }
+
+  function issueLocalTags(it) {
+    var html = "";
+    if (issueRepo.isLocal(it.id)) html += '<span class="tag tag-local">本机新增</span>';
+    if (issueRepo.isOverridden(it.id)) html += '<span class="tag tag-local">本机已更新</span>';
+    return html;
+  }
+
+  function historyItemsHtml(history, limit) {
+    var arr = Array.isArray(history) ? history.slice() : [];
+    if (limit && arr.length > limit) arr = arr.slice(-limit);
+    arr.reverse();
+    return arr.map(function (h) {
+      return '<li class="history-item">' +
+        '<span class="history-at">' + escapeHtml(h.at || "") + '</span>' +
+        '<span class="history-by">' + escapeHtml(h.by || "") + '</span>' +
+        '<span class="history-action">' + escapeHtml(h.action || "") + '</span>' +
+        '<span class="history-note">' + escapeHtml(h.note || "") + '</span>' +
+        '</li>';
+    }).join("");
+  }
+
+  function issueSectionHtml(issues) {
+    var cards = issues.map(function (it) {
+      var hist = historyItemsHtml(it.history, 3);
+      return '<div class="detail-issue" data-issue-id="' + escapeHtml(it.id) + '">' +
+        '<div class="issue-head">' +
+          '<span class="issue-title">' + escapeHtml(it.category || "其他") + ' · ' + escapeHtml(it.title || "") + '</span>' +
+          issueBadges(it) + issueLocalTags(it) +
+        '</div>' +
+        ((it.description && it.description !== it.title) ? '<p class="issue-desc">' + escapeHtml(it.description) + '</p>' : '') +
+        '<dl class="issue-facts">' +
+          '<div><dt>责任人</dt><dd>' + escapeHtml(it.owner || "—") + '</dd></div>' +
+          '<div><dt>上报</dt><dd>' + escapeHtml(it.reported_at || "—") + ' · ' + escapeHtml(it.reporter || "") + '</dd></div>' +
+          '<div><dt>计划完成</dt><dd>' + escapeHtml(it.due_at || "—") + '</dd></div>' +
+          '<div><dt>最近更新</dt><dd>' + escapeHtml(it.updated_at || "—") + '</dd></div>' +
+          (it.resolution ? '<div><dt>处理说明</dt><dd>' + escapeHtml(it.resolution) + '</dd></div>' : '') +
+          (it.resolved_at ? '<div><dt>闭环时间</dt><dd>' + escapeHtml(it.resolved_at) + '</dd></div>' : '') +
+        '</dl>' +
+        (hist ? '<div class="issue-history"><span class="muted">更新记录（最近 3 条）</span>' +
+          '<ul class="history-list">' + hist + '</ul></div>' : '') +
+        '<div class="action-row">' +
+          '<button type="button" class="btn btn-sm" data-issue-update="' + escapeHtml(it.id) + '">更新异常</button>' +
+        '</div>' +
+        '</div>';
+    }).join("");
+    return '<section class="detail-section issue-section">' +
+      '<h3>异常信息 <span class="muted">' + issues.length + ' 条</span></h3>' +
+      cards + '</section>';
+  }
+
   function renderDetail() {
     var body = $("detail-body");
     var empty = $("detail-empty");
@@ -367,6 +468,7 @@
     var visits = Core.boothVisits(state.visits, b.no);
     var vs = Core.visitSummary(visits);
     var neighbors = Core.getNeighbors(b, DATA.booths, 8);
+    var boothIssues = state.issues.filter(function (it) { return it.booth_no === b.no; });
 
     var visitHtml = visits.length
       ? visits.map(visitItemHtml).join("")
@@ -412,7 +514,7 @@
           '<div class="field"><label for="vf-status">状态</label><select id="vf-status"><option>计划拜访</option><option>待确认</option><option>已接待</option><option>已改约</option></select></div>' +
           '<div class="field"><label for="vf-owner">接待组</label><select id="vf-owner"><option>接待组 A</option><option>接待组 B</option><option>接待组 C</option><option>接待组 D</option></select></div>' +
         '</div>' +
-        '<div class="field"><label for="vf-slot">时间</label><input id="vf-slot" placeholder="2027-01-16 14:00"></div>' +
+        '<div class="field"><label for="vf-slot">时间</label><input id="vf-slot" type="datetime-local" aria-label="拜访时间（可留空）"></div>' +
         '<div class="field"><label for="vf-note">备注</label><input id="vf-note" placeholder="可选"></div>' +
         '<div class="action-row">' +
           '<button class="btn btn-primary" type="submit">保存意向</button>' +
@@ -431,8 +533,9 @@
           '<span class="badge badge-build-' + buildClass(rec.build_status) + '">搭建：' + escapeHtml(rec.build_status || "—") + '</span>' +
           '<span class="muted">更新 ' + escapeHtml(rec.updated_at || "—") + '</span>' +
         '</div>' +
-        (rec.issue ? '<p class="issue">问题：' + escapeHtml(rec.issue) + '</p>' : '') +
+        ((rec.issue && !boothIssues.length) ? '<p class="issue">问题：' + escapeHtml(rec.issue) + '</p>' : '') +
       '</section>' +
+      (boothIssues.length ? issueSectionHtml(boothIssues) : '') +
       '<section class="detail-section">' +
         '<h3>周边展位 <span class="muted">同展区最近 8 个</span></h3>' +
         '<div class="neighbors">' + neighborHtml + '</div>' +
@@ -478,6 +581,12 @@
       if (!btn) return;
       selectBooth(btn.getAttribute("data-no"), { focus: true });
     });
+
+    Array.prototype.forEach.call(body.querySelectorAll("[data-issue-update]"), function (btn) {
+      btn.addEventListener("click", function () {
+        openIssueDialog("update", btn.getAttribute("data-issue-update"));
+      });
+    });
   }
 
   function clearSelection() {
@@ -501,26 +610,36 @@
     copyText(url).then(function (ok) { toast(ok ? "已复制展位链接" : "复制失败，请手动复制链接"); });
   }
 
+  function normalizeDateTime(v) {
+    v = (v || "").trim();
+    if (!v) return "";
+    return v.replace("T", " ").slice(0, 16);
+  }
+
+  function normalizeSlot(v) {
+    return normalizeDateTime(v) || "待定";
+  }
+
   function handleVisitSubmit(e, no) {
     e.preventDefault();
     var group = ($("vf-group").value || "").trim();
     if (!group) { toast("请填写团组名称"); return; }
-    var now = Date.now();
-    var rec = {
-      visit_id: "LV-" + now.toString(36),
-      group_id: "LG-" + now.toString(36),
-      group_name: group,
-      booth_no: no,
-      status: $("vf-status").value,
-      slot: ($("vf-slot").value || "").trim() || "待定",
-      owner: $("vf-owner").value,
-      priority: "普通",
-      note: ($("vf-note").value || "").trim(),
-      local: true
-    };
-    state.localVisits.push(rec);
-    saveLocalVisits();
-    state.visits = DATA.visits.concat(state.localVisits);
+    var rec;
+    try {
+      rec = visitRepo.create({
+        group_name: group,
+        booth_no: no,
+        status: $("vf-status").value,
+        slot: normalizeSlot($("vf-slot").value),
+        owner: $("vf-owner").value,
+        priority: "普通",
+        note: ($("vf-note").value || "").trim()
+      });
+    } catch (err) {
+      toast(err.message || "登记失败");
+      return;
+    }
+    reloadVisits();
     toast("已登记：" + group + " → " + no);
     renderDetail();
     showShareBox(Core.buildShareUrl(window.location.href, no));
@@ -551,6 +670,7 @@
   }
 
   function switchView(view) {
+    if (view !== "map") closeFilters();
     state.view = view;
     ["map", "board", "groups"].forEach(function (v) {
       $("view-" + v).hidden = v !== view;
@@ -567,6 +687,7 @@
 
   function goToBooth(no) {
     if (!boothIndex[no]) return;
+    closeFilters();
     if (state.view !== "map") switchView("map");
     selectBooth(no, { focus: true });
   }
@@ -582,8 +703,11 @@
     var list = state.boardHall === "all"
       ? DATA.booths
       : DATA.booths.filter(function (b) { return b.hall === state.boardHall; });
-    var st = Core.buildStats(list, buildIndex);
-    var allStats = Core.buildStats(DATA.booths, buildIndex);
+    var visibleIssues = state.boardHall === "all"
+      ? state.issues
+      : state.issues.filter(function (it) { return it.hall === state.boardHall; });
+    var st = Core.buildStats(list, buildIndex, visibleIssues);
+    var allStats = Core.buildStats(DATA.booths, buildIndex, state.issues);
 
     var segHtml = '<button type="button" data-hall="all" class="' + (state.boardHall === "all" ? "is-active" : "") + '">全部</button>';
     DATA.halls.forEach(function (h) {
@@ -596,7 +720,7 @@
       kpiHtml(st.total, "展位数", state.boardHall === "all" ? "全场" : state.boardHall + " 馆") +
       kpiHtml(st.reportDoneRate + "%", "报图完成率", "已报图 " + st.report["已报图"] + " / " + st.total) +
       kpiHtml(st.buildDoneRate + "%", "搭建完成率", "已完成 " + st.build["已完成"] + " / " + st.total) +
-      kpiHtml(st.anomalyCount, "异常展位", "待跟进处理");
+      kpiHtml(st.anomalyOpen, "异常展位", "累计 " + st.anomalyCount + " · 已闭环 " + st.anomalyClosed);
 
     var rows = DATA.halls.map(function (h) {
       var s = allStats.byHall[h.id];
@@ -610,7 +734,7 @@
         '<td>' + s.build["已完成"] + '</td>' +
         '<td>' + s.build["搭建中"] + '</td>' +
         '<td>' + s.build["未进场"] + '</td>' +
-        '<td>' + s.anomalyCount + '</td>' +
+        '<td>' + s.anomalyOpen + '</td>' +
         '<td><button type="button" class="link-btn board-hall-btn" data-hall="' + escapeHtml(h.id) + '">查看该馆</button></td>' +
         '</tr>';
     }).join("");
@@ -631,18 +755,47 @@
         '</div>';
     }).join("");
 
-    $("board-anomaly-count").textContent = "共 " + st.anomalies.length + " 个";
-    var anoms = st.anomalies.slice(0, 80).map(function (a) {
-      var ex = exIndex[a.exhibitor_id] || {};
-      return '<button type="button" class="anomaly-item" data-no="' + escapeHtml(a.no) + '">' +
-        '<span class="anomaly-no">' + escapeHtml(a.no) + '</span>' +
-        '<span class="anomaly-name">' + escapeHtml(ex.name || "") + '</span>' +
-        '<span class="anomaly-issue">' + escapeHtml(a.issue || "—") + '</span>' +
-        '<span class="anomaly-time">' + escapeHtml((a.updated_at || "").slice(5)) + '</span>' +
-        '</button>';
+    var ISSUE_TABS = ["全部"].concat(Core.ISSUE_STATUSES || ["待处理", "处理中", "已闭环"]);
+    $("issue-status-filter").innerHTML = ISSUE_TABS.map(function (s) {
+      return '<button type="button" role="tab" data-issue-status="' + escapeHtml(s) + '" class="' +
+        (state.issueStatus === s ? "is-active" : "") + '">' + escapeHtml(s) + '</button>';
     }).join("");
-    $("board-anomalies").innerHTML = anoms +
-      (st.anomalies.length > 80 ? '<p class="muted">仅显示前 80 条，共 ' + st.anomalies.length + ' 条</p>' : "");
+
+    var isum = Core.issueSummary(visibleIssues);
+    var filteredAnoms = st.anomalies.filter(function (a) {
+      return state.issueStatus === "全部" || a.status === state.issueStatus;
+    });
+    $("board-anomaly-count").textContent = "共 " + visibleIssues.length + " 个 · 未闭环 " + isum.open +
+      " · 已闭环 " + isum.closed +
+      (state.issueStatus === "全部" ? "" : " · 显示 " + filteredAnoms.length + " 条");
+    var anoms = filteredAnoms.slice(0, 100).map(function (a) {
+      var ex = exIndex[a.exhibitor_id] || {};
+      var tags = "";
+      if (issueRepo.isLocal(a.id)) tags += '<span class="tag tag-local">本机新增</span>';
+      if (issueRepo.isOverridden(a.id)) tags += '<span class="tag tag-local">本机已更新</span>';
+      var meta = escapeHtml(a.owner || "") + " · 更新 " + escapeHtml(a.updated_at || "");
+      if (a.due_at) meta += " · 计划 " + escapeHtml(a.due_at);
+      return '<div class="anomaly-item" data-id="' + escapeHtml(a.id) + '" data-no="' + escapeHtml(a.no) + '">' +
+        '<div class="anomaly-main">' +
+          '<div class="anomaly-top">' +
+            '<span class="anomaly-no">' + escapeHtml(a.no) + '</span>' +
+            '<span class="anomaly-name">' + escapeHtml(ex.name || "") + '</span>' +
+            issueBadges(a) + tags +
+          '</div>' +
+          '<div class="anomaly-issue">' + escapeHtml(a.category || "其他") + ' · ' + escapeHtml(a.title || a.issue || "—") + '</div>' +
+          '<div class="anomaly-meta">' + meta + '</div>' +
+        '</div>' +
+        '<div class="anomaly-actions">' +
+          '<button type="button" class="btn btn-sm" data-action="view">查看展位</button>' +
+          '<button type="button" class="btn btn-sm btn-primary" data-action="update">更新</button>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+    $("board-anomalies").innerHTML = anoms ||
+      '<p class="muted" style="padding:8px">' + (visibleIssues.length ? "该状态下暂无异常" : "暂无异常") + '</p>';
+    if (filteredAnoms.length > 100) {
+      $("board-anomalies").innerHTML += '<p class="muted">仅显示前 100 条，共 ' + filteredAnoms.length + ' 条</p>';
+    }
   }
 
   // ---------- 团组接待 ----------
@@ -898,6 +1051,269 @@
     }
   }
 
+  // ---------- 异常 Dialog（更新 / 新增，shadcn Dialog 风格） ----------
+  var dialogMode = null;
+  var dialogIssueId = null;
+  var dialogLastFocus = null;
+
+  function toLocalInputValue(v) {
+    return v ? String(v).replace(" ", "T").slice(0, 16) : "";
+  }
+
+  function selectField(id, label, options, current) {
+    return '<label class="field" for="' + id + '"><span class="field-label">' + escapeHtml(label) + '</span>' +
+      '<select id="' + id + '">' + options.map(function (v) {
+        return '<option' + (v === current ? " selected" : "") + '>' + escapeHtml(v) + '</option>';
+      }).join("") + '</select></label>';
+  }
+
+  function inputField(id, label, value, opts) {
+    opts = opts || {};
+    return '<label class="field' + (opts.span2 ? " span-2" : "") + '" for="' + id + '">' +
+      '<span class="field-label">' + escapeHtml(label) + (opts.required ? ' <span class="req">*</span>' : '') + '</span>' +
+      '<input id="' + id + '" type="' + (opts.type || "text") + '" value="' + escapeHtml(value || "") + '"' +
+      (opts.maxlength ? ' maxlength="' + opts.maxlength + '"' : '') +
+      (opts.required ? ' required' : '') +
+      (opts.placeholder ? ' placeholder="' + escapeHtml(opts.placeholder) + '"' : '') +
+      ' autocomplete="off"></label>';
+  }
+
+  function textareaField(id, label, value, opts) {
+    opts = opts || {};
+    return '<label class="field' + (opts.span2 ? " span-2" : "") + '" for="' + id + '">' +
+      '<span class="field-label">' + escapeHtml(label) + '</span>' +
+      '<textarea id="' + id + '" rows="' + (opts.rows || 2) + '"' +
+      (opts.maxlength ? ' maxlength="' + opts.maxlength + '"' : '') +
+      '>' + escapeHtml(value || "") + '</textarea></label>';
+  }
+
+  function updateBoothHits(q) {
+    var hitsEl = $("if-booth-hits");
+    if (!hitsEl) return;
+    q = (q || "").trim();
+    if (!q) { hitsEl.hidden = true; hitsEl.innerHTML = ""; return; }
+    var hits = Core.searchBooths(DATA.booths, exIndex, q, 8);
+    hitsEl.innerHTML = hits.length ? hits.map(function (b) {
+      var ex = exIndex[b.exhibitor_id] || {};
+      return '<button type="button" class="booth-hit" data-no="' + escapeHtml(b.no) + '">' +
+        '<strong>' + escapeHtml(b.no) + '</strong> ' + escapeHtml(ex.name || "") +
+        '<span class="muted"> · ' + escapeHtml(ex.country || "") + ' · ' + escapeHtml(ex.industry || "") + '</span></button>';
+    }).join("") : '<div class="search-empty">未找到匹配展位</div>';
+    hitsEl.hidden = false;
+  }
+
+  function bindIssueDialogEvents(mode, issue) {
+    var form = $("issue-form");
+    if (!form) return;
+    var cancel = $("btn-issue-cancel");
+    if (cancel) cancel.addEventListener("click", closeIssueDialog);
+    var resetBtn = $("btn-issue-reset");
+    if (resetBtn) resetBtn.addEventListener("click", function () {
+      issueRepo.reset(issue.id);
+      refreshAfterIssueChange(issue.booth_no);
+      closeIssueDialog();
+      toast("已恢复初始：" + issue.booth_no);
+    });
+    var delBtn = $("btn-issue-delete");
+    if (delBtn) delBtn.addEventListener("click", function () {
+      if (issueRepo.remove(issue.id)) {
+        state.issueStatus = "全部";
+        refreshAfterIssueChange(issue.booth_no);
+        closeIssueDialog();
+        toast("已删除本机新增异常：" + issue.booth_no);
+      } else {
+        toast("种子异常不可删除，可恢复初始");
+      }
+    });
+
+    if (mode === "create") {
+      var boothInput = $("if-booth");
+      var boothHits = $("if-booth-hits");
+      var boothMeta = $("if-booth-meta");
+      var catSel = $("if-category");
+      var sevSel = $("if-severity");
+      function showBoothMeta(no) {
+        var b = boothIndex[no];
+        if (!b || !boothMeta) { if (boothMeta) boothMeta.textContent = ""; return; }
+        var ex = exIndex[b.exhibitor_id] || {};
+        boothMeta.textContent = b.hall + " 馆 · " + b.zone + " 区 · " + b.zone_category + " · " + (ex.name || "");
+      }
+      if (boothInput) {
+        boothInput.addEventListener("input", function () {
+          if (boothMeta) boothMeta.textContent = "";
+          updateBoothHits(this.value);
+        });
+        boothInput.addEventListener("focus", function () {
+          if (this.value && $("if-booth-hits").hidden) updateBoothHits(this.value);
+        });
+      }
+      if (boothHits) {
+        boothHits.addEventListener("click", function (e) {
+          var btn = e.target.closest ? e.target.closest(".booth-hit") : null;
+          if (!btn) return;
+          var no = btn.getAttribute("data-no");
+          if (boothInput) boothInput.value = no;
+          showBoothMeta(no);
+          boothHits.hidden = true;
+        });
+      }
+      if (catSel && sevSel) {
+        catSel.addEventListener("change", function () {
+          var defaultSev = (Store.DEFAULT_SEVERITY || {})[catSel.value];
+          if (defaultSev) sevSel.value = defaultSev;
+        });
+      }
+    }
+
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var title = ($("if-title").value || "").trim();
+      if (!title) { toast("请填写异常标题"); $("if-title").focus(); return; }
+      var payload = {
+        title: title,
+        description: ($("if-description").value || "").trim(),
+        category: $("if-category").value,
+        severity: $("if-severity").value,
+        owner: $("if-owner").value,
+        due_at: normalizeDateTime($("if-due").value)
+      };
+      if (mode === "update") {
+        payload.status = $("if-status").value;
+        payload.resolution = ($("if-resolution").value || "").trim();
+        var updated;
+        try { updated = issueRepo.update(issue.id, payload); } catch (err) { toast(err.message || "保存失败"); return; }
+        if (!updated) { toast("未找到异常记录"); return; }
+        refreshAfterIssueChange(issue.booth_no);
+        closeIssueDialog();
+        toast("已更新 " + issue.booth_no + " · " + updated.status);
+      } else {
+        var booth = Core.findBooth(DATA.booths, $("if-booth").value);
+        if (!booth) { toast("请选择有效的展位号"); $("if-booth").focus(); return; }
+        var rec;
+        try {
+          rec = issueRepo.create({
+            booth_no: booth.no,
+            hall: booth.hall,
+            zone: booth.zone,
+            zone_category: booth.zone_category,
+            title: payload.title,
+            description: payload.description,
+            category: payload.category,
+            severity: payload.severity,
+            owner: payload.owner,
+            due_at: payload.due_at
+          });
+        } catch (err) { toast(err.message || "新增失败"); return; }
+        state.issueStatus = "全部";
+        refreshAfterIssueChange(booth.no);
+        closeIssueDialog();
+        toast("已新增异常 " + rec.booth_no + " · " + rec.status);
+      }
+    });
+  }
+
+  function openIssueDialog(mode, id) {
+    var root = $("issue-dialog-root");
+    var content = $("issue-dialog-content");
+    if (!root || !content) return;
+    var issue = null;
+    if (mode === "update") {
+      issue = issueRepo.get(id);
+      if (!issue) { toast("未找到异常记录"); return; }
+    }
+    dialogMode = mode;
+    dialogIssueId = issue ? issue.id : null;
+    dialogLastFocus = document.activeElement;
+    var title = mode === "update" ? "更新异常" : "新增异常";
+    var sub = "";
+    var formHtml = "";
+    var historyBlock = "";
+    var footLeft = "";
+
+    if (mode === "update") {
+      var b = boothIndex[issue.booth_no] || {};
+      var ex = exIndex[b.exhibitor_id] || {};
+      sub = '<div class="dialog-sub"><span class="mono">' + escapeHtml(issue.booth_no) + '</span> · ' +
+        escapeHtml(ex.name || "") + ' · ' + issueBadges(issue) + issueLocalTags(issue) + '</div>';
+      formHtml = '<form id="issue-form" class="issue-form" novalidate>' +
+        '<div class="form-grid">' +
+          selectField("if-status", "状态", Core.ISSUE_STATUSES || Store.ISSUE_STATUSES, issue.status) +
+          selectField("if-severity", "严重程度", Store.ISSUE_SEVERITIES, issue.severity) +
+          selectField("if-category", "异常分类", Store.ISSUE_CATEGORIES, issue.category) +
+          selectField("if-owner", "责任人", Store.ISSUE_OWNERS, issue.owner) +
+          inputField("if-title", "标题", issue.title, { required: true, maxlength: 60, span2: true, placeholder: "异常标题（≤60 字）" }) +
+          textareaField("if-description", "描述", issue.description, { maxlength: 300, span2: true, rows: 3 }) +
+          inputField("if-due", "计划完成时间", toLocalInputValue(issue.due_at), { type: "datetime-local" }) +
+          textareaField("if-resolution", "处理说明", issue.resolution, { maxlength: 300, span2: true, rows: 2 }) +
+        '</div>' +
+        '</form>';
+      var hist = historyItemsHtml(issue.history);
+      if (hist) {
+        historyBlock = '<div class="dialog-history"><h4>更新记录 <span class="muted">' +
+          (issue.history ? issue.history.length : 0) + ' 条</span></h4><ul class="history-list">' + hist + '</ul></div>';
+      }
+      if (issueRepo.isLocal(issue.id)) {
+        footLeft = '<button type="button" class="btn btn-danger" id="btn-issue-delete">删除</button>';
+      } else if (issueRepo.isOverridden(issue.id)) {
+        footLeft = '<button type="button" class="btn btn-ghost" id="btn-issue-reset">恢复初始</button>';
+      }
+    } else {
+      sub = '<div class="dialog-sub">本机新增 · 保存后写入当前浏览器 localStorage（可删除）</div>';
+      formHtml = '<form id="issue-form" class="issue-form" novalidate>' +
+        '<div class="form-grid">' +
+          '<div class="field span-2 if-booth-field">' +
+            '<label for="if-booth"><span class="field-label">展位号 <span class="req">*</span></span></label>' +
+            '<input id="if-booth" type="text" placeholder="输入展位号或企业名称搜索，如 2.1A1-112" autocomplete="off">' +
+            '<div id="if-booth-hits" class="booth-hits" hidden></div>' +
+            '<div id="if-booth-meta" class="field-hint"></div>' +
+          '</div>' +
+          selectField("if-category", "异常分类", Store.ISSUE_CATEGORIES, "其他") +
+          selectField("if-severity", "严重程度", Store.ISSUE_SEVERITIES, "低") +
+          selectField("if-owner", "责任人", Store.ISSUE_OWNERS, "搭建管理组") +
+          inputField("if-title", "标题", "", { required: true, maxlength: 60, span2: true, placeholder: "异常标题（≤60 字）" }) +
+          textareaField("if-description", "描述", "", { maxlength: 300, span2: true, rows: 3 }) +
+          inputField("if-due", "计划完成时间", "", { type: "datetime-local" }) +
+        '</div>' +
+        '</form>';
+    }
+
+    content.innerHTML = '<div class="dialog-head">' +
+      '<div><h3 id="issue-dialog-title">' + title + '</h3>' + sub + '</div>' +
+      '<button type="button" class="icon-btn" data-issue-dialog-close aria-label="关闭">×</button>' +
+      '</div>' + formHtml + historyBlock +
+      '<div class="dialog-foot">' + footLeft + '<span class="dialog-foot-spacer"></span>' +
+        '<button type="button" class="btn" id="btn-issue-cancel">取消</button>' +
+        '<button type="submit" form="issue-form" class="btn btn-primary" id="btn-issue-save">' +
+          (mode === "update" ? "保存更新" : "保存新增") + '</button>' +
+      '</div>';
+    root.hidden = false;
+    document.body.classList.add("dialog-open");
+    bindIssueDialogEvents(mode, issue);
+    var first = content.querySelector("input, select, textarea");
+    if (first) { try { first.focus(); } catch (e) { /* ignore */ } }
+  }
+
+  function closeIssueDialog() {
+    var root = $("issue-dialog-root");
+    var content = $("issue-dialog-content");
+    if (!root || root.hidden) return;
+    root.hidden = true;
+    if (content) content.innerHTML = "";
+    document.body.classList.remove("dialog-open");
+    dialogMode = null;
+    dialogIssueId = null;
+    if (dialogLastFocus && document.contains(dialogLastFocus)) {
+      try { dialogLastFocus.focus(); } catch (e) { /* ignore */ }
+    }
+    dialogLastFocus = null;
+  }
+
+  function refreshAfterIssueChange() {
+    reloadIssues();
+    if (state.view === "board") renderBoard();
+    if (state.selected) renderDetail();
+  }
+
   // ---------- 事件绑定 ----------
   function bindEvents() {
     Array.prototype.forEach.call(document.querySelectorAll(".view-tab"), function (btn) {
@@ -944,6 +1360,14 @@
       state.filters.zoneCategory.clear();
       updateFilters();
     });
+    var openFiltersBtn = $("open-filters");
+    if (openFiltersBtn) openFiltersBtn.addEventListener("click", function () { setFiltersOpen(true); });
+    var closeFiltersBtn = $("filter-close");
+    if (closeFiltersBtn) closeFiltersBtn.addEventListener("click", closeFilters);
+    var doneFiltersBtn = $("filter-done");
+    if (doneFiltersBtn) doneFiltersBtn.addEventListener("click", closeFilters);
+    var filterBackdrop = $("filter-backdrop");
+    if (filterBackdrop) filterBackdrop.addEventListener("click", closeFilters);
 
     $("search-input").addEventListener("input", function () {
       var q = this.value.trim();
@@ -980,10 +1404,30 @@
       state.boardHall = btn.getAttribute("data-hall");
       renderBoard();
     });
-    $("board-anomalies").addEventListener("click", function (e) {
-      var btn = e.target.closest ? e.target.closest(".anomaly-item") : null;
+    $("issue-status-filter").addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest("button[data-issue-status]") : null;
       if (!btn) return;
-      goToBooth(btn.getAttribute("data-no"));
+      state.issueStatus = btn.getAttribute("data-issue-status");
+      renderBoard();
+    });
+    $("btn-add-issue").addEventListener("click", function () {
+      openIssueDialog("create");
+    });
+    $("board-anomalies").addEventListener("click", function (e) {
+      var updateBtn = e.target.closest ? e.target.closest('[data-action="update"]') : null;
+      if (updateBtn) {
+        var item = updateBtn.closest(".anomaly-item");
+        if (item) openIssueDialog("update", item.getAttribute("data-id"));
+        return;
+      }
+      var viewBtn = e.target.closest ? e.target.closest('[data-action="view"]') : null;
+      if (viewBtn) {
+        var item2 = viewBtn.closest(".anomaly-item");
+        if (item2) goToBooth(item2.getAttribute("data-no"));
+        return;
+      }
+      var row = e.target.closest ? e.target.closest(".anomaly-item") : null;
+      if (row) goToBooth(row.getAttribute("data-no"));
     });
 
     $("group-status-filter").addEventListener("click", function (e) {
@@ -1005,12 +1449,23 @@
       goToBooth(btn.getAttribute("data-booth"));
     });
     $("clear-local").addEventListener("click", function () {
-      state.localVisits = [];
-      saveLocalVisits();
-      state.visits = DATA.visits.slice();
+      visitRepo.local().forEach(function (v) { visitRepo.remove(v.visit_id); });
+      reloadVisits();
       state.selectedGroup = null;
       renderGroups();
       toast("已清空本机登记的拜访记录");
+    });
+
+    var dialogRoot = $("issue-dialog-root");
+    if (dialogRoot) {
+      dialogRoot.addEventListener("click", function (e) {
+        if (e.target.closest && e.target.closest("[data-issue-dialog-close]")) closeIssueDialog();
+      });
+    }
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      if (dialogRoot && !dialogRoot.hidden) { e.preventDefault(); closeIssueDialog(); return; }
+      if (document.body.classList.contains("filters-open")) { e.preventDefault(); closeFilters(); }
     });
 
     var svg = $("map-svg");
@@ -1024,7 +1479,10 @@
     svg.addEventListener("mousemove", onSvgMouseMove);
     svg.addEventListener("mouseleave", hideTooltip);
 
-    window.addEventListener("resize", updateLabelVisibility);
+    window.addEventListener("resize", function () {
+      updateLabelVisibility();
+      if (!isNarrow()) closeFilters();
+    });
   }
 
   // ---------- 初始化 ----------
@@ -1036,8 +1494,8 @@
       (meta.counts ? meta.counts.exhibitors : DATA.exhibitors.length) + " 家展商 · " +
       (meta.counts ? meta.counts.groups : "") + " 个团组";
 
-    state.localVisits = loadLocalVisits();
-    state.visits = DATA.visits.concat(state.localVisits);
+    reloadIssues();
+    reloadVisits();
 
     buildMap();
     renderFilters();
@@ -1051,7 +1509,12 @@
       state: state,
       selectBooth: selectBooth,
       switchView: switchView,
-      setHall: setHall
+      setHall: setHall,
+      issueRepo: issueRepo,
+      visitRepo: visitRepo,
+      openIssueDialog: openIssueDialog,
+      closeIssueDialog: closeIssueDialog,
+      renderBoard: renderBoard
     };
     window.__BOOTH_BOOTH_COUNT = boothRects.length;
     window.__BOOTH_APP_READY_MS = Math.round(

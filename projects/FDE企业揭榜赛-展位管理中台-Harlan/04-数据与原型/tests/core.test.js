@@ -90,13 +90,18 @@ test("getNeighbors：同展区最近 8 个，按距离升序（AC-07）", () => 
 });
 
 test("buildStats：看板汇总与数据实算一致（AC-11）", () => {
-  const st = Core.buildStats(DATA.booths, buildIndex);
+  const st = Core.buildStats(DATA.booths, buildIndex, DATA.issues);
   const total = DATA.booths.length;
   assert.equal(st.total, total);
   assert.equal(Object.values(st.report).reduce((a, b) => a + b, 0), total);
   assert.equal(Object.values(st.build).reduce((a, b) => a + b, 0), total);
   assert.equal(st.anomalyCount, st.build["异常"]);
   assert.equal(st.anomalies.length, st.build["异常"]);
+  assert.equal(st.anomalyCount, DATA.issues.length);
+  assert.equal(st.anomalyOpen, 73);
+  assert.equal(st.anomalyClosed, 0);
+  assert.equal(st.byHall["2.1"].anomalyOpen,
+    DATA.issues.filter((i) => i.hall === "2.1").length);
   assert.equal(st.reportDoneRate, Math.round((st.report["已报图"] / total) * 1000) / 10);
   assert.equal(st.buildDoneRate, Math.round((st.build["已完成"] / total) * 1000) / 10);
 
@@ -112,6 +117,39 @@ test("buildStats：看板汇总与数据实算一致（AC-11）", () => {
   assert.equal(only21.report["已报图"], st.byHall["2.1"].report["已报图"]);
 
   assert.ok(st.anomalies.every((a) => a.no && a.hall && a.updated_at));
+});
+
+test("issueSummary：异常状态统计口径（AC-22）", () => {
+  const sum = Core.issueSummary(DATA.issues);
+  assert.equal(sum.total, 73);
+  assert.equal(sum["待处理"], 73);
+  assert.equal(sum["处理中"], 0);
+  assert.equal(sum["已闭环"], 0);
+  assert.equal(sum.open, 73);
+  assert.equal(sum.closed, 0);
+
+  const mixed = Core.issueSummary([
+    { status: "待处理" }, { status: "处理中" }, { status: "已闭环" }, { status: "已闭环" },
+  ]);
+  assert.deepEqual(mixed, { total: 4, "待处理": 1, "处理中": 1, "已闭环": 2, open: 2, closed: 2 });
+  assert.deepEqual(Core.issueSummary([]), { total: 0, "待处理": 0, "处理中": 0, "已闭环": 0, open: 0, closed: 0 });
+});
+
+test("buildStats：issue 闭环后未闭环数/已闭环数同步（AC-22、AC-23）", () => {
+  const issues = DATA.issues.map((i) => ({ ...i }));
+  issues[0].status = "已闭环";
+  issues[0].resolved_at = "2027-01-15 10:00";
+  const st = Core.buildStats(DATA.booths, buildIndex, issues);
+  assert.equal(st.anomalyCount, 73);
+  assert.equal(st.anomalyOpen, 72);
+  assert.equal(st.anomalyClosed, 1);
+  const hall = issues[0].hall;
+  const zoneCat = issues[0].zone_category;
+  assert.equal(st.byHall[hall].anomalyOpen,
+    DATA.issues.filter((i) => i.hall === hall).length - 1);
+  assert.equal(st.byZoneCategory[zoneCat].anomalyOpen,
+    DATA.issues.filter((i) => i.zone_category === zoneCat).length - 1);
+  assert.equal(st.anomalies.find((a) => a.id === issues[0].id).status, "已闭环");
 });
 
 test("visitSummary / boothVisits / groupSummary：接待台账口径一致（AC-08、AC-13）", () => {

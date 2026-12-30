@@ -7,6 +7,7 @@
   2) 展商名录                                -> data/exhibitors.json, data/csv/exhibitors.csv
   3) 团组接待台账（含拜访意向）              -> data/visits.json, data/csv/visits.csv
   4) 搭建进度表（报图 + 搭建状态）            -> data/build_progress.json, data/csv/build_progress.csv
+  5) 异常台账（由搭建异常记录派生）            -> data/issues.json, data/csv/issues.csv
 并打包为前端可直接加载的 data/demo-data.js（Node 测试可 require）。
 
 用法：
@@ -289,6 +290,51 @@ def build_progress(rng: random.Random, booths: list) -> list:
 
 
 # ---------------------------------------------------------------------------
+# 3.5) 异常台账（标准实体 issues，种子由 build_progress 的「异常」记录派生）
+# ---------------------------------------------------------------------------
+ISSUE_CATEGORY = {
+    "安全通道被物料占用": ("安全通道占用", "高"),
+    "现场临时用电异常": ("临时用电", "高"),
+    "施工人员未报备": ("施工报备", "中"),
+    "夜间施工超时": ("施工超时", "中"),
+    "搭建进度滞后 1 天": ("进度滞后", "中"),
+}
+
+
+def build_issues(progress: list, booths: list) -> list:
+    booth_by_no = {b["no"]: b for b in booths}
+    abnormal = [p for p in progress if p["build_status"] == "异常"]
+    abnormal.sort(key=lambda p: (booth_by_no[p["booth_no"]]["hall"], p["booth_no"]))
+    issues = []
+    for idx, p in enumerate(abnormal, start=1):
+        b = booth_by_no[p["booth_no"]]
+        category, severity = ISSUE_CATEGORY.get(p["issue"], ("其他", "低"))
+        issues.append({
+            "id": f"IS-{idx:04d}",
+            "booth_no": p["booth_no"],
+            "hall": b["hall"],
+            "zone": b["zone"],
+            "zone_category": b["zone_category"],
+            "category": category,
+            "title": p["issue"],
+            "description": p["issue"],
+            "severity": severity,
+            "status": "待处理",
+            "owner": "搭建管理组",
+            "reporter": "现场巡检",
+            "reported_at": p["updated_at"],
+            "due_at": "",
+            "resolved_at": "",
+            "resolution": "",
+            "updated_at": p["updated_at"],
+            "history": [
+                {"at": p["updated_at"], "by": "系统", "action": "上报", "note": "由搭建进度表异常记录生成"}
+            ],
+        })
+    return issues
+
+
+# ---------------------------------------------------------------------------
 # 4) 团组接待台账
 # ---------------------------------------------------------------------------
 GROUP_REGIONS = ["华东", "华北", "华南", "西南", "长三角", "粤港澳", "日韩", "欧洲", "东南亚", "中东"]
@@ -365,6 +411,7 @@ def main() -> int:
     halls, booths = build_halls_and_booths(rng)
     exhibitors = build_exhibitors(rng, halls, booths)
     progress = build_progress(rng, booths)
+    issues = build_issues(progress, booths)
     visits, group_count = build_visits(rng, booths)
 
     # 回填每馆展位数
@@ -388,6 +435,7 @@ def main() -> int:
             "visits": len(visits),
             "groups": group_count,
             "build_progress": len(progress),
+            "issues": len(issues),
         },
     }
 
@@ -397,6 +445,7 @@ def main() -> int:
     write_json(out / "exhibitors.json", exhibitors)
     write_json(out / "visits.json", visits)
     write_json(out / "build_progress.json", progress)
+    write_json(out / "issues.json", issues)
     write_json(out / "meta.json", meta)
 
     # 前端数据包（浏览器 window.__DEMO_DATA__；Node 可 require）
@@ -407,6 +456,7 @@ def main() -> int:
         "exhibitors": exhibitors,
         "visits": visits,
         "build_progress": progress,
+        "issues": issues,
     }
     body = json.dumps(bundle, ensure_ascii=False, separators=(",", ":"))
     js = (
@@ -450,9 +500,17 @@ def main() -> int:
           booths_by_no[p["booth_no"]]["hall"], p["report_status"], p["build_status"], p["issue"], p["updated_at"]]
          for p in progress],
     )
+    write_csv(
+        out / "csv" / "issues.csv",
+        ["id", "booth_no", "hall", "zone", "zone_category", "category", "title", "severity",
+         "status", "owner", "reported_at", "due_at", "resolved_at", "resolution", "updated_at"],
+        [[i["id"], i["booth_no"], i["hall"], i["zone"], i["zone_category"], i["category"],
+          i["title"], i["severity"], i["status"], i["owner"], i["reported_at"], i["due_at"],
+          i["resolved_at"], i["resolution"], i["updated_at"]] for i in issues],
+    )
 
     print(f"已生成 -> {out}")
-    print(f"场馆 {len(halls)} | 展位 {len(booths)} | 展商 {len(exhibitors)} | 团组 {group_count} | 拜访 {len(visits)} | 搭建进度 {len(progress)}")
+    print(f"场馆 {len(halls)} | 展位 {len(booths)} | 展商 {len(exhibitors)} | 团组 {group_count} | 拜访 {len(visits)} | 搭建进度 {len(progress)} | 异常 {len(issues)}")
     return 0
 
 

@@ -21,6 +21,11 @@ ALLOWED_ZONE_CATS = {"国际展区", "品牌展区", "产业展区", "创新展�
 ALLOWED_REPORT = {"已报图", "待补正", "未报图"}
 ALLOWED_BUILD = {"已完成", "搭建中", "未进场", "异常"}
 ALLOWED_VISIT = {"已接待", "计划拜访", "待确认", "已改约"}
+ALLOWED_ISSUE_CATEGORY = {"安全通道占用", "施工报备", "临时用电", "施工超时", "进度滞后", "其他"}
+ALLOWED_SEVERITY = {"高", "中", "低"}
+ALLOWED_ISSUE_STATUS = {"待处理", "处理中", "已闭环"}
+ALLOWED_ISSUE_OWNER = {"搭建管理组", "搭建组 A", "搭建组 B", "搭建组 C", "搭建组 D"}
+DT_RE = re.compile(r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$")
 SLOT_RE = re.compile(r"^2027-01-(15|16|17) \d{2}:\d{2}$")
 HALL_W, HALL_H = 1908, 600
 
@@ -51,6 +56,7 @@ def main() -> int:
     exhibitors = load(data_dir / "exhibitors.json")
     visits = load(data_dir / "visits.json")
     progress = load(data_dir / "build_progress.json")
+    issues = load(data_dir / "issues.json")
     meta = load(data_dir / "meta.json")
 
     # ---- 1. 场馆 / 展区 ----
@@ -162,7 +168,47 @@ def main() -> int:
                   if (p["report_status"] == "待补正" or p["build_status"] == "异常") and not p["issue"]]
     check(not need_issue, f"待补正/异常展位缺少问题说明: {need_issue[:5]}")
 
-    # ---- 6. 汇总一致 ----
+    # ---- 6. 异常台账 issues ----
+    booth_by_no = {b["no"]: b for b in booths}
+    check(len(issues) == 73, f"异常条数应为 73，实际 {len(issues)}")
+    issue_ids = [i["id"] for i in issues]
+    check(len(set(issue_ids)) == len(issue_ids), "异常 id 存在重复")
+    expected_ids = [f"IS-{n:04d}" for n in range(1, len(issues) + 1)]
+    check(issue_ids == expected_ids, "异常 id 应为 IS-0001…IS-0073 顺序编号")
+    check(all(i["booth_no"] in booth_by_no for i in issues), "异常 booth_no 外键不存在")
+    abnormal_nos = {p["booth_no"] for p in progress if p["build_status"] == "异常"}
+    issue_nos = [i["booth_no"] for i in issues]
+    check(len(set(issue_nos)) == len(issue_nos) and set(issue_nos) == abnormal_nos,
+          "异常与搭建进度 build_status=异常 的展位不是一一对应")
+    check(all(i["hall"] == booth_by_no[i["booth_no"]]["hall"]
+              and i["zone"] == booth_by_no[i["booth_no"]]["zone"]
+              and i["zone_category"] == booth_by_no[i["booth_no"]]["zone_category"] for i in issues),
+          "异常 hall/zone/zone_category 与展位表不一致")
+    required = ("id", "booth_no", "hall", "zone", "zone_category", "category", "title", "description",
+                "severity", "status", "owner", "reporter", "reported_at", "updated_at")
+    check(all(all(str(i.get(k, "")).strip() for k in required) for i in issues),
+          "异常必填字段存在空值")
+    check(all(len(i["title"]) <= 60 and len(i["description"]) <= 300 for i in issues),
+          "异常 title/description 超长")
+    check(all(i["category"] in ALLOWED_ISSUE_CATEGORY for i in issues), "异常 category 取值非法")
+    check(all(i["severity"] in ALLOWED_SEVERITY for i in issues), "异常 severity 取值非法")
+    check(all(i["status"] in ALLOWED_ISSUE_STATUS for i in issues), "异常 status 取值非法")
+    check(all(i["owner"] in ALLOWED_ISSUE_OWNER for i in issues), "异常 owner 取值非法")
+    check(all(not i.get("due_at") or DT_RE.match(i["due_at"]) for i in issues)
+          and all(not i.get("resolved_at") or DT_RE.match(i["resolved_at"]) for i in issues)
+          and all(DT_RE.match(i["reported_at"]) and DT_RE.match(i["updated_at"]) for i in issues),
+          "异常时间字段格式应为 YYYY-MM-DD HH:mm")
+    check(all(isinstance(i.get("history"), list) and len(i["history"]) >= 1
+              and i["history"][0].get("action") == "上报"
+              and all(h.get("at") and h.get("by") and h.get("action") for h in i["history"]) for i in issues),
+          "异常 history 应为数组且首条为「上报」")
+    check(all((i["status"] == "已闭环") == bool(i.get("resolved_at")) for i in issues),
+          "异常 resolved_at 与 status 不一致")
+    check(meta["counts"].get("issues") == len(issues), "meta.counts.issues 与异常条数不一致")
+    issue_status_c = Counter(i["status"] for i in issues)
+    check(sum(issue_status_c.values()) == len(issues), "异常状态合计不等于异常总数")
+
+    # ---- 7. 汇总一致 ----
     report_c = Counter(p["report_status"] for p in progress)
     build_c = Counter(p["build_status"] for p in progress)
     visit_c = Counter(v["status"] for v in visits)
@@ -176,12 +222,12 @@ def main() -> int:
     check(meta["counts"]["booths"] == total, "meta.counts.booths 与展位数不一致")
     check(meta["counts"]["visits"] == len(visits), "meta.counts.visits 与拜访数不一致")
     check(meta["counts"]["groups"] == len(group_ids), "meta.counts.groups 与团组数不一致")
-
     # ---- 输出 ----
     print("命题 07 演示数据全量校验（AC-17）")
     print("-" * 56)
     print(f"场馆 {len(halls)} | 展区 {sum(len(h['zones']) for h in halls)} | 展位 {total} | 展商 {len(exhibitors)}")
     print(f"团组 {len(group_ids)} | 拜访记录 {len(visits)} | 搭建进度 {len(progress)}")
+    print(f"异常 {len(issues)} | 状态: {dict(issue_status_c)}")
     print(f"按场馆: " + " · ".join(f"{h['id']}={hall_counts[h['id']]}" for h in halls))
     print(f"报图: {dict(report_c)} | 报图完成率 {report_rate}%")
     print(f"搭建: {dict(build_c)} | 搭建完成率 {build_rate}%")

@@ -49,6 +49,7 @@
 
   var DEFAULT_FILL = "#e2e8f0";
   var VISIT_STATUSES = ["已接待", "计划拜访", "待确认", "已改约"];
+  var ISSUE_STATUSES = ["待处理", "处理中", "已闭环"];
 
   function colorFor(mode, booth, exhibitor, buildRecord) {
     if (mode === "country") {
@@ -163,7 +164,8 @@
     return {
       total: 0,
       report: { "已报图": 0, "待补正": 0, "未报图": 0 },
-      build: { "已完成": 0, "搭建中": 0, "未进场": 0, "异常": 0 }
+      build: { "已完成": 0, "搭建中": 0, "未进场": 0, "异常": 0 },
+      anomalyOpen: 0
     };
   }
 
@@ -171,15 +173,29 @@
     var t = s.total || 0;
     s.reportDoneRate = t ? Math.round((s.report["已报图"] / t) * 1000) / 10 : 0;
     s.buildDoneRate = t ? Math.round((s.build["已完成"] / t) * 1000) / 10 : 0;
-    s.anomalyCount = s.build["异常"];
     return s;
   }
 
-  function buildStats(booths, buildIndex) {
+  function issueSummary(issues) {
+    var out = { total: 0, "待处理": 0, "处理中": 0, "已闭环": 0, open: 0, closed: 0 };
+    issues = issues || [];
+    for (var i = 0; i < issues.length; i++) {
+      var st = issues[i].status;
+      out.total += 1;
+      if (st === "待处理" || st === "处理中" || st === "已闭环") out[st] += 1;
+      if (st === "已闭环") out.closed += 1;
+      else if (st === "待处理" || st === "处理中") out.open += 1;
+    }
+    return out;
+  }
+
+  function buildStats(booths, buildIndex, issues) {
+    var hasIssues = Array.isArray(issues);
     var overall = blankStats();
     overall.anomalies = [];
     var byHall = {};
     var byZoneCategory = {};
+    var boothByNo = {};
 
     function bucket(map, key) {
       if (!map[key]) map[key] = blankStats();
@@ -188,6 +204,7 @@
 
     for (var i = 0; i < booths.length; i++) {
       var b = booths[i];
+      boothByNo[b.no] = b;
       var rec = buildIndex[b.no] || {};
       var targets = [overall, bucket(byHall, b.hall), bucket(byZoneCategory, b.zone_category)];
       for (var j = 0; j < targets.length; j++) {
@@ -196,7 +213,7 @@
         if (s.report[rec.report_status] !== undefined) s.report[rec.report_status] += 1;
         if (s.build[rec.build_status] !== undefined) s.build[rec.build_status] += 1;
       }
-      if (rec.build_status === "异常") {
+      if (!hasIssues && rec.build_status === "异常") {
         overall.anomalies.push({
           no: b.no,
           hall: b.hall,
@@ -208,16 +225,69 @@
           build_status: rec.build_status || "",
           updated_at: rec.updated_at || ""
         });
+        for (var ti = 0; ti < targets.length; ti++) targets[ti].anomalyOpen += 1;
       }
+    }
+
+    if (hasIssues) {
+      var isum = issueSummary(issues);
+      for (var k = 0; k < issues.length; k++) {
+        var it = issues[k];
+        var bk = boothByNo[it.booth_no] || {};
+        var rec2 = buildIndex[it.booth_no] || {};
+        overall.anomalies.push({
+          no: it.booth_no,
+          id: it.id || "",
+          booth_no: it.booth_no,
+          hall: it.hall || bk.hall || "",
+          zone: it.zone || bk.zone || "",
+          zone_category: it.zone_category || bk.zone_category || "",
+          exhibitor_id: bk.exhibitor_id || "",
+          category: it.category || "其他",
+          title: it.title || "",
+          issue: it.title || "",
+          description: it.description || "",
+          severity: it.severity || "低",
+          status: it.status || "待处理",
+          owner: it.owner || "",
+          reporter: it.reporter || "",
+          reported_at: it.reported_at || "",
+          due_at: it.due_at || "",
+          resolved_at: it.resolved_at || "",
+          resolution: it.resolution || "",
+          history: it.history || [],
+          report_status: rec2.report_status || "",
+          build_status: rec2.build_status || "",
+          updated_at: it.updated_at || ""
+        });
+        if (it.status !== "已闭环") {
+          if (byHall[it.hall]) byHall[it.hall].anomalyOpen += 1;
+          if (byZoneCategory[it.zone_category]) byZoneCategory[it.zone_category].anomalyOpen += 1;
+        }
+      }
+      overall.anomalyOpen = isum.open;
+      overall.anomalyClosed = isum.closed;
+      overall.anomalyCount = issues.length;
+    } else {
+      overall.anomalyOpen = overall.anomalies.length;
+      overall.anomalyClosed = 0;
+      overall.anomalyCount = overall.build["异常"];
     }
 
     overall.anomalies.sort(function (a, b) {
       if (a.updated_at !== b.updated_at) return a.updated_at < b.updated_at ? 1 : -1;
-      return a.no < b.no ? -1 : 1;
+      if (a.no !== b.no) return a.no < b.no ? -1 : 1;
+      return (a.id || "") < (b.id || "") ? -1 : 1;
     });
     finishStats(overall);
-    Object.keys(byHall).forEach(function (k) { finishStats(byHall[k]); });
-    Object.keys(byZoneCategory).forEach(function (k) { finishStats(byZoneCategory[k]); });
+    Object.keys(byHall).forEach(function (k) {
+      finishStats(byHall[k]);
+      byHall[k].anomalyCount = byHall[k].build["异常"];
+    });
+    Object.keys(byZoneCategory).forEach(function (k) {
+      finishStats(byZoneCategory[k]);
+      byZoneCategory[k].anomalyCount = byZoneCategory[k].build["异常"];
+    });
 
     return {
       total: overall.total,
@@ -226,6 +296,8 @@
       reportDoneRate: overall.reportDoneRate,
       buildDoneRate: overall.buildDoneRate,
       anomalyCount: overall.anomalyCount,
+      anomalyOpen: overall.anomalyOpen,
+      anomalyClosed: overall.anomalyClosed,
       anomalies: overall.anomalies,
       byHall: byHall,
       byZoneCategory: byZoneCategory
@@ -311,6 +383,7 @@
     PALETTES: PALETTES,
     DEFAULT_FILL: DEFAULT_FILL,
     VISIT_STATUSES: VISIT_STATUSES,
+    ISSUE_STATUSES: ISSUE_STATUSES,
     colorFor: colorFor,
     normalize: normalize,
     findBooth: findBooth,
@@ -321,6 +394,7 @@
     filterBooths: filterBooths,
     getNeighbors: getNeighbors,
     buildStats: buildStats,
+    issueSummary: issueSummary,
     visitSummary: visitSummary,
     boothVisits: boothVisits,
     groupSummary: groupSummary,
