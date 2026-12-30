@@ -8,7 +8,7 @@
 
 | 成员 | GitHub | 负责命题 | 过程区目录 |
 | --- | --- | --- | --- |
-| Harlan | RanDong22 | FDE 命题 01、07 | `FDE企业揭榜赛-AI赋能活动营销方案全流程-Harlan/`、`FDE企业揭榜赛-大型展会基于展位图的可视化互动应用-Harlan/` |
+| Harlan | RanDong22 | FDE 命题 01、07 | `FDE企业揭榜赛-AI赋能活动营销方案全流程-Harlan/`、`FDE企业揭榜赛-展位管理中台-Harlan/` |
 | Scorpio-xu | Scorpio-xu | FDE 命题 10、22 | `FDE企业揭榜赛-宏观景气指标企业化转译与趋势分析报告自动化生成-Scorpio-xu/`、`FDE企业揭榜赛-企业客户商机智能挖掘与研判-Scorpio-xu/` |
 
 ## 当前项目
@@ -30,7 +30,7 @@
 projects/
 ├── README.md
 ├── FDE企业揭榜赛-AI赋能活动营销方案全流程-Harlan/                    # 命题 01 · Harlan
-├── FDE企业揭榜赛-大型展会基于展位图的可视化互动应用-Harlan/            # 命题 07 · Harlan
+├── FDE企业揭榜赛-展位管理中台-Harlan/            # 命题 07 · Harlan
 ├── FDE企业揭榜赛-宏观景气指标企业化转译与趋势分析报告自动化生成-Scorpio-xu/  # 命题 10 · Scorpio-xu
 └── FDE企业揭榜赛-企业客户商机智能挖掘与研判-Scorpio-xu/               # 命题 22 · Scorpio-xu
 ```

@@ -1,4 +1,4 @@
-/* 展位罗盘 · 核心逻辑（浏览器 window.BoothCore / Node module.exports 共用，无依赖） */
+/* 展位管理中台 · 核心逻辑（浏览器 window.BoothCore / Node module.exports 共用，无依赖） */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) {
     module.exports = factory();

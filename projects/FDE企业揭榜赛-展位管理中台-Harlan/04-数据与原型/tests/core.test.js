@@ -1,5 +1,5 @@
 "use strict";
-/* 展位罗盘 · 逻辑单测（node --test 04-数据与原型/tests/core.test.js） */
+/* 展位管理中台 · 逻辑单测（node --test 04-数据与原型/tests/core.test.js） */
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("node:path");
