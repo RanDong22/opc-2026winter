@@ -16,7 +16,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ALLOWED_COUNTRIES = {"中国", "日本", "美国", "德国", "韩国", "法国", "英国", "新加坡", "意大利", "荷兰"}
-ALLOWED_INDUSTRIES = {"智能制造", "数字科技", "绿色能源", "新材料", "医疗健康", "汽车零部件", "消费电子"}
+ALLOWED_INDUSTRIES = {"智能制造", "数字科技", "绿色能源", "新材料", "医疗健康", "汽车零部件", "消费电子", "食品及农产品"}
 ALLOWED_ZONE_CATS = {"国际展区", "品牌展区", "产业展区", "创新展区"}
 ALLOWED_REPORT = {"已报图", "待补正", "未报图"}
 ALLOWED_BUILD = {"已完成", "搭建中", "未进场", "异常"}
@@ -56,12 +56,13 @@ def main() -> int:
     # ---- 1. 场馆 / 展区 ----
     check(len(halls) == 4, f"场馆数应为 4，实际 {len(halls)}")
     hall_by_id = {h["id"]: h for h in halls}
-    check(set(hall_by_id) == {"1H", "2H", "3H", "4H"}, "场馆 id 应为 1H–4H")
+    check(set(hall_by_id) == {"1.1", "1.2", "2.1", "2.2"}, "场馆 id 应为 1.1 / 1.2 / 2.1 / 2.2")
     zone_cat = {}
     for h in halls:
         check(len(h["zones"]) == 4, f"{h['id']} 展区数应为 4，实际 {len(h['zones'])}")
         cats = [z["category"] for z in h["zones"]]
         check(set(cats) == ALLOWED_ZONE_CATS, f"{h['id']} 展区类别应为 4 类，实际 {cats}")
+        check({z["id"] for z in h["zones"]} == {"A1", "A2", "B1", "B2"}, f"{h['id']} 展区 id 应为 A1/A2/B1/B2")
         for z in h["zones"]:
             zone_cat[(h["id"], z["id"])] = z["category"]
             inside = z["x"] >= 0 and z["y"] >= 0 and z["x"] + z["w"] <= HALL_W and z["y"] + z["h"] <= HALL_H
@@ -71,6 +72,8 @@ def main() -> int:
     check(len(booths) >= 2000, f"展位数应 ≥ 2000，实际 {len(booths)}")
     nos = [b["no"] for b in booths]
     check(len(set(nos)) == len(nos), "展位号存在重复")
+    bad_no = [b["no"] for b in booths if not re.match(r"^\d\.\d(?:A1|A2|B1|B2)-\d{2,3}$", b["no"])]
+    check(not bad_no, f"展位号格式应形如 1.1A1-01: {bad_no[:5]}")
 
     bad_hall = bad_zone = bad_cat = bad_geo = bad_shape = 0
     for b in booths:

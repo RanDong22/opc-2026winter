@@ -35,24 +35,26 @@ MARGIN_X, HALL_TOP, ZONE_GAP = 28, 70, 36
 HALL_W = MARGIN_X * 2 + 4 * ZONE_W + 3 * ZONE_GAP              # 1908
 HALL_H = HALL_TOP + ZONE_H + 24                                # 600
 
+# 馆号 / 展位号命名参考官方样例（展位图-以往届进博会为例.pdf）：
+#   馆号 1.1 / 1.2 / 2.1 / 2.2；展位号 <馆号><展区>-<序号>，如 1.1A1-01
 HALL_DEFS = [
-    {"id": "1H", "name": "1H 智能制造馆", "theme": "智能制造", "industries": ["智能制造", "汽车零部件"]},
-    {"id": "2H", "name": "2H 数字科技馆", "theme": "数字科技", "industries": ["数字科技", "消费电子"]},
-    {"id": "3H", "name": "3H 绿色能源馆", "theme": "绿色能源", "industries": ["绿色能源", "新材料"]},
-    {"id": "4H", "name": "4H 医疗健康馆", "theme": "医疗健康", "industries": ["医疗健康", "消费电子"]},
+    {"id": "1.1", "name": "1.1 馆 · 医疗器械及医药保健", "theme": "医疗器械及医药保健", "industries": ["医疗健康", "新材料"]},
+    {"id": "1.2", "name": "1.2 馆 · 食品及农产品", "theme": "食品及农产品", "industries": ["食品及农产品", "消费电子"]},
+    {"id": "2.1", "name": "2.1 馆 · 汽车及智慧出行", "theme": "汽车及智慧出行", "industries": ["汽车零部件", "智能制造"]},
+    {"id": "2.2", "name": "2.2 馆 · 技术装备", "theme": "技术装备", "industries": ["智能制造", "绿色能源", "新材料"]},
 ]
 ZONE_DEFS = [
-    ("A", "国际展区"),
-    ("B", "品牌展区"),
-    ("C", "产业展区"),
-    ("D", "创新展区"),
+    ("A1", "国际展区"),
+    ("A2", "品牌展区"),
+    ("B1", "产业展区"),
+    ("B2", "创新展区"),
 ]
 
 COUNTRIES_CN = ["中国", "日本", "美国", "德国", "韩国", "法国", "英国", "新加坡", "意大利", "荷兰"]
 FOREIGN_WEIGHTS = {"日本": 18, "美国": 20, "德国": 18, "韩国": 10, "法国": 8,
                    "英国": 8, "新加坡": 7, "意大利": 6, "荷兰": 5}
-INDUSTRY_WEIGHTS = {"智能制造": 20, "数字科技": 16, "绿色能源": 14, "新材料": 12,
-                    "医疗健康": 12, "汽车零部件": 12, "消费电子": 14}
+INDUSTRY_WEIGHTS = {"智能制造": 18, "数字科技": 14, "绿色能源": 12, "新材料": 12,
+                    "医疗健康": 10, "汽车零部件": 12, "消费电子": 12, "食品及农产品": 10}
 
 DEMANDS = [
     "希望对接华东区经销商",
@@ -186,14 +188,16 @@ def build_halls_and_booths(rng: random.Random):
                 "category": zcat,
                 "x": zx, "y": zy, "w": ZONE_W, "h": ZONE_H,
             })
+            seq = 0
             for r in range(ROWS):
                 c = 0
                 while c < COLS:
                     double = (c < COLS - 1) and (rng.random() < 0.09)
                     span = 2 if double else 1
                     w = PITCH_X * span - GAP          # 40 / 84
+                    seq += 1
                     booths.append({
-                        "no": f"{h['id']}-{zid}-{r + 1:02d}-{c + 1:02d}",
+                        "no": f"{h['id']}{zid}-{seq:02d}",
                         "hall": h["id"],
                         "zone": zid,
                         "zone_category": zcat,

@@ -26,9 +26,9 @@ test("searchBooths：展位号大小写与分隔符不敏感（AC-03）", () => 
   assert.equal(Core.searchBooths(DATA.booths, exIndex, target.no.toLowerCase())[0].no, target.no);
   assert.equal(Core.searchBooths(DATA.booths, exIndex, target.no.replace(/-/g, ""))[0].no, target.no);
 
-  const prefixed = Core.searchBooths(DATA.booths, exIndex, "1H-A");
+  const prefixed = Core.searchBooths(DATA.booths, exIndex, "1.1A1");
   assert.ok(prefixed.length > 0);
-  assert.ok(prefixed.every((b) => b.hall === "1H" && b.zone === "A"));
+  assert.ok(prefixed.every((b) => b.hall === "1.1" && b.zone === "A1"));
 
   assert.deepEqual(Core.searchBooths(DATA.booths, exIndex, ""), []);
   assert.deepEqual(Core.searchBooths(DATA.booths, exIndex, "zzz-no-such-booth"), []);
@@ -72,8 +72,8 @@ test("filterBooths：维度内 OR、维度间 AND，与数据实算一致（AC-0
 });
 
 test("getNeighbors：同展区最近 8 个，按距离升序（AC-07）", () => {
-  const b = DATA.booths.find((x) => x.hall === "1H" && x.zone === "B" && x.row === 8);
-  assert.ok(b, "应存在 1H-B 第 8 行的展位");
+  const b = DATA.booths.find((x) => x.hall === "1.1" && x.zone === "A2" && x.row === 8);
+  assert.ok(b, "应存在 1.1A2 第 8 行的展位");
   const nbrs = Core.getNeighbors(b, DATA.booths);
   assert.equal(nbrs.length, 8);
   assert.ok(nbrs.every((n) => n.hall === b.hall && n.zone === b.zone && n.no !== b.no));
@@ -100,16 +100,16 @@ test("buildStats：看板汇总与数据实算一致（AC-11）", () => {
   assert.equal(st.reportDoneRate, Math.round((st.report["已报图"] / total) * 1000) / 10);
   assert.equal(st.buildDoneRate, Math.round((st.build["已完成"] / total) * 1000) / 10);
 
-  assert.deepEqual(Object.keys(st.byHall).sort(), ["1H", "2H", "3H", "4H"]);
+  assert.deepEqual(Object.keys(st.byHall).sort(), ["1.1", "1.2", "2.1", "2.2"]);
   for (const h of Object.keys(st.byHall)) {
     const n = DATA.booths.filter((b) => b.hall === h).length;
     assert.equal(st.byHall[h].total, n);
   }
   assert.equal(Object.values(st.byHall).reduce((a, s) => a + s.total, 0), total);
 
-  const only2h = Core.buildStats(DATA.booths.filter((b) => b.hall === "2H"), buildIndex);
-  assert.equal(only2h.total, st.byHall["2H"].total);
-  assert.equal(only2h.report["已报图"], st.byHall["2H"].report["已报图"]);
+  const only21 = Core.buildStats(DATA.booths.filter((b) => b.hall === "2.1"), buildIndex);
+  assert.equal(only21.total, st.byHall["2.1"].total);
+  assert.equal(only21.report["已报图"], st.byHall["2.1"].report["已报图"]);
 
   assert.ok(st.anomalies.every((a) => a.no && a.hall && a.updated_at));
 });
@@ -138,18 +138,18 @@ test("visitSummary / boothVisits / groupSummary：接待台账口径一致（AC-
 
 test("深链解析 / 分享链接 / 展位查找（AC-10）", () => {
   assert.deepEqual(Core.parseDeepLink(""), { view: "map", booth: null });
-  assert.deepEqual(Core.parseDeepLink("?booth=1h-a-03-05"), { view: "map", booth: "1H-A-03-05" });
-  assert.deepEqual(Core.parseDeepLink("?view=board&booth=1H-A-03-05"), { view: "board", booth: "1H-A-03-05" });
+  assert.deepEqual(Core.parseDeepLink("?booth=1.1a1-03"), { view: "map", booth: "1.1A1-03" });
+  assert.deepEqual(Core.parseDeepLink("?view=board&booth=1.1A1-03"), { view: "board", booth: "1.1A1-03" });
   assert.equal(Core.parseDeepLink("?view=nope").view, "map");
 
   assert.equal(
-    Core.buildShareUrl("https://example.github.io/booth-map/index.html?view=board#x", "1H-A-03-05"),
-    "https://example.github.io/booth-map/index.html?booth=1H-A-03-05"
+    Core.buildShareUrl("https://example.github.io/booth-map/index.html?view=board#x", "1.1A1-03"),
+    "https://example.github.io/booth-map/index.html?booth=1.1A1-03"
   );
 
   const b = DATA.booths[0];
   assert.equal(Core.findBooth(DATA.booths, b.no.toLowerCase()).no, b.no);
-  assert.equal(Core.findBooth(DATA.booths, "9Z-X-99-99"), null);
+  assert.equal(Core.findBooth(DATA.booths, "9.9Z9-99"), null);
 
   const text = Core.formatShareText(b, exIndex[b.exhibitor_id], "https://x/?booth=" + b.no);
   assert.ok(text.includes(b.no));
