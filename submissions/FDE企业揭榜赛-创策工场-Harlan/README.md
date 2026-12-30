@@ -41,7 +41,7 @@
    python scripts/check_submission.py "submissions/FDE企业揭榜赛-创策工场-Harlan" --stage 初赛
    ```
 4. **尚未提交**：按用户既定边界，本阶段不自动向官网/飞书提交、不部署公网链接；待用户人工验收并确认 PR 合入后，由用户在官网命题 01 卡片「提交作品」手工上传 `00-方案概况.md` + 聊天记录导出文件。
-5. 提交完成后：保存提交成功页截图作为回执、更新本文件「提交记录」与 `submissions/_提交台账.md`、打提交 tag `submit/fde-01-<YYYYMMDD>`。
+5. 提交完成后：保存提交成功页截图作为回执、更新本文件「提交记录」与 `submissions/_提交台账.md`、打附注提交 tag `git tag -a submit/fde-01-<YYYYMMDD> -m "命题 01 初赛提交版本"`。
 
 ## 提交记录
 
